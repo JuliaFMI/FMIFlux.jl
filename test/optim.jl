@@ -3,6 +3,10 @@
 # Licensed under the MIT license. See LICENSE file in the project root for details.
 #
 
+# Training with optimisers from Optim.jl (see `OptimExt`), same structure as hybrid_ME.jl.
+# The NeuralFMU setups only differ in the gradient, which is checked in hybrid_ME.jl, so a
+# subset of its setups is enough to test the optimiser interface (and keeps the test time low).
+
 using Flux
 using DifferentialEquations
 using FMIFlux.Optim
@@ -38,7 +42,7 @@ end
 
 numStates = length(fmu.modelDescription.stateValueReferences)
 
-# some NeuralFMU setups
+# some NeuralFMU setups (from hybrid_ME.jl)
 nets = []
 
 c1 = CacheLayer()
@@ -47,18 +51,12 @@ c3 = CacheLayer()
 c4 = CacheRetrieveLayer(c3)
 
 init = Flux.glorot_uniform
-getVRs = [stringToValueReference(fmu, "mass.s")]
-numGetVRs = length(getVRs)
-y = zeros(fmi2Real, numGetVRs)
-setVRs = [stringToValueReference(fmu, "mass.m")]
-numSetVRs = length(setVRs)
-setVal = [1.1]
 
 # 1. default ME-NeuralFMU (learn dynamics and states, almost-neutral setup, parameter count << 100)
 net = Chain(
     x -> c1(x),
     Dense(numStates, 1, tanh; init = init),
-    x -> c2(x[1], 1),
+    x -> c2(x[1], 2), # [ANN(x), x[2]]: replace the position, keep the velocity
     x -> fmu(; x = x, dx_refs = :all),
     x -> c3(x),
     Dense(numStates, 1, tanh; init = init),
@@ -77,77 +75,7 @@ net = Chain(
 )
 push!(nets, net)
 
-# 3. default ME-NeuralFMU (learn states)
-net = Chain(
-    x -> c1(x),
-    Dense(numStates, 16, tanh; init = init),
-    Dense(16, 1, tanh; init = init),
-    x -> c2(x[1], 1),
-    x -> fmu(; x = x, dx_refs = :all),
-)
-push!(nets, net)
-
-# 4. default ME-NeuralFMU (learn dynamics and states)
-net = Chain(
-    x -> c1(x),
-    Dense(numStates, 8, tanh; init = init),
-    Dense(8, 16, tanh; init = init),
-    Dense(16, 1, tanh; init = init),
-    x -> c2(x[1], 1),
-    x -> fmu(; x = x, dx_refs = :all),
-    x -> c3(x),
-    Dense(numStates, 8, tanh, init = init),
-    Dense(8, 16, tanh; init = init),
-    Dense(16, 1, tanh, init = init),
-    x -> c4(1, x[1]),
-)
-push!(nets, net)
-
-# 5. NeuralFMU with hard setting time to 0.0
-net = Chain(
-    states -> fmu(; x = states, t = 0.0, dx_refs = :all),
-    x -> c3(x),
-    Dense(numStates, 8, tanh; init = init),
-    Dense(8, 16, tanh; init = init),
-    Dense(16, 1, tanh; init = init),
-    x -> c4(1, x[1]),
-)
-push!(nets, net)
-
-# 6. NeuralFMU with additional getter 
-net = Chain(
-    x -> fmu(; x = x, y_refs = getVRs, dx_refs = :all),
-    x -> c3(x),
-    Dense(numStates + numGetVRs, 8, tanh; init = init),
-    Dense(8, 16, tanh; init = init),
-    Dense(16, 1, tanh; init = init),
-    x -> c4(1, x[1]),
-)
-push!(nets, net)
-
-# 7. NeuralFMU with additional setter 
-net = Chain(
-    x -> fmu(; x = x, u_refs = setVRs, u = setVal, dx_refs = :all),
-    x -> c3(x),
-    Dense(numStates, 8, tanh; init = init),
-    Dense(8, 16, tanh; init = init),
-    Dense(16, 1, tanh; init = init),
-    x -> c4(1, x[1]),
-)
-push!(nets, net)
-
-# 8. NeuralFMU with additional setter and getter
-net = Chain(
-    x -> fmu(; x = x, u_refs = setVRs, u = setVal, y_refs = getVRs, dx_refs = :all),
-    x -> c3(x),
-    Dense(numStates + numGetVRs, 8, tanh; init = init),
-    Dense(8, 16, tanh; init = init),
-    Dense(16, 1, tanh; init = init),
-    x -> c4(1, x[1]),
-)
-push!(nets, net)
-
-# 9. an empty NeuralFMU (this does only make sense for debugging)
+# 3. an empty NeuralFMU (this does only make sense for debugging)
 net = Chain(x -> fmu(x = x, dx_refs = :all))
 push!(nets, net)
 
@@ -160,22 +88,18 @@ for solver in solvers
                 global nets, problem, iterCB
                 global LAST_LOSS, FAILED_GRADIENTS
 
-                # if i ∈ (1, 3, 4)
-                #     @warn "Currently skipping nets $(i) ∈ (1, 3, 4)"
-                #     continue
-                # end
-
+                # gradient descent with fixed step size, like `OPTIMISER(ETA)` in hybrid_ME.jl
                 optim = GradientDescent(;
                     alphaguess = ETA,
                     linesearch = Optim.LineSearches.Static(),
-                ) # BFGS()
+                )
 
                 net = nets[i]
                 problem = ME_NeuralFMU(fmu, net, (t_start, t_stop), solver)
                 @test problem != nothing
 
-                # [Note] this is not needed from a mathematical perspective, because the system is continuous differentiable
-                if i ∈ (1, 3, 4)
+                # [Note] this is not needed from a mathematical perspective, because the system is continuously differentiable
+                if i == 1
                     problem.modifiedState = true
                 end
 
@@ -219,6 +143,41 @@ for solver in solvers
             end
         end
     end
+end
+
+# Other kinds of Optim.jl optimisers: with line search (several loss and gradient evaluations per
+# step), with own optimiser state and zeroth order (without gradient). One step of these does not
+# necessarily decrease the loss (e.g. NelderMead only changes its simplex), so the loss is checked
+# after all steps.
+# The line search only shortens the initial step (of length `alpha`): an unbounded line search (the
+# default `HagerZhang`) may evaluate far away parameters, which can take very long to simulate.
+@testset "Optimiser: $(name)" for (name, optim) in (
+    (
+        "BFGS",
+        BFGS(;
+            alphaguess = Optim.LineSearches.InitialStatic(; alpha = 1e-2, scaled = true),
+            linesearch = Optim.LineSearches.BackTracking(),
+        ),
+    ),
+    ("Adam", Optim.Adam(; alpha = 1e-3)),
+    ("NelderMead", NelderMead()),
+)
+    global problem
+
+    problem = ME_NeuralFMU(fmu, nets[2], (t_start, t_stop), Tsit5())
+    p_net = FMIFlux.params(problem)
+
+    lossBefore = losssum(p_net)
+    FMIFlux.train!(
+        losssum,
+        problem,
+        Iterators.repeated((), NUMSTEPS),
+        optim;
+        gradient = GRADIENT,
+    )
+    lossAfter = losssum(p_net)
+    @info "Loss with $(name): $(lossBefore) -> $(lossAfter)"
+    @test lossAfter < lossBefore
 end
 
 @test length(fmu.components) <= 1

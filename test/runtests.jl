@@ -219,11 +219,10 @@ function runtests(exportingTool)
                 #     include("multi.jl")
                 # end
 
-                @warn "Optim.jl tests disabled, need fixing."
-                # @info "Optimizers from Optim.jl (optim.jl)"
-                # @testset "Optim" begin
-                #     include("optim.jl")
-                # end
+                @info "Optimizers from Optim.jl (optim.jl)"
+                @testset "Optim" begin
+                    include("optim.jl")
+                end
 
             end
         end
