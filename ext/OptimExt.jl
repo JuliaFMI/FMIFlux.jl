@@ -17,7 +17,7 @@ struct OptimOptimiserWrapper{G} <: AbstractOptimiser
     grad_fun!::G
 
     state::Union{Optim.AbstractOptimizerState,Nothing}
-    d::Union{Optim.OnceDifferentiable,Nothing}
+    d::Union{Optim.NLSolversBase.AbstractObjective,Nothing} # e.g. `NonDifferentiable` for `NelderMead`
     options::Any
 
     function FMIFlux.OptimOptimiserWrapper(
@@ -33,8 +33,9 @@ struct OptimOptimiserWrapper{G} <: AbstractOptimiser
             f_calls_limit = 5,
         )
 
-        # should be ignored anyway, because function `g!` is given
-        autodiff = :forward # = ::finite
+        # not used, because the gradient function `grad_fun!` is given
+        # (Optim 2 expects an ADTypes backend, Optim 1 a `Symbol`)
+        autodiff = isdefined(Optim, :ADTypes) ? Optim.ADTypes.AutoForwardDiff() : :forward
         inplace = true
 
         d = Optim.promote_objtype(optim, params, autodiff, inplace, loss, grad_fun!)
@@ -46,23 +47,29 @@ struct OptimOptimiserWrapper{G} <: AbstractOptimiser
 end
 export OptimOptimiserWrapper
 
-function FMIFlux.apply!(optim::OptimOptimiserWrapper, params)
+function FMIFlux.apply!(optim::OptimOptimiserWrapper, params; printStep::Bool = false)
 
     res = Optim.optimize(optim.d, params, optim.optim, optim.options, optim.state)
     step = params .- Optim.minimizer(res)
+
+    if printStep
+        @info "Step: $(min(step...)) -> $(max(step...))\nParams: $(min(params...)) -> $(max(params...))"
+    end
 
     return step
 end
 
 # Dispatch for Optim.jl [Optim.AbstractOptimizer]
-function FMIFlux._train!(
+function FMIFlux.train!(
     loss,
-    params, #::Union{Flux.Params,Zygote.Params,AbstractVector{<:AbstractVector{<:Real}}},
+    neuralFMU::FMIFlux.NeuralFMU,
+    params,
     data,
     optim::Optim.AbstractOptimizer;
     gradient::Symbol = :ReverseDiff,
     chunk_size::Union{Integer,Symbol} = :auto_fmiflux,
     multiObjective::Bool = false,
+    grad_threshold::Real = 1e6,
     kwargs...,
 )
     if length(params) <= 0 # || length(params[1]) <= 0
@@ -71,10 +78,19 @@ function FMIFlux._train!(
     end
 
     grad_fun! =
-        (G, p) -> FMIFlux.computeGradient!(G, loss, p, gradient, chunk_size, multiObjective)
+        (G, p) -> FMIFlux.computeGradient!(
+            G,
+            loss,
+            p,
+            gradient,
+            chunk_size,
+            multiObjective,
+            grad_threshold,
+        )
     _optim = FMIFlux.OptimOptimiserWrapper(optim, grad_fun!, loss, params)
-    FMIFlux._train!(
+    FMIFlux.train!(
         loss,
+        neuralFMU,
         params,
         data,
         _optim;

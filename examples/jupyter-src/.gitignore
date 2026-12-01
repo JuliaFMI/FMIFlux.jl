@@ -1,4 +1,5 @@
 .ipynb_checkpoints/
 params/
 *.png
-*.gif
+# only the GIFs written next to the notebooks, the ones moved to `<example>_files/` are linked in the docs
+/*.gif
