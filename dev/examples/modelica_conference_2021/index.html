@@ -86,9 +86,9 @@ vrs = [&quot;mass.s&quot;, &quot;mass.v&quot;, &quot;mass.a&quot;, &quot;mass.f&
 realSimData = simulate(realFMU, (tStart, tStop); parameters=params, recordValues=vrs, saveat=tSave)
 posReal = getValue(realSimData, &quot;mass.s&quot;)
 velReal = getValue(realSimData, &quot;mass.v&quot;)
-plot(realSimData)</code></pre><pre><code class="nohighlight hljs">[34mSimulating ME-FMU ...   0%|█                            |  ETA: N/A[39m
+plot(realSimData)</code></pre><pre><code class="nohighlight hljs">Simulating ME-FMU ...   0%|█                            |  ETA: N/A
 
-[34mSimulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:18[39m</code></pre><h4 id="Define-functions"><a class="docs-heading-anchor" href="#Define-functions">Define functions</a><a id="Define-functions-1"></a><a class="docs-heading-anchor-permalink" href="#Define-functions" title="Permalink"></a></h4><p>Also, a function to extract the position and velocity from the simulation data is created.</p><pre><code class="language-julia hljs">function extractPosVel(simData)
+Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:15</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_12_2.svg" alt="svg"/></p><h4 id="Define-functions"><a class="docs-heading-anchor" href="#Define-functions">Define functions</a><a id="Define-functions-1"></a><a class="docs-heading-anchor-permalink" href="#Define-functions" title="Permalink"></a></h4><p>Also, a function to extract the position and velocity from the simulation data is created.</p><pre><code class="language-julia hljs">function extractPosVel(simData)
     if simData.states === nothing
         posData = getValue(simData, &quot;mass.s&quot;)
         velData = getValue(simData, &quot;mass.v&quot;)
@@ -100,7 +100,7 @@ plot(realSimData)</code></pre><pre><code class="nohighlight hljs">[34mSimulatin
     return posData, velData
 end</code></pre><pre><code class="nohighlight hljs">extractPosVel (generic function with 1 method)</code></pre><h4 id="Modified-initial-states"><a class="docs-heading-anchor" href="#Modified-initial-states">Modified initial states</a><a id="Modified-initial-states-1"></a><a class="docs-heading-anchor-permalink" href="#Modified-initial-states" title="Permalink"></a></h4><p>In contrast to the previous section, other initial states are selected. The position of the mass is initialized with <span>$1.0m$</span> and the velocity is initialized with <span>$-1.5\frac{m}{s}$</span>. With the modified initial states the <em>realFMU</em> is simulated and a graph is generated.</p><pre><code class="language-julia hljs">xMod₀ = [1.0, -1.5]
 realSimDataMod = simulate(realFMU, (tStart, tStop); parameters=Dict(zip(initStates, xMod₀)), recordValues=vrs, saveat=tSave)
-plot(realSimDataMod)</code></pre><h3 id="SimpleFMU"><a class="docs-heading-anchor" href="#SimpleFMU">SimpleFMU</a><a id="SimpleFMU-1"></a><a class="docs-heading-anchor-permalink" href="#SimpleFMU" title="Permalink"></a></h3><p>The following lines load the <em>simpleFMU</em> from <em>FMIZoo.jl</em>. </p><pre><code class="language-julia hljs">simpleFMU = loadFMU(&quot;SpringPendulum1D&quot;, &quot;Dymola&quot;, &quot;2022x&quot;; type=:ME)
+plot(realSimDataMod)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_17_0.svg" alt="svg"/></p><h3 id="SimpleFMU"><a class="docs-heading-anchor" href="#SimpleFMU">SimpleFMU</a><a id="SimpleFMU-1"></a><a class="docs-heading-anchor-permalink" href="#SimpleFMU" title="Permalink"></a></h3><p>The following lines load the <em>simpleFMU</em> from <em>FMIZoo.jl</em>. </p><pre><code class="language-julia hljs">simpleFMU = loadFMU(&quot;SpringPendulum1D&quot;, &quot;Dymola&quot;, &quot;2022x&quot;; type=:ME)
 info(simpleFMU)</code></pre><pre><code class="nohighlight hljs">#################### Begin information for FMU ####################
 	Model name:			SpringPendulum1D
 	FMI-Version:			2.0
@@ -141,10 +141,10 @@ xSimple₀ = vcat(x₀, displacement)
 vrs = vrs[1:end-1]
 
 simpleSimData = simulate(simpleFMU, (tStart, tStop); parameters=Dict(zip(initStates, xSimple₀)), recordValues=vrs, saveat=tSave)
-plot(simpleSimData)</code></pre><h4 id="Modified-initial-states-2"><a class="docs-heading-anchor" href="#Modified-initial-states-2">Modified initial states</a><a class="docs-heading-anchor-permalink" href="#Modified-initial-states-2" title="Permalink"></a></h4><p>The same values for the initial states are used for this simulation as for the simulation from the <em>realFMU</em> with the modified initial states.</p><pre><code class="language-julia hljs">xSimpleMod₀ = vcat(xMod₀, displacement)
+plot(simpleSimData)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_22_0.svg" alt="svg"/></p><h4 id="Modified-initial-states-2"><a class="docs-heading-anchor" href="#Modified-initial-states-2">Modified initial states</a><a class="docs-heading-anchor-permalink" href="#Modified-initial-states-2" title="Permalink"></a></h4><p>The same values for the initial states are used for this simulation as for the simulation from the <em>realFMU</em> with the modified initial states.</p><pre><code class="language-julia hljs">xSimpleMod₀ = vcat(xMod₀, displacement)
 
 simpleSimDataMod = simulate(simpleFMU, (tStart, tStop); parameters=Dict(zip(initStates, xSimpleMod₀)), recordValues=vrs, saveat=tSave)
-plot(simpleSimDataMod)</code></pre><h2 id="Neural-FMU"><a class="docs-heading-anchor" href="#Neural-FMU">Neural FMU</a><a id="Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Neural-FMU" title="Permalink"></a></h2><h4 id="Loss-function"><a class="docs-heading-anchor" href="#Loss-function">Loss function</a><a id="Loss-function-1"></a><a class="docs-heading-anchor-permalink" href="#Loss-function" title="Permalink"></a></h4><p>In order to train our model, a loss function must be implemented. The solver of the Neural FMU can calculate the gradient of the loss function. The gradient descent is needed to adjust the weights in the neural network so that the sum of the error is reduced and the model becomes more accurate.</p><p>The error function in this implementation consists of the mean of the mean squared errors. The first part of the addition is the deviation of the position and the second part is the deviation of the velocity. The mean squared error (mse) for the position consists from the real position of the <em>realFMU</em> simulation (posReal) and the position data of the network (posNet). The mean squared error for the velocity consists of the real velocity of the <em>realFMU</em> simulation (velReal) and the velocity data of the network (velNet). $ e<em>{loss} = \frac{1}{2} \Bigl[ \frac{1}{n} \sum\limits</em>{i=0}^n (posReal[i] - posNet[i])^2 + \frac{1}{n} \sum\limits_{i=0}^n (velReal[i] - velNet[i])^2 \Bigr]$</p><pre><code class="language-julia hljs"># loss function for training
+plot(simpleSimDataMod)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_24_0.svg" alt="svg"/></p><h2 id="Neural-FMU"><a class="docs-heading-anchor" href="#Neural-FMU">Neural FMU</a><a id="Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Neural-FMU" title="Permalink"></a></h2><h4 id="Loss-function"><a class="docs-heading-anchor" href="#Loss-function">Loss function</a><a id="Loss-function-1"></a><a class="docs-heading-anchor-permalink" href="#Loss-function" title="Permalink"></a></h4><p>In order to train our model, a loss function must be implemented. The solver of the Neural FMU can calculate the gradient of the loss function. The gradient descent is needed to adjust the weights in the neural network so that the sum of the error is reduced and the model becomes more accurate.</p><p>The error function in this implementation consists of the mean of the mean squared errors. The first part of the addition is the deviation of the position and the second part is the deviation of the velocity. The mean squared error (mse) for the position consists from the real position of the <em>realFMU</em> simulation (posReal) and the position data of the network (posNet). The mean squared error for the velocity consists of the real velocity of the <em>realFMU</em> simulation (velReal) and the velocity data of the network (velNet). $ e<em>{loss} = \frac{1}{2} \Bigl[ \frac{1}{n} \sum\limits</em>{i=0}^n (posReal[i] - posNet[i])^2 + \frac{1}{n} \sum\limits_{i=0}^n (velReal[i] - velNet[i])^2 \Bigr]$</p><pre><code class="language-julia hljs"># loss function for training
 function lossSum(p)
     global x₀
     solution = neuralFMU(x₀; p=p)
@@ -300,13 +300,13 @@ net = Chain(Dense(numStates, numStates,  identity),
             Dense(numStates, 8, identity),
             Dense(8, 8, tanh),
             Dense(8, numStates))</code></pre><pre><code class="nohighlight hljs">Chain(
-  Dense(2 =&gt; 2),                        [90m# 6 parameters[39m
+  Dense(2 =&gt; 2),                        # 6 parameters
   var&quot;#1#2&quot;(),
-  Dense(2 =&gt; 8),                        [90m# 24 parameters[39m
-  Dense(8 =&gt; 8, tanh),                  [90m# 72 parameters[39m
-  Dense(8 =&gt; 2),                        [90m# 18 parameters[39m
-) [90m                  # Total: 8 arrays, [39m120 parameters, 992 bytes.</code></pre><h4 id="Definition-of-the-Neural-FMU"><a class="docs-heading-anchor" href="#Definition-of-the-Neural-FMU">Definition of the Neural FMU</a><a id="Definition-of-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Definition-of-the-Neural-FMU" title="Permalink"></a></h4><p>The instantiation of the ME Neural FMU is done as a one-liner. The FMU (<em>simpleFMU</em>), the structure of the network <code>net</code>, start <code>tStart</code> and end time <code>tStop</code>, the numerical solver <code>Tsit5()</code> and the time steps <code>tSave</code> for saving are specified.</p><pre><code class="language-julia hljs">neuralFMU = ME_NeuralFMU(simpleFMU, net, (tStart, tStop), Tsit5(); saveat=tSave);</code></pre><h4 id="Plot-before-training"><a class="docs-heading-anchor" href="#Plot-before-training">Plot before training</a><a id="Plot-before-training-1"></a><a class="docs-heading-anchor-permalink" href="#Plot-before-training" title="Permalink"></a></h4><p>Here the state trajectory of the <em>simpleFMU</em> is recorded. Doesn&#39;t really look like a pendulum yet, but the system is random initialized by default. In the plots later on, the effect of learning can be seen.</p><pre><code class="language-julia hljs">solutionBefore = neuralFMU(x₀)
-plot(solutionBefore)</code></pre><h4 id="Training-of-the-Neural-FMU"><a class="docs-heading-anchor" href="#Training-of-the-Neural-FMU">Training of the Neural FMU</a><a id="Training-of-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Training-of-the-Neural-FMU" title="Permalink"></a></h4><p>For the training of the Neural FMU the parameters are extracted. All parameters of the first layer are set to the absolute value.</p><pre><code class="language-julia hljs"># train
+  Dense(2 =&gt; 8),                        # 24 parameters
+  Dense(8 =&gt; 8, tanh),                  # 72 parameters
+  Dense(8 =&gt; 2),                        # 18 parameters
+)                   # Total: 8 arrays, 120 parameters, 992 bytes.</code></pre><h4 id="Definition-of-the-Neural-FMU"><a class="docs-heading-anchor" href="#Definition-of-the-Neural-FMU">Definition of the Neural FMU</a><a id="Definition-of-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Definition-of-the-Neural-FMU" title="Permalink"></a></h4><p>The instantiation of the ME Neural FMU is done as a one-liner. The FMU (<em>simpleFMU</em>), the structure of the network <code>net</code>, start <code>tStart</code> and end time <code>tStop</code>, the numerical solver <code>Tsit5()</code> and the time steps <code>tSave</code> for saving are specified.</p><pre><code class="language-julia hljs">neuralFMU = ME_NeuralFMU(simpleFMU, net, (tStart, tStop), Tsit5(); saveat=tSave);</code></pre><h4 id="Plot-before-training"><a class="docs-heading-anchor" href="#Plot-before-training">Plot before training</a><a id="Plot-before-training-1"></a><a class="docs-heading-anchor-permalink" href="#Plot-before-training" title="Permalink"></a></h4><p>Here the state trajectory of the <em>simpleFMU</em> is recorded. Doesn&#39;t really look like a pendulum yet, but the system is random initialized by default. In the plots later on, the effect of learning can be seen.</p><pre><code class="language-julia hljs">solutionBefore = neuralFMU(x₀)
+plot(solutionBefore)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_44_0.svg" alt="svg"/></p><h4 id="Training-of-the-Neural-FMU"><a class="docs-heading-anchor" href="#Training-of-the-Neural-FMU">Training of the Neural FMU</a><a id="Training-of-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Training-of-the-Neural-FMU" title="Permalink"></a></h4><p>For the training of the Neural FMU the parameters are extracted. All parameters of the first layer are set to the absolute value.</p><pre><code class="language-julia hljs"># train
 paramsNet = FMIFlux.params(neuralFMU)
 
 for i in 1:6
@@ -314,9 +314,9 @@ for i in 1:6
         paramsNet[i] = -paramsNet[i]
     end
 end</code></pre><p>The well-known Adam optimizer for minimizing the gradient descent is used as further passing parameters. Additionally, the previously defined loss and callback function as well as a one for the number of epochs are passed. Only one epoch is trained so that the Neural FMU is precompiled.</p><pre><code class="language-julia hljs">optim = Adam()
-FMIFlux.train!(lossSum, neuralFMU, Iterators.repeated((), 1), optim; cb=()-&gt;callb(paramsNet)) </code></pre><pre><code class="nohighlight hljs">[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1]: 12.05153
-[36m[1m│ [22m[39m        Avg displacement in data: 3.47153
-[36m[1m└ [22m[39m        Weight/Scale: 0.5550727972824149   Bias/Offset: 0.0009999999888516316</code></pre><p>Some vectors for collecting data are initialized and the number of runs, epochs and iterations are set.</p><pre><code class="language-julia hljs">solutionAfter = []
+FMIFlux.train!(lossSum, neuralFMU, Iterators.repeated((), 1), optim; cb=()-&gt;callb(paramsNet)) </code></pre><pre><code class="nohighlight hljs">┌ Info:   Loss [1]: 12.05153
+│         Avg displacement in data: 3.47153
+└         Weight/Scale: 0.5550727972824149   Bias/Offset: 0.0009999999888516316</code></pre><p>Some vectors for collecting data are initialized and the number of runs, epochs and iterations are set.</p><pre><code class="language-julia hljs">solutionAfter = []
 solutionAfterMod = []
 forces = []
 displacements = []
@@ -355,570 +355,534 @@ numIterations = 500;</code></pre><h4 id="Training-loop"><a class="docs-heading-a
     # ToDo: transferFlatParams!(netTop, paramsNet, 1)
 
     plot_displacement_model!(realSimData, netTop, displacements, tSave, displacement)
-end</code></pre><pre><code class="nohighlight hljs">[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 1/2  Epoch: 1/5
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [51]: 0.67863
-[36m[1m│ [22m[39m        Avg displacement in data: 0.82379
-[36m[1m└ [22m[39m        Weight/Scale: 0.5614515047964279   Bias/Offset: 0.030481692956189663
+end</code></pre><pre><code class="nohighlight hljs">[ Info: Run: 1/2  Epoch: 1/5
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [101]: 0.37557
-[36m[1m│ [22m[39m        Avg displacement in data: 0.61284
-[36m[1m└ [22m[39m        Weight/Scale: 0.5482430585296723   Bias/Offset: 0.022956836238386
+┌ Info:   Loss [51]: 0.67863
+│         Avg displacement in data: 0.82379
+└         Weight/Scale: 0.5614515047964673   Bias/Offset: 0.030481692956189115
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [151]: 0.36716
-[36m[1m│ [22m[39m        Avg displacement in data: 0.60594
-[36m[1m└ [22m[39m        Weight/Scale: 0.5463867867438273   Bias/Offset: 0.022908809571643277
+┌ Info:   Loss [101]: 0.37557
+│         Avg displacement in data: 0.61284
+└         Weight/Scale: 0.5482430585297084   Bias/Offset: 0.022956836238382884
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [201]: 0.3614
-[36m[1m│ [22m[39m        Avg displacement in data: 0.60117
-[36m[1m└ [22m[39m        Weight/Scale: 0.548879123013337   Bias/Offset: 0.02374068611969012
+┌ Info:   Loss [151]: 0.36716
+│         Avg displacement in data: 0.60594
+└         Weight/Scale: 0.5463867867438646   Bias/Offset: 0.022908809571640116
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [251]: 0.35897
-[36m[1m│ [22m[39m        Avg displacement in data: 0.59914
-[36m[1m└ [22m[39m        Weight/Scale: 0.5544149912925371   Bias/Offset: 0.02488677982047317
+┌ Info:   Loss [201]: 0.3614
+│         Avg displacement in data: 0.60117
+└         Weight/Scale: 0.5488791230133737   Bias/Offset: 0.0237406861196864
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [301]: 0.35744
-[36m[1m│ [22m[39m        Avg displacement in data: 0.59786
-[36m[1m└ [22m[39m        Weight/Scale: 0.5626022697621195   Bias/Offset: 0.026610037413452636
+┌ Info:   Loss [251]: 0.35897
+│         Avg displacement in data: 0.59914
+└         Weight/Scale: 0.5544149912925742   Bias/Offset: 0.0248867798204698
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [351]: 0.35622
-[36m[1m│ [22m[39m        Avg displacement in data: 0.59684
-[36m[1m└ [22m[39m        Weight/Scale: 0.572759010041582   Bias/Offset: 0.028817057648722062
+┌ Info:   Loss [301]: 0.35744
+│         Avg displacement in data: 0.59786
+└         Weight/Scale: 0.5626022697621506   Bias/Offset: 0.02661003741344824
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [401]: 0.35515
-[36m[1m│ [22m[39m        Avg displacement in data: 0.59594
-[36m[1m└ [22m[39m        Weight/Scale: 0.5843438980615843   Bias/Offset: 0.03139225349134747
+┌ Info:   Loss [351]: 0.35622
+│         Avg displacement in data: 0.59684
+└         Weight/Scale: 0.5727590100415797   Bias/Offset: 0.028817057648709458
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [451]: 0.35414
-[36m[1m│ [22m[39m        Avg displacement in data: 0.5951
-[36m[1m└ [22m[39m        Weight/Scale: 0.5969457772566912   Bias/Offset: 0.03423846563040594
+┌ Info:   Loss [401]: 0.35515
+│         Avg displacement in data: 0.59594
+└         Weight/Scale: 0.5843438980615001   Bias/Offset: 0.03139225349131368
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [501]: 0.35318
-[36m[1m│ [22m[39m        Avg displacement in data: 0.59429
-[36m[1m└ [22m[39m        Weight/Scale: 0.6102244675123736   Bias/Offset: 0.0372660321313397
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 1/2  Epoch: 2/5
+┌ Info:   Loss [451]: 0.35414
+│         Avg displacement in data: 0.5951
+└         Weight/Scale: 0.5969457772565596   Bias/Offset: 0.0342384656303579
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [551]: 0.34433
-[36m[1m│ [22m[39m        Avg displacement in data: 0.5868
-[36m[1m└ [22m[39m        Weight/Scale: 0.6423168466624676   Bias/Offset: 0.05763467262379937
+┌ Info:   Loss [501]: 0.35318
+│         Avg displacement in data: 0.59429
+└         Weight/Scale: 0.6102244675123233   Bias/Offset: 0.03726603213130649
+[ Info: Run: 1/2  Epoch: 2/5
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [601]: 0.33564
-[36m[1m│ [22m[39m        Avg displacement in data: 0.57934
-[36m[1m└ [22m[39m        Weight/Scale: 0.6847613070862637   Bias/Offset: 0.08430708522363022
+┌ Info:   Loss [551]: 0.34433
+│         Avg displacement in data: 0.5868
+└         Weight/Scale: 0.6423168466579902   Bias/Offset: 0.057634672620003685
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [651]: 0.32927
-[36m[1m│ [22m[39m        Avg displacement in data: 0.57382
-[36m[1m└ [22m[39m        Weight/Scale: 0.7239650496529911   Bias/Offset: 0.1035075176356441
+┌ Info:   Loss [601]: 0.33564
+│         Avg displacement in data: 0.57934
+└         Weight/Scale: 0.6847613070777336   Bias/Offset: 0.08430708521574486
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [701]: 0.32511
-[36m[1m│ [22m[39m        Avg displacement in data: 0.57018
-[36m[1m└ [22m[39m        Weight/Scale: 0.7492257291462292   Bias/Offset: 0.10507868887256742
+┌ Info:   Loss [651]: 0.32927
+│         Avg displacement in data: 0.57382
+└         Weight/Scale: 0.7239650458307564   Bias/Offset: 0.10350751190390758
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [751]: 0.32254
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56793
-[36m[1m└ [22m[39m        Weight/Scale: 0.7652962471148325   Bias/Offset: 0.10194425580852647
+┌ Info:   Loss [701]: 0.32511
+│         Avg displacement in data: 0.57018
+└         Weight/Scale: 0.7492258316966284   Bias/Offset: 0.10507863689585115
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [801]: 0.32065
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56626
-[36m[1m└ [22m[39m        Weight/Scale: 0.7777517835760778   Bias/Offset: 0.09924037102493852
+┌ Info:   Loss [751]: 0.32254
+│         Avg displacement in data: 0.56793
+└         Weight/Scale: 0.7653034871236957   Bias/Offset: 0.1019415448228061
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [851]: 0.31896
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56477
-[36m[1m└ [22m[39m        Weight/Scale: 0.7867657324921338   Bias/Offset: 0.09717405155120899
+┌ Info:   Loss [801]: 0.32099
+│         Avg displacement in data: 0.56656
+└         Weight/Scale: 0.7777857895235785   Bias/Offset: 0.09927740102516584
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [901]: 0.31782
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56376
-[36m[1m└ [22m[39m        Weight/Scale: 0.7956420118510387   Bias/Offset: 0.0960400043155679
+┌ Info:   Loss [851]: 0.31899
+│         Avg displacement in data: 0.56479
+└         Weight/Scale: 0.7865489383684783   Bias/Offset: 0.09721259517759583
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [951]: 0.31666
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56272
-[36m[1m└ [22m[39m        Weight/Scale: 0.8030554682828362   Bias/Offset: 0.09505797818068232
+┌ Info:   Loss [901]: 0.31825
+│         Avg displacement in data: 0.56414
+└         Weight/Scale: 0.7957850693779478   Bias/Offset: 0.0961672652263753
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1001]: 0.31615
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56227
-[36m[1m└ [22m[39m        Weight/Scale: 0.810810544905887   Bias/Offset: 0.09456015912258772
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 1/2  Epoch: 3/5
+┌ Info:   Loss [951]: 0.31674
+│         Avg displacement in data: 0.5628
+└         Weight/Scale: 0.8023143249129856   Bias/Offset: 0.09510449176969761
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1051]: 0.31596
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56211
-[36m[1m└ [22m[39m        Weight/Scale: 0.8119399862492711   Bias/Offset: 0.09502019416613659
+┌ Info:   Loss [1001]: 0.31577
+│         Avg displacement in data: 0.56193
+└         Weight/Scale: 0.8098850080471898   Bias/Offset: 0.0946592006072809
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1101]: 0.31547
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56166
-[36m[1m└ [22m[39m        Weight/Scale: 0.8124609129871116   Bias/Offset: 0.09457468627562098
+[ Info: Run: 1/2  Epoch: 3/5
+┌ Info:   Loss [1051]: 0.31554
+│         Avg displacement in data: 0.56173
+└         Weight/Scale: 0.8124814133802543   Bias/Offset: 0.09434937786645224
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1151]: 0.31523
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56145
-[36m[1m└ [22m[39m        Weight/Scale: 0.8135081530532313   Bias/Offset: 0.09429993855971971
+┌ Info:   Loss [1101]: 0.31514
+│         Avg displacement in data: 0.56137
+└         Weight/Scale: 0.8137899827684882   Bias/Offset: 0.09422503312236674
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1201]: 0.31497
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56122
-[36m[1m└ [22m[39m        Weight/Scale: 0.8150761674084448   Bias/Offset: 0.09422988187292386
+┌ Info:   Loss [1151]: 0.31484
+│         Avg displacement in data: 0.5611
+└         Weight/Scale: 0.8157568828670253   Bias/Offset: 0.0942891598205908
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1251]: 0.31468
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56096
-[36m[1m└ [22m[39m        Weight/Scale: 0.8170654049886357   Bias/Offset: 0.09431292302504383
+┌ Info:   Loss [1201]: 0.31449
+│         Avg displacement in data: 0.5608
+└         Weight/Scale: 0.8182471758639045   Bias/Offset: 0.09449370106009138
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1301]: 0.31436
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56068
-[36m[1m└ [22m[39m        Weight/Scale: 0.8193709273171162   Bias/Offset: 0.09448645636242359
+┌ Info:   Loss [1251]: 0.31412
+│         Avg displacement in data: 0.56046
+└         Weight/Scale: 0.8211217288597231   Bias/Offset: 0.09477118571713794
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1351]: 0.31403
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56038
-[36m[1m└ [22m[39m        Weight/Scale: 0.8219124851872327   Bias/Offset: 0.09470316663669946
+┌ Info:   Loss [1301]: 0.31371
+│         Avg displacement in data: 0.5601
+└         Weight/Scale: 0.8242781374623973   Bias/Offset: 0.09507136510832737
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1401]: 0.31368
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56008
-[36m[1m└ [22m[39m        Weight/Scale: 0.8246378377908659   Bias/Offset: 0.09493538752106952
+┌ Info:   Loss [1351]: 0.31329
+│         Avg displacement in data: 0.55973
+└         Weight/Scale: 0.8276546292703874   Bias/Offset: 0.09537043513908146
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1451]: 0.31333
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55976
-[36m[1m└ [22m[39m        Weight/Scale: 0.8275143068697152   Bias/Offset: 0.09516947390060806
+┌ Info:   Loss [1401]: 0.31286
+│         Avg displacement in data: 0.55934
+└         Weight/Scale: 0.8312127610708825   Bias/Offset: 0.09566016188461152
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1501]: 0.31296
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55943
-[36m[1m└ [22m[39m        Weight/Scale: 0.8305200008977771   Bias/Offset: 0.09539954175877947
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 1/2  Epoch: 4/5
+┌ Info:   Loss [1451]: 0.31242
+│         Avg displacement in data: 0.55895
+└         Weight/Scale: 0.8349240528807901   Bias/Offset: 0.09593877406276884
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1551]: 0.31264
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55915
-[36m[1m└ [22m[39m        Weight/Scale: 0.8327873562192415   Bias/Offset: 0.09691131306270719
+┌ Info:   Loss [1501]: 0.31198
+│         Avg displacement in data: 0.55855
+└         Weight/Scale: 0.8387637943171787   Bias/Offset: 0.09620675061252222
+[ Info: Run: 1/2  Epoch: 4/5
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1601]: 0.3124
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55892
-[36m[1m└ [22m[39m        Weight/Scale: 0.8338709652199108   Bias/Offset: 0.0967968889284354
+┌ Info:   Loss [1551]: 0.3118
+│         Avg displacement in data: 0.55839
+└         Weight/Scale: 0.8408591700798566   Bias/Offset: 0.09775402431042034
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1651]: 0.31212
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55868
-[36m[1m└ [22m[39m        Weight/Scale: 0.8355979617123394   Bias/Offset: 0.09691624971944522
+┌ Info:   Loss [1601]: 0.31151
+│         Avg displacement in data: 0.55813
+└         Weight/Scale: 0.8415436987280335   Bias/Offset: 0.09757891442915022
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1701]: 0.31182
-[36m[1m│ [22m[39m        Avg displacement in data: 0.5584
-[36m[1m└ [22m[39m        Weight/Scale: 0.8378750703320831   Bias/Offset: 0.09725445941108242
+┌ Info:   Loss [1651]: 0.31129
+│         Avg displacement in data: 0.55793
+└         Weight/Scale: 0.842744245376268   Bias/Offset: 0.09761275839682537
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1751]: 0.31148
-[36m[1m│ [22m[39m        Avg displacement in data: 0.5581
-[36m[1m└ [22m[39m        Weight/Scale: 0.8405453447419294   Bias/Offset: 0.09772696662100491
+┌ Info:   Loss [1701]: 0.31103
+│         Avg displacement in data: 0.5577
+└         Weight/Scale: 0.8444159877795886   Bias/Offset: 0.09785807168887585
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1801]: 0.31112
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55778
-[36m[1m└ [22m[39m        Weight/Scale: 0.8434872721244963   Bias/Offset: 0.09826808261729301
+┌ Info:   Loss [1751]: 0.31075
+│         Avg displacement in data: 0.55745
+└         Weight/Scale: 0.8464563314311117   Bias/Offset: 0.09826181649980312
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1851]: 0.31074
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55744
-[36m[1m└ [22m[39m        Weight/Scale: 0.8466257387089019   Bias/Offset: 0.09884375762264999
+┌ Info:   Loss [1801]: 0.31043
+│         Avg displacement in data: 0.55717
+└         Weight/Scale: 0.8487661560739352   Bias/Offset: 0.09876656567251395
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1901]: 0.31034
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55708
-[36m[1m└ [22m[39m        Weight/Scale: 0.8499175113840166   Bias/Offset: 0.09944185775063567
+┌ Info:   Loss [1851]: 0.31009
+│         Avg displacement in data: 0.55685
+└         Weight/Scale: 0.8512759077805357   Bias/Offset: 0.09933399509598581
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [1951]: 0.30991
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55669
-[36m[1m└ [22m[39m        Weight/Scale: 0.8533386118857604   Bias/Offset: 0.10006239683577726
+┌ Info:   Loss [1901]: 0.30969
+│         Avg displacement in data: 0.5565
+└         Weight/Scale: 0.853945733742411   Bias/Offset: 0.0999453768761349
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2001]: 0.30943
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55627
-[36m[1m└ [22m[39m        Weight/Scale: 0.8568818427627821   Bias/Offset: 0.10071385661628154
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 1/2  Epoch: 5/5
+┌ Info:   Loss [1951]: 0.30921
+│         Avg displacement in data: 0.55607
+└         Weight/Scale: 0.8567623740582869   Bias/Offset: 0.10059746005769535
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2051]: 0.30967
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55648
-[36m[1m└ [22m[39m        Weight/Scale: 0.8587618484495623   Bias/Offset: 0.1024194693201962
+┌ Info:   Loss [2001]: 0.31234
+│         Avg displacement in data: 0.55887
+└         Weight/Scale: 0.8641670313312609   Bias/Offset: 0.10710276366842114
+[ Info: Run: 1/2  Epoch: 5/5
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2101]: 0.30928
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55613
-[36m[1m└ [22m[39m        Weight/Scale: 0.8588956945404129   Bias/Offset: 0.1022425957676885
+┌ Info:   Loss [2051]: 0.30958
+│         Avg displacement in data: 0.5564
+└         Weight/Scale: 0.8562531620289459   Bias/Offset: 0.098265028145776
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2151]: 0.30911
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55597
-[36m[1m└ [22m[39m        Weight/Scale: 0.8592486993530022   Bias/Offset: 0.1021617338322012
+┌ Info:   Loss [2101]: 0.30835
+│         Avg displacement in data: 0.55529
+└         Weight/Scale: 0.8577459310527641   Bias/Offset: 0.09599427715746307
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2201]: 0.30892
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55581
-[36m[1m└ [22m[39m        Weight/Scale: 0.8598461765033825   Bias/Offset: 0.10220866558840751
+┌ Info:   Loss [2151]: 0.30641
+│         Avg displacement in data: 0.55354
+└         Weight/Scale: 0.8653459343989894   Bias/Offset: 0.0978024680762504
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2251]: 0.30871
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55562
-[36m[1m└ [22m[39m        Weight/Scale: 0.8606804424465268   Bias/Offset: 0.10238454428883195
+┌ Info:   Loss [2201]: 0.28867
+│         Avg displacement in data: 0.53728
+└         Weight/Scale: 0.878136649452236   Bias/Offset: 0.10109435477444897
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2301]: 0.30846
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55539
-[36m[1m└ [22m[39m        Weight/Scale: 0.861729007138065   Bias/Offset: 0.10267576009022193
+┌ Info:   Loss [2251]: 0.12233
+│         Avg displacement in data: 0.34976
+└         Weight/Scale: 0.9090361472764926   Bias/Offset: 0.1194681079511265
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2351]: 0.30811
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55508
-[36m[1m└ [22m[39m        Weight/Scale: 0.8629692934693952   Bias/Offset: 0.10306592535741135
+┌ Info:   Loss [2301]: 0.04712
+│         Avg displacement in data: 0.21706
+└         Weight/Scale: 0.9320391502096674   Bias/Offset: 0.13728083346480818
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2401]: 0.30762
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55463
-[36m[1m└ [22m[39m        Weight/Scale: 0.8643901623241662   Bias/Offset: 0.1035438377860672
+┌ Info:   Loss [2351]: 0.03373
+│         Avg displacement in data: 0.18367
+└         Weight/Scale: 0.9308129690422273   Bias/Offset: 0.12902138371697378
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2451]: 0.31393
-[36m[1m│ [22m[39m        Avg displacement in data: 0.56029
-[36m[1m└ [22m[39m        Weight/Scale: 0.8711724401767555   Bias/Offset: 0.11016130124963953
+┌ Info:   Loss [2401]: 0.02841
+│         Avg displacement in data: 0.16855
+└         Weight/Scale: 0.93377048301538   Bias/Offset: 0.1264803888275916
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2501]: 0.31101
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55768
-[36m[1m└ [22m[39m        Weight/Scale: 0.8703393886133541   Bias/Offset: 0.1093804561057333
+┌ Info:   Loss [2451]: 0.02583
+│         Avg displacement in data: 0.16073
+└         Weight/Scale: 0.9388520414079942   Bias/Offset: 0.12791395626912494
 
 
-1592.148114 seconds (9.51 G allocations: 399.489 GiB, 26.52% gc time, 0.12% compilation time)
+┌ Info:   Loss [2501]: 0.02436
+│         Avg displacement in data: 0.15606
+└         Weight/Scale: 0.9435084439202593   Bias/Offset: 0.13054152045910392
 
 
+1249.549265 seconds (9.50 G allocations: 399.172 GiB, 35.60% gc time, 0.08% compilation time)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_52.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_53.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_54.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_55.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Friction model 1 mse: 0.2565107365142229</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_57.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_58.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Run: 2/2  Epoch: 1/5
 
 
+┌ Info:   Loss [2551]: 0.02389
+│         Avg displacement in data: 0.15455
+└         Weight/Scale: 0.9443836770512546   Bias/Offset: 0.13120218301871983
 
 
+┌ Info:   Loss [2601]: 0.02342
+│         Avg displacement in data: 0.15302
+└         Weight/Scale: 0.9453622009056729   Bias/Offset: 0.13204175017282996
 
 
+┌ Info:   Loss [2651]: 0.02294
+│         Avg displacement in data: 0.15147
+└         Weight/Scale: 0.9465255337464985   Bias/Offset: 0.1333018540989368
 
 
+┌ Info:   Loss [2701]: 0.02247
+│         Avg displacement in data: 0.14989
+└         Weight/Scale: 0.9476085335554452   Bias/Offset: 0.13475333077629284
 
 
+┌ Info:   Loss [2751]: 0.02201
+│         Avg displacement in data: 0.14836
+└         Weight/Scale: 0.9484546425965931   Bias/Offset: 0.1362556816135642
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mFriction model 1 mse: 0.2565107365142229
+┌ Info:   Loss [2801]: 0.02154
+│         Avg displacement in data: 0.14676
+└         Weight/Scale: 0.9489807633421906   Bias/Offset: 0.13773459491578594
 
 
+┌ Info:   Loss [2851]: 0.02109
+│         Avg displacement in data: 0.14524
+└         Weight/Scale: 0.9491377435120033   Bias/Offset: 0.13913613669320635
 
 
+┌ Info:   Loss [2901]: 0.02065
+│         Avg displacement in data: 0.1437
+└         Weight/Scale: 0.9488889255694373   Bias/Offset: 0.1403998391224896
 
 
+┌ Info:   Loss [2951]: 0.02025
+│         Avg displacement in data: 0.1423
+└         Weight/Scale: 0.948305036817145   Bias/Offset: 0.1413679458548269
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 2/2  Epoch: 1/5
+┌ Info:   Loss [3001]: 0.0198
+│         Avg displacement in data: 0.14073
+└         Weight/Scale: 0.9476414329576246   Bias/Offset: 0.14202922985067376
+[ Info: Run: 2/2  Epoch: 2/5
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2551]: 0.30895
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55583
-[36m[1m└ [22m[39m        Weight/Scale: 0.865868917081859   Bias/Offset: 0.10484179983090969
+┌ Info:   Loss [3051]: 0.01967
+│         Avg displacement in data: 0.14027
+└         Weight/Scale: 0.9475026635324231   Bias/Offset: 0.14203996190210344
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2601]: 0.30783
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55483
-[36m[1m└ [22m[39m        Weight/Scale: 0.8638524480738081   Bias/Offset: 0.10220971624983863
+┌ Info:   Loss [3101]: 0.01951
+│         Avg displacement in data: 0.13968
+└         Weight/Scale: 0.9473106657234419   Bias/Offset: 0.14212968253557576
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2651]: 0.30638
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55352
-[36m[1m└ [22m[39m        Weight/Scale: 0.8647129617206921   Bias/Offset: 0.10152303530364712
+┌ Info:   Loss [3151]: 0.01934
+│         Avg displacement in data: 0.13907
+└         Weight/Scale: 0.9471070019315004   Bias/Offset: 0.1423279358232696
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2701]: 0.30266
-[36m[1m│ [22m[39m        Avg displacement in data: 0.55015
-[36m[1m└ [22m[39m        Weight/Scale: 0.8676287414892268   Bias/Offset: 0.10193598097707213
+┌ Info:   Loss [3201]: 0.01914
+│         Avg displacement in data: 0.13834
+└         Weight/Scale: 0.9468683298765508   Bias/Offset: 0.142600706098151
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2751]: 0.28735
-[36m[1m│ [22m[39m        Avg displacement in data: 0.53605
-[36m[1m└ [22m[39m        Weight/Scale: 0.8741706294230536   Bias/Offset: 0.10412106860178144
+┌ Info:   Loss [3251]: 0.0189
+│         Avg displacement in data: 0.13747
+└         Weight/Scale: 0.9465530923022898   Bias/Offset: 0.14289374222243564
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2801]: 0.26172
-[36m[1m│ [22m[39m        Avg displacement in data: 0.51158
-[36m[1m└ [22m[39m        Weight/Scale: 0.8824586789787278   Bias/Offset: 0.10886909070543686
+┌ Info:   Loss [3301]: 0.01877
+│         Avg displacement in data: 0.13701
+└         Weight/Scale: 0.9461226835532487   Bias/Offset: 0.14315610718672334
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2851]: 0.21962
-[36m[1m│ [22m[39m        Avg displacement in data: 0.46864
-[36m[1m└ [22m[39m        Weight/Scale: 0.8926508661459169   Bias/Offset: 0.11775511161240639
+┌ Info:   Loss [3351]: 0.01842
+│         Avg displacement in data: 0.13572
+└         Weight/Scale: 0.9455482073556348   Bias/Offset: 0.14334735998326212
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2901]: 0.14946
-[36m[1m│ [22m[39m        Avg displacement in data: 0.3866
-[36m[1m└ [22m[39m        Weight/Scale: 0.9076006213199981   Bias/Offset: 0.13336183920424222
+┌ Info:   Loss [3401]: 0.01821
+│         Avg displacement in data: 0.13496
+└         Weight/Scale: 0.9448097808074023   Bias/Offset: 0.14343626200191867
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [2951]: 0.12134
-[36m[1m│ [22m[39m        Avg displacement in data: 0.34833
-[36m[1m└ [22m[39m        Weight/Scale: 0.9170116617954713   Bias/Offset: 0.14323234578855631
+┌ Info:   Loss [3451]: 0.01792
+│         Avg displacement in data: 0.13385
+└         Weight/Scale: 0.9438945578000661   Bias/Offset: 0.14339816658601043
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3001]: 0.10614
-[36m[1m│ [22m[39m        Avg displacement in data: 0.3258
-[36m[1m└ [22m[39m        Weight/Scale: 0.9228902583110763   Bias/Offset: 0.14927141142529382
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 2/2  Epoch: 2/5
+┌ Info:   Loss [3501]: 0.01764
+│         Avg displacement in data: 0.13283
+└         Weight/Scale: 0.9427952659703767   Bias/Offset: 0.14321324274162572
+[ Info: Run: 2/2  Epoch: 3/5
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3051]: 0.09507
-[36m[1m│ [22m[39m        Avg displacement in data: 0.30834
-[36m[1m└ [22m[39m        Weight/Scale: 0.9275604518162646   Bias/Offset: 0.15389487227491172
+┌ Info:   Loss [3551]: 0.01752
+│         Avg displacement in data: 0.13238
+└         Weight/Scale: 0.9425093455320404   Bias/Offset: 0.14308604589816132
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3101]: 0.0869
-[36m[1m│ [22m[39m        Avg displacement in data: 0.29478
-[36m[1m└ [22m[39m        Weight/Scale: 0.9311344955230318   Bias/Offset: 0.15716987905274094
+┌ Info:   Loss [3601]: 0.01747
+│         Avg displacement in data: 0.13219
+└         Weight/Scale: 0.9421161317134575   Bias/Offset: 0.14296645466128585
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3151]: 0.08072
-[36m[1m│ [22m[39m        Avg displacement in data: 0.28411
-[36m[1m└ [22m[39m        Weight/Scale: 0.9337312330021165   Bias/Offset: 0.15913588968888526
+┌ Info:   Loss [3651]: 0.01736
+│         Avg displacement in data: 0.13177
+└         Weight/Scale: 0.9416209262944967   Bias/Offset: 0.14283309003334738
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3201]: 0.07564
-[36m[1m│ [22m[39m        Avg displacement in data: 0.27503
-[36m[1m└ [22m[39m        Weight/Scale: 0.9356004615657829   Bias/Offset: 0.16005751289887202
+┌ Info:   Loss [3701]: 0.01721
+│         Avg displacement in data: 0.13119
+└         Weight/Scale: 0.9410344393167364   Bias/Offset: 0.14268293383924002
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3251]: 0.07139
-[36m[1m│ [22m[39m        Avg displacement in data: 0.26718
-[36m[1m└ [22m[39m        Weight/Scale: 0.9369181376226434   Bias/Offset: 0.16015191647458524
+┌ Info:   Loss [3751]: 0.01707
+│         Avg displacement in data: 0.13064
+└         Weight/Scale: 0.9403514325129568   Bias/Offset: 0.14250090739761845
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3301]: 0.06772
-[36m[1m│ [22m[39m        Avg displacement in data: 0.26023
-[36m[1m└ [22m[39m        Weight/Scale: 0.9378320827164826   Bias/Offset: 0.15962489348861286
+┌ Info:   Loss [3801]: 0.01687
+│         Avg displacement in data: 0.12988
+└         Weight/Scale: 0.9395644355415246   Bias/Offset: 0.1422715918713994
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3351]: 0.06447
-[36m[1m│ [22m[39m        Avg displacement in data: 0.25391
-[36m[1m└ [22m[39m        Weight/Scale: 0.938474831562334   Bias/Offset: 0.15867190232930425
+┌ Info:   Loss [3851]: 0.0167
+│         Avg displacement in data: 0.12922
+└         Weight/Scale: 0.9386673605599206   Bias/Offset: 0.1419820824633829
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3401]: 0.06158
-[36m[1m│ [22m[39m        Avg displacement in data: 0.24814
-[36m[1m└ [22m[39m        Weight/Scale: 0.9389573118592702   Bias/Offset: 0.1574588785469841
+┌ Info:   Loss [3901]: 0.01648
+│         Avg displacement in data: 0.12836
+└         Weight/Scale: 0.9376561792230615   Bias/Offset: 0.1416221574590851
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3451]: 0.05893
-[36m[1m│ [22m[39m        Avg displacement in data: 0.24276
-[36m[1m└ [22m[39m        Weight/Scale: 0.939364939236947   Bias/Offset: 0.15611292113139866
+┌ Info:   Loss [3951]: 0.01629
+│         Avg displacement in data: 0.12762
+└         Weight/Scale: 0.9365287071495296   Bias/Offset: 0.14118370644192874
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3501]: 0.0565
-[36m[1m│ [22m[39m        Avg displacement in data: 0.23771
-[36m[1m└ [22m[39m        Weight/Scale: 0.93975867149015   Bias/Offset: 0.15472420514970966
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 2/2  Epoch: 3/5
+┌ Info:   Loss [4001]: 0.01603
+│         Avg displacement in data: 0.12662
+└         Weight/Scale: 0.9352844674369512   Bias/Offset: 0.14066037491146427
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3551]: 0.05358
-[36m[1m│ [22m[39m        Avg displacement in data: 0.23147
-[36m[1m└ [22m[39m        Weight/Scale: 0.9406082687109908   Bias/Offset: 0.1523305717462696
+[ Info: Run: 2/2  Epoch: 4/5
+┌ Info:   Loss [4051]: 0.01595
+│         Avg displacement in data: 0.12629
+└         Weight/Scale: 0.9349236991962923   Bias/Offset: 0.14044310702149562
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3601]: 0.05087
-[36m[1m│ [22m[39m        Avg displacement in data: 0.22555
-[36m[1m└ [22m[39m        Weight/Scale: 0.9418989736220104   Bias/Offset: 0.14946332620879285
+┌ Info:   Loss [4101]: 0.01585
+│         Avg displacement in data: 0.12591
+└         Weight/Scale: 0.9344920995521223   Bias/Offset: 0.14025872179849427
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3651]: 0.04838
-[36m[1m│ [22m[39m        Avg displacement in data: 0.21995
-[36m[1m└ [22m[39m        Weight/Scale: 0.9437434953253885   Bias/Offset: 0.14670238385789588
+┌ Info:   Loss [4151]: 0.01574
+│         Avg displacement in data: 0.12547
+└         Weight/Scale: 0.9339308205398815   Bias/Offset: 0.14001959484400914
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3701]: 0.04607
-[36m[1m│ [22m[39m        Avg displacement in data: 0.21463
-[36m[1m└ [22m[39m        Weight/Scale: 0.9459340540931268   Bias/Offset: 0.1441647485986969
+┌ Info:   Loss [4201]: 0.01562
+│         Avg displacement in data: 0.12499
+└         Weight/Scale: 0.9332600069257548   Bias/Offset: 0.13973282833140713
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3751]: 0.0439
-[36m[1m│ [22m[39m        Avg displacement in data: 0.20953
-[36m[1m└ [22m[39m        Weight/Scale: 0.9482709523991407   Bias/Offset: 0.141868106073335
+┌ Info:   Loss [4251]: 0.01547
+│         Avg displacement in data: 0.1244
+└         Weight/Scale: 0.9324867681015334   Bias/Offset: 0.13939712699854712
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3801]: 0.04188
-[36m[1m│ [22m[39m        Avg displacement in data: 0.20464
-[36m[1m└ [22m[39m        Weight/Scale: 0.9505856033749402   Bias/Offset: 0.1397975059236731
+┌ Info:   Loss [4301]: 0.0153
+│         Avg displacement in data: 0.1237
+└         Weight/Scale: 0.9316147538460194   Bias/Offset: 0.1390096351016226
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3851]: 0.04004
-[36m[1m│ [22m[39m        Avg displacement in data: 0.20009
-[36m[1m└ [22m[39m        Weight/Scale: 0.952751849668781   Bias/Offset: 0.1379347281071659
+┌ Info:   Loss [4351]: 0.01513
+│         Avg displacement in data: 0.123
+└         Weight/Scale: 0.9306465308496872   Bias/Offset: 0.13856735084100535
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3901]: 0.03816
-[36m[1m│ [22m[39m        Avg displacement in data: 0.19535
-[36m[1m└ [22m[39m        Weight/Scale: 0.9546807057213232   Bias/Offset: 0.13626829874625646
+┌ Info:   Loss [4401]: 0.01497
+│         Avg displacement in data: 0.12234
+└         Weight/Scale: 0.9295846609046141   Bias/Offset: 0.13806775562624218
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [3951]: 0.03651
-[36m[1m│ [22m[39m        Avg displacement in data: 0.19109
-[36m[1m└ [22m[39m        Weight/Scale: 0.9563089354763384   Bias/Offset: 0.13479338307011363
+┌ Info:   Loss [4451]: 0.01475
+│         Avg displacement in data: 0.12143
+└         Weight/Scale: 0.9284322598302976   Bias/Offset: 0.13750909469044048
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4001]: 0.03479
-[36m[1m│ [22m[39m        Avg displacement in data: 0.18652
-[36m[1m└ [22m[39m        Weight/Scale: 0.9575898905240892   Bias/Offset: 0.13350835610932568
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 2/2  Epoch: 4/5
+┌ Info:   Loss [4501]: 0.01454
+│         Avg displacement in data: 0.12059
+└         Weight/Scale: 0.9271932353578742   Bias/Offset: 0.13689045307553355
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4051]: 0.03314
-[36m[1m│ [22m[39m        Avg displacement in data: 0.18203
-[36m[1m└ [22m[39m        Weight/Scale: 0.9575200291798716   Bias/Offset: 0.1325411207837143
+[ Info: Run: 2/2  Epoch: 5/5
+┌ Info:   Loss [4551]: 0.01444
+│         Avg displacement in data: 0.12018
+└         Weight/Scale: 0.9268383095651372   Bias/Offset: 0.13666041102195892
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4101]: 0.03159
-[36m[1m│ [22m[39m        Avg displacement in data: 0.17773
-[36m[1m└ [22m[39m        Weight/Scale: 0.9572243713998416   Bias/Offset: 0.13107469494987634
+┌ Info:   Loss [4601]: 0.01439
+│         Avg displacement in data: 0.11997
+└         Weight/Scale: 0.9264318366933767   Bias/Offset: 0.13646736602360354
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4151]: 0.03021
-[36m[1m│ [22m[39m        Avg displacement in data: 0.17382
-[36m[1m└ [22m[39m        Weight/Scale: 0.9573028528314101   Bias/Offset: 0.1299305691758129
+┌ Info:   Loss [4651]: 0.01428
+│         Avg displacement in data: 0.11951
+└         Weight/Scale: 0.9258972470670684   Bias/Offset: 0.13620979304824643
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4201]: 0.02886
-[36m[1m│ [22m[39m        Avg displacement in data: 0.1699
-[36m[1m└ [22m[39m        Weight/Scale: 0.9576336196755333   Bias/Offset: 0.1290674077050791
+┌ Info:   Loss [4701]: 0.01416
+│         Avg displacement in data: 0.11899
+└         Weight/Scale: 0.9252578411536909   Bias/Offset: 0.13589935132857142
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4251]: 0.02771
-[36m[1m│ [22m[39m        Avg displacement in data: 0.16645
-[36m[1m└ [22m[39m        Weight/Scale: 0.9580666439167957   Bias/Offset: 0.1283856936735203
+┌ Info:   Loss [4751]: 0.01405
+│         Avg displacement in data: 0.11852
+└         Weight/Scale: 0.9245237522597297   Bias/Offset: 0.13553867434253722
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4301]: 0.02661
-[36m[1m│ [22m[39m        Avg displacement in data: 0.16312
-[36m[1m└ [22m[39m        Weight/Scale: 0.958506642073567   Bias/Offset: 0.12783999344445554
+┌ Info:   Loss [4801]: 0.01392
+│         Avg displacement in data: 0.11797
+└         Weight/Scale: 0.9237022942562678   Bias/Offset: 0.13512928253451162
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4351]: 0.02573
-[36m[1m│ [22m[39m        Avg displacement in data: 0.16041
-[36m[1m└ [22m[39m        Weight/Scale: 0.9588894067560088   Bias/Offset: 0.12740983331907674
+┌ Info:   Loss [4851]: 0.01378
+│         Avg displacement in data: 0.11738
+└         Weight/Scale: 0.9227996210423757   Bias/Offset: 0.13467236319314868
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4401]: 0.02482
-[36m[1m│ [22m[39m        Avg displacement in data: 0.15754
-[36m[1m└ [22m[39m        Weight/Scale: 0.9591729469234931   Bias/Offset: 0.12709992327007716
+┌ Info:   Loss [4901]: 0.01361
+│         Avg displacement in data: 0.11668
+└         Weight/Scale: 0.921821600224855   Bias/Offset: 0.13416925489927584
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4451]: 0.02406
-[36m[1m│ [22m[39m        Avg displacement in data: 0.15511
-[36m[1m└ [22m[39m        Weight/Scale: 0.9593253685605051   Bias/Offset: 0.12693876199627696
+┌ Info:   Loss [4951]: 0.01344
+│         Avg displacement in data: 0.11595
+└         Weight/Scale: 0.9207742394690919   Bias/Offset: 0.13362167904520408
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4501]: 0.02339
-[36m[1m│ [22m[39m        Avg displacement in data: 0.15294
-[36m[1m└ [22m[39m        Weight/Scale: 0.9593126167354866   Bias/Offset: 0.12697406117521415
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mRun: 2/2  Epoch: 5/5
+┌ Info:   Loss [5001]: 0.01328
+│         Avg displacement in data: 0.11525
+└         Weight/Scale: 0.9196638753340887   Bias/Offset: 0.13303183712412048
 
 
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4551]: 0.02279
-[36m[1m│ [22m[39m        Avg displacement in data: 0.15098
-[36m[1m└ [22m[39m        Weight/Scale: 0.958907747560574   Bias/Offset: 0.12672501304420172
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4601]: 0.02228
-[36m[1m│ [22m[39m        Avg displacement in data: 0.14927
-[36m[1m└ [22m[39m        Weight/Scale: 0.9585414936547457   Bias/Offset: 0.12648655711488
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4651]: 0.02182
-[36m[1m│ [22m[39m        Avg displacement in data: 0.14772
-[36m[1m└ [22m[39m        Weight/Scale: 0.9584038286611578   Bias/Offset: 0.12720274961459596
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4701]: 0.02141
-[36m[1m│ [22m[39m        Avg displacement in data: 0.14633
-[36m[1m└ [22m[39m        Weight/Scale: 0.9581097297939963   Bias/Offset: 0.1285691843802691
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4751]: 0.02102
-[36m[1m│ [22m[39m        Avg displacement in data: 0.14499
-[36m[1m└ [22m[39m        Weight/Scale: 0.9573781312364167   Bias/Offset: 0.13034570328299325
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4801]: 0.02068
-[36m[1m│ [22m[39m        Avg displacement in data: 0.14379
-[36m[1m└ [22m[39m        Weight/Scale: 0.9560671312278455   Bias/Offset: 0.13242414120953155
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4851]: 0.02029
-[36m[1m│ [22m[39m        Avg displacement in data: 0.14243
-[36m[1m└ [22m[39m        Weight/Scale: 0.9541340483575846   Bias/Offset: 0.13477912844179205
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4901]: 0.01984
-[36m[1m│ [22m[39m        Avg displacement in data: 0.14085
-[36m[1m└ [22m[39m        Weight/Scale: 0.9515969941942308   Bias/Offset: 0.13740837857584134
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [4951]: 0.01937
-[36m[1m│ [22m[39m        Avg displacement in data: 0.13918
-[36m[1m└ [22m[39m        Weight/Scale: 0.9485195743831771   Bias/Offset: 0.14029928529897503
-
-
-[36m[1m┌ [22m[39m[36m[1mInfo: [22m[39m  Loss [5001]: 0.01889
-[36m[1m│ [22m[39m        Avg displacement in data: 0.13744
-[36m[1m└ [22m[39m        Weight/Scale: 0.9449990331496735   Bias/Offset: 0.14340177300441798
-
-
-1581.465764 seconds (9.46 G allocations: 397.472 GiB, 26.31% gc time, 0.12% compilation time)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mFriction model 1 mse: 0.2565107365142229
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mFriction model 2 mse: 0.2565107365142229</code></pre><p>Finally, the FMUs are cleaned-up.</p><pre><code class="language-julia hljs">unloadFMU(simpleFMU)
+1231.162556 seconds (9.46 G allocations: 397.213 GiB, 35.40% gc time, 0.07% compilation time)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_111.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_112.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_113.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_114.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Friction model 1 mse: 0.2565107365142229
+[ Info: Friction model 2 mse: 0.2565107365142229</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_116.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_117.svg" alt="svg"/></p><p>Finally, the FMUs are cleaned-up.</p><pre><code class="language-julia hljs">unloadFMU(simpleFMU)
 unloadFMU(realFMU)</code></pre><h3 id="Summary"><a class="docs-heading-anchor" href="#Summary">Summary</a><a id="Summary-1"></a><a class="docs-heading-anchor-permalink" href="#Summary" title="Permalink"></a></h3><p>Based on the plots, it can be seen that the curves of the <em>realFMU</em> and the <em>neuralFMU</em> are very close. The <em>neuralFMU</em> is able to learn the friction and displacement model.</p><h3 id="Source"><a class="docs-heading-anchor" href="#Source">Source</a><a id="Source-1"></a><a class="docs-heading-anchor-permalink" href="#Source" title="Permalink"></a></h3><p>[1] Tobias Thummerer, Lars Mikelsons and Josef Kircher. 2021. <strong>NeuralFMU: towards structural integration of FMUs into neural networks.</strong> Martin Sjölund, Lena Buffoni, Adrian Pop and Lennart Ochel (Ed.). Proceedings of 14th Modelica Conference 2021, Linköping, Sweden, September 20-24, 2021. Linköping University Electronic Press, Linköping (Linköping Electronic Conference Proceedings ; 181), 297-306. <a href="https://doi.org/10.3384/ecp21181297">DOI: 10.3384/ecp21181297</a></p><h2 id="Build-information"><a class="docs-heading-anchor" href="#Build-information">Build information</a><a id="Build-information-1"></a><a class="docs-heading-anchor-permalink" href="#Build-information" title="Permalink"></a></h2><p>This example was automatically built at:</p><pre><code class="language-julia hljs"># check package build information for reproducibility
-import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">[32m[1mStatus[22m[39m `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
-  [90m[0c46a032] [39mDifferentialEquations v8.1.1
-  [90m[14a09403] [39mFMI v1.0.1
-  [90m[fabad875] [39mFMIFlux v1.0.0 `D:\a\FMIFlux.jl\FMIFlux.jl`
-  [90m[9fcbc62e] [39mFMIImport v1.4.2
-  [90m[724179cf] [39mFMIZoo v1.4.1
-  [90m[587475ba] [39mFlux v0.16.15
-  [90m[7073ff75] [39mIJulia v1.34.4
-  [90m[033835bb] [39mJLD2 v0.6.7
-  [90m[b964fa9f] [39mLaTeXStrings v1.4.1
-  [90m[f0f68f2c] [39mPlotlyJS v0.18.18
-  [90m[91a5bcdd] [39mPlots v1.41.9
-  [90m[9a3f8284] [39mRandom</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../juliacon_2023/">« JuliaCon 2023</a><a class="docs-footer-nextpage" href="../workshops/">Pluto Workshops »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 12:55">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">Status `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
+  [0c46a032] DifferentialEquations v8.1.1
+  [14a09403] FMI v1.0.1
+  [fabad875] FMIFlux v1.0.0 `D:\a\FMIFlux.jl\FMIFlux.jl`
+  [9fcbc62e] FMIImport v1.4.2
+  [724179cf] FMIZoo v1.4.1
+⌃ [587475ba] Flux v0.16.15
+  [7073ff75] IJulia v1.34.5
+  [033835bb] JLD2 v0.6.7
+  [b964fa9f] LaTeXStrings v1.4.1
+  [f0f68f2c] PlotlyJS v0.18.18
+  [91a5bcdd] Plots v1.41.10
+  [9a3f8284] Random
+Info Packages marked with ⌃ have new versions available and may be upgradable.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../juliacon_2023/">« JuliaCon 2023</a><a class="docs-footer-nextpage" href="../workshops/">Pluto Workshops »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 14:44">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

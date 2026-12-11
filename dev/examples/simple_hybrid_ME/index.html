@@ -28,8 +28,6 @@ info(fmu_gt)   </code></pre><pre><code class="nohighlight hljs">################
 	Inputs:				0
 	Outputs:			0
 	States:				2
-
-
 		33554432 [&quot;mass.s&quot;]
 		33554433 [&quot;mass.v_relfric&quot;, &quot;mass.v&quot;]
 	Parameters:			12
@@ -66,9 +64,9 @@ vrs = [&quot;mass.s&quot;, &quot;mass.v&quot;, &quot;mass.a&quot;]
 sol_gt = simulate(fmu_gt, (tStart, tStop); recordValues=vrs, saveat=tSave, x0=x0)    
 
 # ... and plot it! (but only the recorded values, not the states)
-plot(sol_gt; states=false)                                                                    </code></pre><pre><code class="nohighlight hljs">[34mSimulating ME-FMU ...   0%|█                            |  ETA: N/A[39m
+plot(sol_gt; states=false)                                                                    </code></pre><pre><code class="nohighlight hljs">Simulating ME-FMU ...   0%|█                            |  ETA: N/A
 
-[34mSimulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:15[39m</code></pre><p>After the simulation, specific variables can be extracted. We will use them for the later training - as training data!</p><pre><code class="language-julia hljs">pos_gt = getValue(sol_gt, &quot;mass.s&quot;)</code></pre><pre><code class="nohighlight hljs">501-element Vector{Float64}:
+Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:15</code></pre><p><img src="../simple_hybrid_ME_files/simple_hybrid_ME_10_2.svg" alt="svg"/></p><p>After the simulation, specific variables can be extracted. We will use them for the later training - as training data!</p><pre><code class="language-julia hljs">pos_gt = getValue(sol_gt, &quot;mass.s&quot;)</code></pre><pre><code class="nohighlight hljs">501-element Vector{Float64}:
  0.5
  0.5002131418271644
  0.500854887495059
@@ -132,7 +130,7 @@ plot(sol_fmu)</code></pre><pre><code class="nohighlight hljs">##################
 		Get/Set State:		true
 		Serialize State:	true
 		Dir. Derivatives:	true
-##################### End information for FMU #####################</code></pre><h3 id="Neural-FMU"><a class="docs-heading-anchor" href="#Neural-FMU">Neural FMU</a><a id="Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Neural-FMU" title="Permalink"></a></h3><p>Now the fun begins, let&#39;s combine the loaded FMU and the ANN! </p><pre><code class="language-julia hljs"># get number of states
+##################### End information for FMU #####################</code></pre><p><img src="../simple_hybrid_ME_files/simple_hybrid_ME_16_2.svg" alt="svg"/></p><h3 id="Neural-FMU"><a class="docs-heading-anchor" href="#Neural-FMU">Neural FMU</a><a id="Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Neural-FMU" title="Permalink"></a></h3><p>Now the fun begins, let&#39;s combine the loaded FMU and the ANN! </p><pre><code class="language-julia hljs"># get number of states
 numStates = getNumberOfStates(fmu)
 
 net = Chain(x -&gt; fmu(x=x, dx_refs=:all),    # we can use the FMU just like any other neural network layer!
@@ -142,7 +140,7 @@ net = Chain(x -&gt; fmu(x=x, dx_refs=:all),    # we can use the FMU just like an
 
 # the neural FMU is constructed by providing the FMU, the net topology, start and stop time and a solver (here: Tsit5)
 neuralFMU = ME_NeuralFMU(fmu, net, (tStart, tStop), Tsit5(); saveat=tSave);</code></pre><p>Now, we can check how the neural FMU performs before the actual training!</p><pre><code class="language-julia hljs">solutionBefore = neuralFMU(x0)
-plot(solutionBefore)</code></pre><p>Not that ideal... let&#39;s add our ground truth data to compare!</p><pre><code class="language-julia hljs">plot!(sol_gt; values=false)</code></pre><p>Ufff... only the starting state for position and velocity is correct. Training seems a good idea here!</p><h3 id="Loss-function"><a class="docs-heading-anchor" href="#Loss-function">Loss function</a><a id="Loss-function-1"></a><a class="docs-heading-anchor-permalink" href="#Loss-function" title="Permalink"></a></h3><p>Before we can train the neural FMU, we need to define a loss function. We use the common mean-squared-error (MSE) here.</p><pre><code class="language-julia hljs">function loss(p)
+plot(solutionBefore)</code></pre><p><img src="../simple_hybrid_ME_files/simple_hybrid_ME_20_0.svg" alt="svg"/></p><p>Not that ideal... let&#39;s add our ground truth data to compare!</p><pre><code class="language-julia hljs">plot!(sol_gt; values=false)</code></pre><p><img src="../simple_hybrid_ME_files/simple_hybrid_ME_22_0.svg" alt="svg"/></p><p>Ufff... only the starting state for position and velocity is correct. Training seems a good idea here!</p><h3 id="Loss-function"><a class="docs-heading-anchor" href="#Loss-function">Loss function</a><a id="Loss-function-1"></a><a class="docs-heading-anchor-permalink" href="#Loss-function" title="Permalink"></a></h3><p>Before we can train the neural FMU, we need to define a loss function. We use the common mean-squared-error (MSE) here.</p><pre><code class="language-julia hljs">function loss(p)
     # simulate the neural FMU by calling it
     sol_nfmu = neuralFMU(x0; p=p)
 
@@ -170,94 +168,95 @@ FMIFlux.train!(
     Iterators.repeated((), 500), 
     optim; 
     cb=()-&gt;callback(p)
-) </code></pre><pre><code class="nohighlight hljs">[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [1]: 0.061169
+) </code></pre><pre><code class="nohighlight hljs">[ Info: Loss [1]: 0.061169
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [21]: 0.040777
+[ Info: Loss [21]: 0.040777
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [41]: 0.04044
+[ Info: Loss [41]: 0.04044
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [61]: 0.039736
+[ Info: Loss [61]: 0.039736
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [81]: 0.039079
+[ Info: Loss [81]: 0.039079
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [101]: 0.038138
+[ Info: Loss [101]: 0.038138
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [121]: 0.035549
+[ Info: Loss [121]: 0.035549
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [141]: 0.021025
+[ Info: Loss [141]: 0.021025
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [161]: 0.006504
+[ Info: Loss [161]: 0.006504
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [181]: 0.004409
+[ Info: Loss [181]: 0.004409
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [201]: 0.003924
+[ Info: Loss [201]: 0.003924
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [221]: 0.00363
+[ Info: Loss [221]: 0.00363
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [241]: 0.003368
+[ Info: Loss [241]: 0.003368
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [261]: 0.00312
+[ Info: Loss [261]: 0.00312
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [281]: 0.002881
+[ Info: Loss [281]: 0.002881
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [301]: 0.002648
+[ Info: Loss [301]: 0.002648
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [321]: 0.002422
+[ Info: Loss [321]: 0.002422
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [341]: 0.002205
+[ Info: Loss [341]: 0.002205
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [361]: 0.001996
+[ Info: Loss [361]: 0.001996
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [381]: 0.001797
+[ Info: Loss [381]: 0.001797
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [401]: 0.001611
+[ Info: Loss [401]: 0.001611
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [421]: 0.001437
+[ Info: Loss [421]: 0.001437
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [441]: 0.001275
+[ Info: Loss [441]: 0.001275
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [461]: 0.001126
+[ Info: Loss [461]: 0.001126
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mLoss [481]: 0.000989</code></pre><h2 id="Results"><a class="docs-heading-anchor" href="#Results">Results</a><a id="Results-1"></a><a class="docs-heading-anchor-permalink" href="#Results" title="Permalink"></a></h2><p>Finally, we can compare the results before and after training, as well as the ground truth data:</p><pre><code class="language-julia hljs">solutionAfter = neuralFMU(x0)
+[ Info: Loss [481]: 0.000989</code></pre><h2 id="Results"><a class="docs-heading-anchor" href="#Results">Results</a><a id="Results-1"></a><a class="docs-heading-anchor-permalink" href="#Results" title="Permalink"></a></h2><p>Finally, we can compare the results before and after training, as well as the ground truth data:</p><pre><code class="language-julia hljs">solutionAfter = neuralFMU(x0)
 
 fig = plot(solutionBefore; stateIndices=1:1, label=&quot;Neural FMU (before)&quot;, ylabel=&quot;position [m]&quot;)
 plot!(fig, solutionAfter; stateIndices=1:1, label=&quot;Neural FMU (after)&quot;)
 plot!(fig, tSave, pos_gt; label=&quot;ground truth&quot;)
-fig</code></pre><p>Finally, the FMU is unloaded and memory released.</p><pre><code class="language-julia hljs">unloadFMU(fmu)</code></pre><h3 id="Source"><a class="docs-heading-anchor" href="#Source">Source</a><a id="Source-1"></a><a class="docs-heading-anchor-permalink" href="#Source" title="Permalink"></a></h3><p>[1] Tobias Thummerer, Lars Mikelsons and Josef Kircher. 2021. <strong>NeuralFMU: towards structural integration of FMUs into neural networks.</strong> Martin Sjölund, Lena Buffoni, Adrian Pop and Lennart Ochel (Ed.). Proceedings of 14th Modelica Conference 2021, Linköping, Sweden, September 20-24, 2021. Linköping University Electronic Press, Linköping (Linköping Electronic Conference Proceedings ; 181), 297-306. <a href="https://doi.org/10.3384/ecp21181297">DOI: 10.3384/ecp21181297</a></p><h2 id="Build-information"><a class="docs-heading-anchor" href="#Build-information">Build information</a><a id="Build-information-1"></a><a class="docs-heading-anchor-permalink" href="#Build-information" title="Permalink"></a></h2><p>This example was automatically built at:</p><pre><code class="language-julia hljs"># check package build information for reproducibility
-import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">[32m[1mStatus[22m[39m `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
-  [90m[0c46a032] [39mDifferentialEquations v8.1.1
-  [90m[14a09403] [39mFMI v1.0.1
-  [90m[fabad875] [39mFMIFlux v1.0.0 `D:\a\FMIFlux.jl\FMIFlux.jl`
-  [90m[9fcbc62e] [39mFMIImport v1.4.2
-  [90m[724179cf] [39mFMIZoo v1.4.1
-  [90m[587475ba] [39mFlux v0.16.15
-  [90m[7073ff75] [39mIJulia v1.34.4
-  [90m[033835bb] [39mJLD2 v0.6.7
-  [90m[b964fa9f] [39mLaTeXStrings v1.4.1
-  [90m[f0f68f2c] [39mPlotlyJS v0.18.18
-  [90m[91a5bcdd] [39mPlots v1.41.9
-  [90m[9a3f8284] [39mRandom</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../simple_hybrid_CS/">« Simple CS-NeuralFMU</a><a class="docs-footer-nextpage" href="../juliacon_2023/">JuliaCon 2023 »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 12:55">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+fig</code></pre><p><img src="../simple_hybrid_ME_files/simple_hybrid_ME_31_0.svg" alt="svg"/></p><p>Finally, the FMU is unloaded and memory released.</p><pre><code class="language-julia hljs">unloadFMU(fmu)</code></pre><h3 id="Source"><a class="docs-heading-anchor" href="#Source">Source</a><a id="Source-1"></a><a class="docs-heading-anchor-permalink" href="#Source" title="Permalink"></a></h3><p>[1] Tobias Thummerer, Lars Mikelsons and Josef Kircher. 2021. <strong>NeuralFMU: towards structural integration of FMUs into neural networks.</strong> Martin Sjölund, Lena Buffoni, Adrian Pop and Lennart Ochel (Ed.). Proceedings of 14th Modelica Conference 2021, Linköping, Sweden, September 20-24, 2021. Linköping University Electronic Press, Linköping (Linköping Electronic Conference Proceedings ; 181), 297-306. <a href="https://doi.org/10.3384/ecp21181297">DOI: 10.3384/ecp21181297</a></p><h2 id="Build-information"><a class="docs-heading-anchor" href="#Build-information">Build information</a><a id="Build-information-1"></a><a class="docs-heading-anchor-permalink" href="#Build-information" title="Permalink"></a></h2><p>This example was automatically built at:</p><pre><code class="language-julia hljs"># check package build information for reproducibility
+import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">Status `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
+  [0c46a032] DifferentialEquations v8.1.1
+  [14a09403] FMI v1.0.1
+  [fabad875] FMIFlux v1.0.0 `D:\a\FMIFlux.jl\FMIFlux.jl`
+  [9fcbc62e] FMIImport v1.4.2
+  [724179cf] FMIZoo v1.4.1
+⌃ [587475ba] Flux v0.16.15
+  [7073ff75] IJulia v1.34.5
+  [033835bb] JLD2 v0.6.7
+  [b964fa9f] LaTeXStrings v1.4.1
+  [f0f68f2c] PlotlyJS v0.18.18
+  [91a5bcdd] Plots v1.41.10
+  [9a3f8284] Random
+Info Packages marked with ⌃ have new versions available and may be upgradable.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../simple_hybrid_CS/">« Simple CS-NeuralFMU</a><a class="docs-footer-nextpage" href="../juliacon_2023/">JuliaCon 2023 »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 14:44">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
