@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>JuliaCon 2023 · FMIFlux.jl</title><meta name="title" content="JuliaCon 2023 · FMIFlux.jl"/><meta property="og:title" content="JuliaCon 2023 · FMIFlux.jl"/><meta property="twitter:title" content="JuliaCon 2023 · FMIFlux.jl"/><meta name="description" content="Documentation for FMIFlux.jl."/><meta property="og:description" content="Documentation for FMIFlux.jl."/><meta property="twitter:description" content="Documentation for FMIFlux.jl."/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../"><img src="../../assets/logo.png" alt="FMIFlux.jl logo"/></a><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Introduction</a></li><li><a class="tocitem" href="../../faq/">FAQ</a></li><li><input class="collapse-toggle" id="menuitem-3" type="checkbox" checked/><label class="tocitem" for="menuitem-3"><span class="docs-label">Examples</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../overview/">Overview</a></li><li><a class="tocitem" href="../simple_hybrid_CS/">Simple CS-NeuralFMU</a></li><li><a class="tocitem" href="../simple_hybrid_ME/">Simple ME-NeuralFMU</a></li><li class="is-active"><a class="tocitem" href>JuliaCon 2023</a><ul class="internal"><li><a class="tocitem" href="#Workshop-Video"><span>Workshop Video</span></a></li><li><a class="tocitem" href="#License"><span>License</span></a></li><li><a class="tocitem" href="#Introduction"><span>Introduction</span></a></li><li><a class="tocitem" href="#1.-Installing-/-Loading-the-Packages"><span>1. Installing / Loading the Packages</span></a></li><li><a class="tocitem" href="#2.-Loading-FMU-and-Data"><span>2. Loading FMU &amp; Data</span></a></li><li><a class="tocitem" href="#3.-NeuralFMU-setup"><span>3. NeuralFMU setup</span></a></li><li><a class="tocitem" href="#4.-Training-the-NeuralFMU"><span>4. Training the NeuralFMU</span></a></li><li class="toplevel"><a class="tocitem" href="#5.-Results"><span>5. Results</span></a></li><li class="toplevel"><a class="tocitem" href="#Optional:-Organize-as-module"><span>Optional: Organize as module</span></a></li></ul></li><li><a class="tocitem" href="../modelica_conference_2021/">Modelica Conference 2021</a></li><li><a class="tocitem" href="../workshops/">Pluto Workshops</a></li></ul></li><li><a class="tocitem" href="../../library/">Library Functions</a></li><li><a class="tocitem" href="../../fmi-tool-info/">FMI Compatibility Information</a></li><li><a class="tocitem" href="../../related/">Related Publication</a></li><li><a class="tocitem" href="../../contents/">Contents</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>JuliaCon 2023</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>JuliaCon 2023</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/JuliaFMI/FMIFlux.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Using-NeuralODEs-in-real-life-applications"><a class="docs-heading-anchor" href="#Using-NeuralODEs-in-real-life-applications">Using NeuralODEs in real life applications</a><a id="Using-NeuralODEs-in-real-life-applications-1"></a><a class="docs-heading-anchor-permalink" href="#Using-NeuralODEs-in-real-life-applications" title="Permalink"></a></h1><hr/><p>Tutorial by Tobias Thummerer | Last edit: September 24 2024</p><p>This workshop was held at the JuliaCon 2023 | July 25 2023 | MIT (Boston, USA)</p><p>Keywords: <em>#NeuralODE, #NeuralFMU, #SciML, #PeNODE, #HybridModeling</em></p><h2 id="Workshop-Video"><a class="docs-heading-anchor" href="#Workshop-Video">Workshop Video</a><a id="Workshop-Video-1"></a><a class="docs-heading-anchor-permalink" href="#Workshop-Video" title="Permalink"></a></h2><p><a href="https://www.youtube.com/watch?v=X_u0KlZizD4"><img src="https://img.youtube.com/vi/X_u0KlZizD4/0.jpg" alt="YouTube Video of Workshop"/></a></p><h2 id="License"><a class="docs-heading-anchor" href="#License">License</a><a id="License-1"></a><a class="docs-heading-anchor-permalink" href="#License" title="Permalink"></a></h2><pre><code class="language-julia hljs"># Copyright (c) 2023 Tobias Thummerer, Lars Mikelsons
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>JuliaCon 2023 · FMIFlux.jl</title><meta name="title" content="JuliaCon 2023 · FMIFlux.jl"/><meta property="og:title" content="JuliaCon 2023 · FMIFlux.jl"/><meta property="twitter:title" content="JuliaCon 2023 · FMIFlux.jl"/><meta name="description" content="Documentation for FMIFlux.jl."/><meta property="og:description" content="Documentation for FMIFlux.jl."/><meta property="twitter:description" content="Documentation for FMIFlux.jl."/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../"><img src="../../assets/logo.png" alt="FMIFlux.jl logo"/></a><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Introduction</a></li><li><a class="tocitem" href="../../faq/">FAQ</a></li><li><input class="collapse-toggle" id="menuitem-3" type="checkbox" checked/><label class="tocitem" for="menuitem-3"><span class="docs-label">Examples</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../overview/">Overview</a></li><li><a class="tocitem" href="../simple_hybrid_CS/">Simple CS-NeuralFMU</a></li><li><a class="tocitem" href="../simple_hybrid_ME/">Simple ME-NeuralFMU</a></li><li class="is-active"><a class="tocitem" href>JuliaCon 2023</a><ul class="internal"><li><a class="tocitem" href="#Workshop-Video"><span>Workshop Video</span></a></li><li><a class="tocitem" href="#License"><span>License</span></a></li><li><a class="tocitem" href="#Introduction"><span>Introduction</span></a></li><li><a class="tocitem" href="#1.-Installing-/-Loading-the-Packages"><span>1. Installing / Loading the Packages</span></a></li><li><a class="tocitem" href="#2.-Loading-FMU-and-Data"><span>2. Loading FMU &amp; Data</span></a></li><li><a class="tocitem" href="#3.-Neural-FMU-setup"><span>3. Neural FMU setup</span></a></li><li><a class="tocitem" href="#4.-Training-the-Neural-FMU"><span>4. Training the Neural FMU</span></a></li><li class="toplevel"><a class="tocitem" href="#5.-Results"><span>5. Results</span></a></li><li class="toplevel"><a class="tocitem" href="#Optional:-Organize-as-module"><span>Optional: Organize as module</span></a></li><li><a class="tocitem" href="#Build-information"><span>Build information</span></a></li></ul></li><li><a class="tocitem" href="../modelica_conference_2021/">Modelica Conference 2021</a></li><li><a class="tocitem" href="../workshops/">Pluto Workshops</a></li></ul></li><li><a class="tocitem" href="../../library/">Library Functions</a></li><li><a class="tocitem" href="../../fmi-tool-info/">FMI Compatibility Information</a></li><li><a class="tocitem" href="../../related/">Related Publication</a></li><li><a class="tocitem" href="../../contents/">Contents</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>JuliaCon 2023</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>JuliaCon 2023</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/JuliaFMI/FMIFlux.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Using-NeuralODEs-in-real-life-applications"><a class="docs-heading-anchor" href="#Using-NeuralODEs-in-real-life-applications">Using NeuralODEs in real life applications</a><a id="Using-NeuralODEs-in-real-life-applications-1"></a><a class="docs-heading-anchor-permalink" href="#Using-NeuralODEs-in-real-life-applications" title="Permalink"></a></h1><hr/><p>Tutorial by Tobias Thummerer | Last edit: December 3, 2025</p><p>This workshop was held at the JuliaCon 2023 | July 25, 2023 | MIT (Boston, USA)</p><p>Keywords: <em>#NeuralODE, #NeuralFMU, #SciML, #PeNODE, #HybridModeling</em></p><h2 id="Workshop-Video"><a class="docs-heading-anchor" href="#Workshop-Video">Workshop Video</a><a id="Workshop-Video-1"></a><a class="docs-heading-anchor-permalink" href="#Workshop-Video" title="Permalink"></a></h2><p><a href="https://www.youtube.com/watch?v=X_u0KlZizD4"><img src="https://img.youtube.com/vi/X_u0KlZizD4/0.jpg" alt="YouTube Video of Workshop"/></a></p><h2 id="License"><a class="docs-heading-anchor" href="#License">License</a><a id="License-1"></a><a class="docs-heading-anchor-permalink" href="#License" title="Permalink"></a></h2><pre><code class="language-julia hljs"># Copyright (c) 2023 Tobias Thummerer, Lars Mikelsons
 # Licensed under the MIT license. 
-# See LICENSE (https://github.com/thummeto/FMIFlux.jl/blob/main/LICENSE) file in the project root for details.
+# See LICENSE (https://github.com/JuliaFMI/FMIFlux.jl/blob/main/LICENSE) file in the project root for details.
 
-# This workshop was held at the JuliaCon2023 @ MIT (Boston)</code></pre><h2 id="Introduction"><a class="docs-heading-anchor" href="#Introduction">Introduction</a><a id="Introduction-1"></a><a class="docs-heading-anchor-permalink" href="#Introduction" title="Permalink"></a></h2><p>NeuralODEs lead to amazing results in academic examples. But the expectations are often being disappointed as soon as one tries to adapt this concept for real life use cases. Bad convergence behavior, handling of discontinuities and/or instabilities are just some of the stumbling blocks that might pop up during the first steps. During the workshop, we want to show how to integrate real life industrial models in NeuralODEs using FMI and present sophisticated training strategies.</p><p>This tutorial can be used in two ways:</p><ol><li>As a single script, showing how a NeuralFMU can be setup and trained. Results can be loaded from a precomputed hyperparameter optimization.</li><li>As a module (see sections <em>Optional: Organize as module</em>) together with the file <code>juliacon_2023_distributedhyperopt.jl</code> to perform your own distributed hyperparameter optimization.</li></ol><p>This workshops divides into five sections:</p><ol><li>Installing / Loading the Packages</li><li>Loading FMU &amp; Data</li><li>NeuralFMU setup</li><li>Training the NeuralFMU</li><li>Results</li></ol><h2 id="1.-Installing-/-Loading-the-Packages"><a class="docs-heading-anchor" href="#1.-Installing-/-Loading-the-Packages">1. Installing / Loading the Packages</a><a id="1.-Installing-/-Loading-the-Packages-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Installing-/-Loading-the-Packages" title="Permalink"></a></h2><p>Before we start modeling our NeuralODE, we load all required packages. If some packages are still missing, install them by typing <code>import Pkg; Pkg.add(&quot;[PKG-NAME]&quot;)</code>.</p><pre><code class="language-julia hljs"># Loading the required libraries
+# This workshop was held at the JuliaCon2023 @ MIT (Boston)</code></pre><h2 id="Introduction"><a class="docs-heading-anchor" href="#Introduction">Introduction</a><a id="Introduction-1"></a><a class="docs-heading-anchor-permalink" href="#Introduction" title="Permalink"></a></h2><p>Neural ODEs lead to amazing results in academic examples. But the expectations are often being disappointed as soon as one tries to adapt this concept for real life use cases. Bad convergence behavior, handling of discontinuities and/or instabilities are just some of the stumbling blocks that might pop up during the first steps. During the workshop, we want to show how to integrate real life industrial models in Neural ODEs using FMI and present sophisticated training strategies.</p><p>This tutorial can be used in two ways:</p><ol><li>As a single script, showing how a Neural FMU can be setup and trained. Results can be loaded from a precomputed hyperparameter optimization.</li><li>As a module (see sections <em>Optional: Organize as module</em>) together with the file <code>juliacon_2023_distributedhyperopt.jl</code> to perform your own distributed hyperparameter optimization.</li></ol><p>This workshop divides into five sections:</p><ol><li>Installing / Loading the Packages</li><li>Loading FMU &amp; Data</li><li>Neural FMU setup</li><li>Training the Neural FMU</li><li>Results</li></ol><h2 id="1.-Installing-/-Loading-the-Packages"><a class="docs-heading-anchor" href="#1.-Installing-/-Loading-the-Packages">1. Installing / Loading the Packages</a><a id="1.-Installing-/-Loading-the-Packages-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Installing-/-Loading-the-Packages" title="Permalink"></a></h2><p>Before we start modeling our NeuralODE, we load all required packages. If some packages are still missing, install them by typing <code>import Pkg; Pkg.add(&quot;[PKG-NAME]&quot;)</code>.</p><pre><code class="language-julia hljs"># Loading the required libraries
 using FMI           # import FMUs into Julia 
-using FMIFlux       # for NeuralFMUs
+using FMIFlux       # for Neural FMUs
 using FMIZoo        # a collection of demo models, including the VLDM
-using FMIFlux.Flux  # Machine Learning in Julia
-using DifferentialEquations: Tsit5 # for picking a NeuralFMU solver
+using Flux          # Machine Learning in Julia
+using DifferentialEquations: Tsit5 # for picking a Neural FMU solver
 
 import JLD2         # data format for saving/loading parameters
 
@@ -29,40 +29,14 @@ plot(data.speed_t,              # the time points the speed was captures (from d
      label=&quot;Data&quot;,              # the plot label
      title=&quot;WLTC (first 40%)&quot;,  # plot title
      xlabel=&quot;t [s]&quot;,            # plot x-label
-     ylabel=&quot;velocity [m/s]&quot;)   # plot y-label</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_11_0.svg" alt="svg"/></p><p>Further, we load validation data and have a look on it, too.</p><pre><code class="language-julia hljs"># load data (validation) from FMIZoo.jl
+     ylabel=&quot;velocity [m/s]&quot;)   # plot y-label</code></pre><p>Further, we load validation data and have a look on it, too.</p><pre><code class="language-julia hljs"># load data (validation) from FMIZoo.jl
 data_validation = VLDM(:validate, dt=dt)
 
 # plot the velocity consumption (validation data)
-plot(data_validation.speed_t, data_validation.speed_val; label=&quot;Data&quot;, ribbon=data_validation.speed_dev, fillalpha=0.3, title=&quot;WLTC (complete)&quot;, xlabel=&quot;t [s]&quot;, ylabel=&quot;velocity [m/s]&quot;)</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_13_0.svg" alt="svg"/></p><p>Let&#39;s extract a simulation starting time <code>tStart</code> and stopping time <code>tStop</code> from data - so we simulate as far as data is available. <code>tSave</code> are the points in time we want our ODE solution being saved later.</p><pre><code class="language-julia hljs"># start (`tStart`) and stop time (`tStop`) for simulation, saving time points for ODE solver (`tSave`)
+plot(data_validation.speed_t, data_validation.speed_val; label=&quot;Data&quot;, ribbon=data_validation.speed_dev, fillalpha=0.3, title=&quot;WLTC (complete)&quot;, xlabel=&quot;t [s]&quot;, ylabel=&quot;velocity [m/s]&quot;)</code></pre><p>Let&#39;s extract a simulation starting time <code>tStart</code> and stopping time <code>tStop</code> from data - so we simulate as far as data is available. <code>tSave</code> are the points in time we want our ODE solution being saved later.</p><pre><code class="language-julia hljs"># start (`tStart`) and stop time (`tStop`) for simulation, saving time points for ODE solver (`tSave`)
 tStart = data.consumption_t[1]
 tStop = data.consumption_t[end]
-tSave = data.consumption_t</code></pre><pre><code class="nohighlight hljs">5838-element Vector{Float64}:
-   0.0
-   0.1
-   0.2
-   0.3
-   0.4
-   0.5
-   0.6
-   0.7
-   0.8
-   0.9
-   1.0
-   1.1
-   1.2
-   ⋮
- 582.6
- 582.7
- 582.8
- 582.9
- 583.0
- 583.1
- 583.2
- 583.3
- 583.4
- 583.5
- 583.6
- 583.7</code></pre><p>So you can see time points are sampled with <code>dt=0.1</code> as specified and the cycle ranges from <span>$0.0s$</span> to <span>$583.7s$</span>.</p><p>Next is to get a value for the start state <code>x0</code>, so the initial state to solve the FMU and NeuralFMU.</p><pre><code class="language-julia hljs"># get start state vector from data (FMIZoo)
+tSave = data.consumption_t;</code></pre><p>So you can see time points are sampled with <code>dt=0.1</code> as specified and the cycle ranges from <span>$0.0s$</span> to <span>$583.7s$</span>.</p><p>Next is to get a value for the start state <code>x0</code>, so the initial state to solve the FMU and Neural FMU.</p><pre><code class="language-julia hljs"># get start state vector from data (FMIZoo)
 x0 = FMIZoo.getStateVector(data,    # the data container
                            tStart)  # the point in time where we want the state</code></pre><pre><code class="nohighlight hljs">6-element Vector{Float64}:
  0.0
@@ -72,9 +46,9 @@ x0 = FMIZoo.getStateVector(data,    # the data container
  0.0
  0.0</code></pre><p>In this special case, it&#39;s all zero, but this is not the default over different system!</p><p>Further, we can check for the loaded FMU parameters, that are paths to the used characteristic maps used in the model.</p><pre><code class="language-julia hljs"># have a look on the FMU parameters (these are the file paths to the characteristic maps, remaining parameters are set to default by the FMU)
 display(data.params)</code></pre><pre><code class="nohighlight hljs">Dict{String, Any} with 3 entries:
-  &quot;peFileName&quot; =&gt; &quot;C:\\Users\\runneradmin\\.julia\\packages\\FMIZoo\\WtBM9\\src…
-  &quot;edFileName&quot; =&gt; &quot;C:\\Users\\runneradmin\\.julia\\packages\\FMIZoo\\WtBM9\\src…
-  &quot;dcFileName&quot; =&gt; &quot;C:\\Users\\runneradmin\\.julia\\packages\\FMIZoo\\WtBM9\\src…</code></pre><p>After that, we load the FMU and have a look on its model meta data.</p><pre><code class="language-julia hljs"># load our FMU of the VLDM (we take it from the FMIZoo.jl, exported with Dymola 2020x)
+  &quot;peFileName&quot; =&gt; &quot;C:\\Users\\runneradmin\\.julia\\packages\\FMIZoo\\lpIdD\\src…
+  &quot;edFileName&quot; =&gt; &quot;C:\\Users\\runneradmin\\.julia\\packages\\FMIZoo\\lpIdD\\src…
+  &quot;dcFileName&quot; =&gt; &quot;C:\\Users\\runneradmin\\.julia\\packages\\FMIZoo\\lpIdD\\src…</code></pre><p>After that, we load the FMU and have a look on its model meta data.</p><pre><code class="language-julia hljs"># load our FMU of the VLDM (we take it from the FMIZoo.jl, exported with Dymola 2020x)
 fmu = loadFMU(&quot;VLDM&quot;, &quot;Dymola&quot;, &quot;2020x&quot;; type=:ME) 
 
 # let&#39;s have a look on the model meta data
@@ -93,10 +67,8 @@ info(fmu)</code></pre><pre><code class="nohighlight hljs">#################### B
 		33554433 [&quot;driver.brakePedalController.PI.x&quot;]
 		33554434 [&quot;drivingCycle.s&quot;]
 		33554435 [&quot;dynamics.accelerationCalculation.integrator.y&quot;]
-		33554436 [&quot;dynamics.accelerationCalculation.limiter.u&quot;, &quot;dynamics.accelerationCalculation.limIntegrator.y&quot;, &quot;dynamics.accelerationCalculation.limiter.simplifiedExpr&quot;]
+		33554436 [&quot;dynamics.accelerationCalculation.limIntegrator.y&quot;, &quot;dynamics.accelerationCalculation.limiter.u&quot;, &quot;dynamics.accelerationCalculation.limiter.simplifiedExpr&quot;]
 		33554437 [&quot;result.integrator.y&quot;]
-
-
 	Parameters:			102
 		16777216 [&quot;i_gear&quot;]
 		16777217 [&quot;rho_L&quot;]
@@ -133,7 +105,7 @@ display(resultFMU)</code></pre><pre><code class="nohighlight hljs">Model name:
 Success:
 	true
 f(x)-Evaluations:
-	In-place: 441149
+	In-place: 605764
 	Out-of-place: 0
 Jacobian-Evaluations:
 	∂ẋ_∂p: 0
@@ -151,23 +123,23 @@ Gradient-Evaluations:
 	∂y_∂t: 0
 	∂e_∂t: 0
 Callback-Evaluations:
-	Condition (event-indicators): 756903
+	Condition (event-indicators): 754600
 	Time-Choice (event-instances): 58371
 	Affect (event-handling): 58409
 	Save values: 5838
-	Steps completed: 62982
-States [5838]:
+	Steps completed: 68492
+States [35028]:
 	0.0	[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-	0.1	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 14.260000000955804]
-	0.2	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 28.52000000095581]
-	0.3	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 42.78000000095581]
-	0.4	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 57.04000000095582]
+	0.1	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 14.260000000955806]
+	0.2	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 28.520000000955815]
+	0.3	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 42.780000000955816]
+	0.4	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 57.04000000095583]
 	0.5	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 71.30000000095582]
-	0.6	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 85.56000000095582]
-	0.7	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 99.82000000095582]
-	0.8	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 114.08000000095585]
+	0.6	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 85.56000000095581]
+	0.7	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 99.82000000095579]
+	0.8	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 114.08000000095582]
 	...
-	583.7	[-0.001916469855443799, -0.054120690516540136, 3131.826061088337, 3131.346886892768, -4.101183271996665e-5, 1.425987553834784e6]
+	583.7	[-0.0019164635884340291, -0.0541206905408287, 3131.826053945493, 3131.346889611324, -4.1011857491303635e-5, 1.4259867398356632e6]
 Values [5838]:
 	0.0	(0.0, 0.0, 0.0, 0.0, -0.1773972602739726, 142.6)
 	0.1	(0.0, 0.0, 0.0, 0.0, 0.0, 142.6)
@@ -180,7 +152,7 @@ Values [5838]:
 	0.8	(0.0, 0.0, 0.0, 0.0, 0.0, 142.6)
 	...
 	583.7	(0.0, 0.0, 0.0, 0.0, 0.0, 142.6)
-Events [58409]:
+Events [58524]:
 	Time-Event @ 0.01s (state-change: false)
 	Time-Event @ 0.02s (state-change: false)
 	Time-Event @ 0.03s (state-change: false)
@@ -199,22 +171,23 @@ fig = plot(resultFMU;                               # the simulation result from
            label=&quot;FMU&quot;)                             # title the plot line 
 
 # further plot the (measurement) data values `consumption_val` and deviation between measurements `consumption_dev`
-plot!(fig, data.cumconsumption_t, data.cumconsumption_val; label=&quot;Data&quot;, ribbon=data.cumconsumption_dev, fillalpha=0.3)</code></pre><pre><code class="nohighlight hljs">[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mfmiPlot(...): Number of time events (58370) exceeding 100, disabling automatic plotting of time events (can be forced with keyword `timeEvents=true`).</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_25_1.svg" alt="svg"/></p><p>The simulation result we already know from the introduction!</p><h2 id="3.-NeuralFMU-setup"><a class="docs-heading-anchor" href="#3.-NeuralFMU-setup">3. NeuralFMU setup</a><a id="3.-NeuralFMU-setup-1"></a><a class="docs-heading-anchor-permalink" href="#3.-NeuralFMU-setup" title="Permalink"></a></h2><p><img src="https://github.com/thummeto/FMIFlux.jl/blob/main/docs/src/examples/img/juliacon_2023/neuralfmu_topology.png?raw=true" alt="NeuralFMU"/></p><p>Equipped with data and a simulation model, we can setup the NeuralFMU as introduced in the workshop.</p><h3 id="3.1-Pre-and-Post-Processing"><a class="docs-heading-anchor" href="#3.1-Pre-and-Post-Processing">3.1 Pre- and Post-Processing</a><a id="3.1-Pre-and-Post-Processing-1"></a><a class="docs-heading-anchor-permalink" href="#3.1-Pre-and-Post-Processing" title="Permalink"></a></h3><p>We gather the three derivative values from the last simulation run, to have values for initialization of the pre- and post-processing layers.</p><pre><code class="language-julia hljs"># variable we want to manipulate - why we are picking exactly these three is shown a few lines later ;-)
+plot!(fig, data.cumconsumption_t, data.cumconsumption_val; label=&quot;Data&quot;, ribbon=data.cumconsumption_dev, fillalpha=0.3)</code></pre><pre><code class="nohighlight hljs">[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mplot(::FMUSolution, ...): Number of state events (154) exceeding 100, disabling automatic plotting of state events (can be forced with keyword `stateEvents=true`).
+[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mplot(::FMUSolution, ...): Number of time events (58370) exceeding 100, disabling automatic plotting of time events (can be forced with keyword `timeEvents=true`).</code></pre><p>The simulation result we already know from the introduction!</p><h2 id="3.-Neural-FMU-setup"><a class="docs-heading-anchor" href="#3.-Neural-FMU-setup">3. Neural FMU setup</a><a id="3.-Neural-FMU-setup-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Neural-FMU-setup" title="Permalink"></a></h2><p><img src="https://github.com/JuliaFMI/FMIFlux.jl/blob/main/docs/src/examples/img/juliacon_2023/neuralfmu_topology.png?raw=true" alt="NeuralFMU"/></p><p>Equipped with data and a simulation model, we can set up the Neural FMU as introduced in the workshop.</p><h3 id="3.1-Pre-and-Post-Processing"><a class="docs-heading-anchor" href="#3.1-Pre-and-Post-Processing">3.1 Pre- and Post-Processing</a><a id="3.1-Pre-and-Post-Processing-1"></a><a class="docs-heading-anchor-permalink" href="#3.1-Pre-and-Post-Processing" title="Permalink"></a></h3><p>We gather the three derivative values from the last simulation run, to have values for initialization of the pre- and post-processing layers.</p><pre><code class="language-julia hljs"># variable we want to manipulate - why we are picking exactly these three is shown a few lines later ;-)
 manipulatedDerVars = [&quot;der(dynamics.accelerationCalculation.integrator.y)&quot;,
                       &quot;der(dynamics.accelerationCalculation.limIntegrator.y)&quot;,
                       &quot;der(result.integrator.y)&quot;]
 manipulatedDerVals = getValue(resultFMU, manipulatedDerVars)
 
 # what happens without proper transformation between FMU- and ANN-domain?
-plot(resultFMU.values.t, manipulatedDerVals[1,:][1]; label=&quot;original&quot;, xlabel=&quot;t [s]&quot;, ylabel=&quot;velocity [m/s]&quot;)</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_29_0.svg" alt="svg"/></p><p>But what happens if we put the velocity into the hyperbolic tangent function?</p><pre><code class="language-julia hljs">plot!(resultFMU.values.t, tanh.(manipulatedDerVals[1,:][1]); label=&quot;tanh(velocity)&quot;)</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_31_0.svg" alt="svg"/></p><p>It gets saturated drastically! That&#39;s why we need shift- and scale layers for online pre- and post-processing!</p><p>We introduce the <code>ShiftScale</code>-layer for pre-processing our data.</p><pre><code class="language-julia hljs"># pre- and post-processing
+plot(resultFMU.values.t, manipulatedDerVals[1,:][1]; label=&quot;original&quot;, xlabel=&quot;t [s]&quot;, ylabel=&quot;velocity [m/s]&quot;)</code></pre><p>But what happens if we put the velocity into the hyperbolic tangent function?</p><pre><code class="language-julia hljs">plot!(resultFMU.values.t, tanh.(manipulatedDerVals[1,:][1]); label=&quot;tanh(velocity)&quot;)</code></pre><p>It gets saturated drastically! That&#39;s why we need shift- and scale layers for online pre- and post-processing!</p><p>We introduce the <code>ShiftScale</code>-layer for pre-processing our data.</p><pre><code class="language-julia hljs"># pre- and post-processing
 preProcess = ShiftScale(manipulatedDerVals);    # we put in the derivatives recorded above, FMIFlux shift and scales so we have a data mean of 0 and a standard deivation of 1 (other activation functions / ranges are possible!)</code></pre><p>How does the velocity look after pushing it through the <code>ShiftScale</code>-layer?</p><pre><code class="language-julia hljs">testVals = collect(tanh(preProcess(collect(val[t] for val in manipulatedDerVals))[1]) for t in 1:length(resultFMU.values.t))
 plot!(resultFMU.values.t, 
       testVals; 
-      label=&quot;tanh(preProcess(velocity))&quot;)</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_35_0.svg" alt="svg"/></p><p>You can clearly see, that after pre-processing, the trajectory (green) still mirrors the dynamical behavior of the original system (blue), while the not pre-processed option (orange) just saturates values. </p><pre><code class="language-julia hljs"># we add some additional &quot;buffer&quot; - this is not necessary but helps to preserve peaks
+      label=&quot;tanh(preProcess(velocity))&quot;)</code></pre><p>You can clearly see, that after pre-processing, the trajectory (green) still mirrors the dynamical behavior of the original system (blue), while the not pre-processed option (orange) just saturates values. </p><pre><code class="language-julia hljs"># we add some additional &quot;buffer&quot; - this is not necessary but helps to preserve peaks
 preProcess.scale[:] *= 0.25;    
 
 # initialize the postProcess as inverse of the preProcess, but only take indices 2 and 3 (we don&#39;t need 1, the vehicle velocity)
-postProcess = ScaleShift(preProcess; indices=2:3);</code></pre><h3 id="3.2-Building-the-NeuralFMU"><a class="docs-heading-anchor" href="#3.2-Building-the-NeuralFMU">3.2 Building the NeuralFMU</a><a id="3.2-Building-the-NeuralFMU-1"></a><a class="docs-heading-anchor-permalink" href="#3.2-Building-the-NeuralFMU" title="Permalink"></a></h3><p>To make this more usable, we put the entire NeuralFMU building process (including the pre- and post-processing we had a detailed look on) into a dedicated function <code>build_FMU</code>.</p><pre><code class="language-julia hljs"># function that builds the considered NeuralFMU on basis of a given FMU (FMI-Version 2.0) `f`
+postProcess = ScaleShift(preProcess; indices=2:3);</code></pre><h3 id="3.2-Building-the-Neural-FMU"><a class="docs-heading-anchor" href="#3.2-Building-the-Neural-FMU">3.2 Building the Neural FMU</a><a id="3.2-Building-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#3.2-Building-the-Neural-FMU" title="Permalink"></a></h3><p>To make this more usable, we put the entire Neural FMU building process (including the pre- and post-processing we had a detailed look on) into a dedicated function <code>build_FMU</code>.</p><pre><code class="language-julia hljs"># function that builds the considered Neural FMU on basis of a given FMU (FMI-Version 2.0) `f`
 function build_NFMU(f::FMU2)
     
     # pre- and post-processing
@@ -234,7 +207,7 @@ function build_NFMU(f::FMU2)
     # the accelerations [1,3] and consumptions [2,4] are paired
     gates = ScaleSum([1.0, 1.0, 0.0, 0.0], [[1,3], [2,4]]) # gates with sum
 
-    # setup the NeuralFMU topology
+    # setup the Neural FMU topology
     model = Chain(x -&gt; f(; x=x, dx_refs=:all),        # take `x`, put it into the FMU, retrieve all derivatives `dx`
                   dx -&gt; cache(dx),                    # cache `dx`
                   dx -&gt; dx[4:6],                      # forward only dx[4, 5, 6]
@@ -248,17 +221,17 @@ function build_NFMU(f::FMU2)
 
     solver = Tsit5()
     
-    # new NeuralFMU 
-    neuralFMU = ME_NeuralFMU(f,                 # the FMU used in the NeuralFMU 
+    # new Neural FMU 
+    neuralFMU = ME_NeuralFMU(f,                 # the FMU used in the Neural FMU 
                              model,             # the model we specified above 
-                             (tStart, tStop),   # a default start ad stop time for solving the NeuralFMU
+                             (tStart, tStop),   # a default start ad stop time for solving the Neural FMU
                              solver;
                              saveat=tSave)      # the time points to save the solution at
-    neuralFMU.modifiedState = false             # speed optimization (NeuralFMU state equals FMU state)
+    neuralFMU.modifiedState = false             # speed optimization (Neural FMU state equals FMU state)
     
     return neuralFMU 
-end</code></pre><pre><code class="nohighlight hljs">build_NFMU (generic function with 1 method)</code></pre><p>Let&#39;s test the NeuralFMU: First, load the FMU und built a NeuralFMU from it.</p><pre><code class="language-julia hljs"># build NeuralFMU
-neuralFMU = build_NFMU(fmu);</code></pre><p>Next, do a simulation for a given start state <code>x0</code> from <em>FMIZoo.jl</em>.</p><pre><code class="language-julia hljs"># simulate and plot the (uninitialized) NeuralFMU
+end</code></pre><pre><code class="nohighlight hljs">build_NFMU (generic function with 1 method)</code></pre><p>Let&#39;s test the Neural FMU: First, load the FMU and built a Neural FMU from it.</p><pre><code class="language-julia hljs"># build Neural FMU
+neuralFMU = build_NFMU(fmu);</code></pre><p>Next, do a simulation for a given start state <code>x0</code> from <em>FMIZoo.jl</em>.</p><pre><code class="language-julia hljs"># simulate and plot the (uninitialized) Neural FMU
 resultNFMU = neuralFMU(x0,                          # the start state to solve the ODE
                        (tStart, tStop);             # the simulation range
                        parameters=data.params,      # the parameters for the VLDM
@@ -270,7 +243,7 @@ display(resultNFMU)     </code></pre><pre><code class="nohighlight hljs">Model n
 Success:
 	true
 f(x)-Evaluations:
-	In-place: 409926
+	In-place: 409944
 	Out-of-place: 0
 Jacobian-Evaluations:
 	∂ẋ_∂p: 0
@@ -288,12 +261,12 @@ Gradient-Evaluations:
 	∂y_∂t: 0
 	∂e_∂t: 0
 Callback-Evaluations:
-	Condition (event-indicators): 702407
+	Condition (event-indicators): 644190
 	Time-Choice (event-instances): 58371
 	Affect (event-handling): 58409
 	Save values: 0
-	Steps completed: 58440
-States [5838]:
+	Steps completed: 58453
+States [35028]:
 	0.0	[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 	0.1	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 14.260000000955804]
 	0.2	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 28.52000000095581]
@@ -304,7 +277,7 @@ States [5838]:
 	0.7	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 99.82000000095582]
 	0.8	[-1.0313822985067192e-12, -1.5470734477600789e-12, 0.0, 7.219676089547036e-12, -1.0224379404543445e-5, 114.08000000095585]
 	...
-	583.7	[-0.0019167094095930257, -0.05412068948173644, 3131.826061088355, 3131.346887534511, -4.3267310775923446e-5, 1.4259877656765594e6]
+	583.7	[-0.001916709414154839, -0.05412068948856798, 3131.8260610883567, 3131.346887728073, -4.101081869678328e-5, 1.4259873371361839e6]
 Events [58409]:
 	Time-Event @ 0.01s (state-change: false)
 	Time-Event @ 0.02s (state-change: false)
@@ -316,42 +289,42 @@ Events [58409]:
 	Time-Event @ 0.08s (state-change: false)
 	Time-Event @ 0.09s (state-change: false)
 	...
-	Time-Event @ 583.7s (state-change: false)</code></pre><p>As for the FMU, we can display the NeuralFMU simulation result and check some statistics.</p><p>Now, let&#39;s have a look on the cumulative consumption plot ...</p><pre><code class="language-julia hljs"># plot the NeuralFMU, original FMU and data (cumulative consumption)
-fig = plot(resultNFMU; stateIndices=6:6, stateEvents=false, timeEvents=false, label=&quot;NeuralFMU (untrained)&quot;, ylabel=&quot;cumulative consumption [Ws]&quot;)
+	Time-Event @ 583.7s (state-change: false)</code></pre><p>As for the FMU, we can display the Neural FMU simulation result and check some statistics.</p><p>Now, let&#39;s take a look on the cumulative consumption plot ...</p><pre><code class="language-julia hljs"># plot the Neural FMU, original FMU and data (cumulative consumption)
+fig = plot(resultNFMU; stateIndices=6:6, stateEvents=false, timeEvents=false, label=&quot;Neural FMU (untrained)&quot;, ylabel=&quot;cumulative consumption [Ws]&quot;)
 plot!(fig, resultFMU; stateIndices=6:6, values=false, stateEvents=false, timeEvents=false, label=&quot;FMU&quot;)
-plot!(fig, data.cumconsumption_t, data.cumconsumption_val, label=&quot;Data&quot;)</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_45_0.svg" alt="svg"/></p><p>As you can see, the FMU und NeuralFMU result looks identically - and this is what we expect for a fully open FMU gate and a fully closed ANN gate!</p><p>Finally, unload the FMU and invalidate the NeuralFMU.</p><pre><code class="language-julia hljs"># unload FMU / invalidate NeuralFMU
+plot!(fig, data.cumconsumption_t, data.cumconsumption_val, label=&quot;Data&quot;)</code></pre><p>As you can see, the FMU and Neural FMU result looks identically - and this is what we expect for a fully open FMU gate and a fully closed ANN gate!</p><p>Finally, unload the FMU and invalidate the Neural FMU.</p><pre><code class="language-julia hljs"># unload FMU / invalidate Neural FMU
 unloadFMU(fmu)
-neuralFMU = nothing</code></pre><h2 id="4.-Training-the-NeuralFMU"><a class="docs-heading-anchor" href="#4.-Training-the-NeuralFMU">4. Training the NeuralFMU</a><a id="4.-Training-the-NeuralFMU-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Training-the-NeuralFMU" title="Permalink"></a></h2><p>An untrained NeuralFMU is not that impressive - so let&#39;s train it a bit. </p><p>We start by defining a time sequence (the time points of data measurements) and the cumulative consumption values we want to train for.</p><pre><code class="language-julia hljs"># prepare training data 
+neuralFMU = nothing</code></pre><h2 id="4.-Training-the-Neural-FMU"><a class="docs-heading-anchor" href="#4.-Training-the-Neural-FMU">4. Training the Neural FMU</a><a id="4.-Training-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Training-the-Neural-FMU" title="Permalink"></a></h2><p>An untrained Neural FMU is not that impressive - so let&#39;s train it a bit. </p><p>We start by defining a time sequence (the time points of data measurements) and the cumulative consumption values we want to train for.</p><pre><code class="language-julia hljs"># prepare training data 
 train_t = data.consumption_t 
 
 # data is as &quot;array of arrays&quot; required (often we have multidimensional data)
 train_data = collect([d] for d in data.cumconsumption_val)</code></pre><pre><code class="nohighlight hljs">5838-element Vector{Vector{Float64}}:
  [0.0]
- [-0.41296068176650935]
- [0.26787411983582043]
- [0.7202168791949798]
- [1.0714482470335085]
- [1.390037422822217]
- [2.1200151652794643]
- [2.5196535613914306]
- [2.656369007464336]
- [2.993187294279602]
- [3.4693116134235407]
- [4.049369938809381]
- [4.673174216401814]
+ [-0.4129554783278433]
+ [0.26787712280230586]
+ [0.7202157798257511]
+ [1.0714438762494432]
+ [1.3900344290554048]
+ [2.12000911017995]
+ [2.5196460436739314]
+ [2.656360735200972]
+ [2.99317746379333]
+ [3.4692995898478816]
+ [4.049354948445383]
+ [4.673155672454119]
  ⋮
- [1.3879359188013095e6]
- [1.3879515067827937e6]
- [1.3879669882976608e6]
- [1.3879825294049252e6]
- [1.3879980607748663e6]
- [1.3880134565080018e6]
- [1.3880287579379592e6]
- [1.388044098663902e6]
- [1.388059371012591e6]
- [1.388074504338062e6]
- [1.3880896849414955e6]
- [1.3881049434185931e6]</code></pre><p>The data sequence is too long to train on it all at once - so we <strong>need to batch</strong> our data.</p><p>First, we introduce some hyperparameters. Training success always depends on a good choice of hyperparameters, we use the following hyperparameters in this workshop:</p><ul><li><code>BATCHDUR</code> the duration of a single batch element (length) in seconds.</li><li><code>TRAINDUR</code> specifies the training duration (measured on data) in seconds.</li><li><code>ETA</code> the update rate <span>$\eta$</span> of the <em>Adam</em> optimizer.</li><li><code>BETA1</code> the first momentum coefficient <span>$\beta_1$</span> of the <em>Adam</em> optimizer.</li><li><code>BETA2</code> the second momentum coefficient <span>$\beta_2$</span> of the <em>Adam</em> optimizer. </li><li><code>LASTWEIGHT</code> a weighting factor between the last solution point and all remaining solution points.</li><li><code>SCHEDULER</code> an identifier for the batch scheduler, can be <code>:Sequential</code>, <code>:Random</code> or <code>:LossAccumulation</code>.</li><li><code>LOSS</code> an identifier for the loss function to use, <code>:MAE</code> or <code>:MSE</code>.</li></ul><p>Next, the loss function is defined. The loss is computed on basis of a given <code>solution</code> and <code>data</code>. Dependent on the hyperparameter <code>LOSS</code>, either <code>:MAE</code> or <code>:MSE</code> is used to compute the loss. The hyperparameter <code>LASTWEIGHT</code> determines how much the last solution point is weight against the remaining solution points. For example a value of <span>$0.3$</span> determines that the last point of the solution contributes <span>$30\%$</span> to the loss, whereas all remaining solution points contribute <span>$70\%$</span> in total.</p><pre><code class="language-julia hljs">function _lossFct(solution::FMUSolution, data::VLDM_Data, LOSS::Symbol, LASTWEIGHT::Real=1.0/length(data.consumption_t) )
+ [1.387929300733771e6]
+ [1.3879448886414682e6]
+ [1.3879603700830913e6]
+ [1.387975911117135e6]
+ [1.3879914424147003e6]
+ [1.3880068380763833e6]
+ [1.3880221394352978e6]
+ [1.3880374800901117e6]
+ [1.3880527523679389e6]
+ [1.3880678856226048e6]
+ [1.3880830661547794e6]
+ [1.3880983245596774e6]</code></pre><p>The data sequence is too long to train on it all at once - so we <strong>need to batch</strong> our data.</p><p>First, we introduce some hyperparameters. Training success always depends on a good choice of hyperparameters, we use the following hyperparameters in this workshop:</p><ul><li><code>BATCHDUR</code> the duration of a single batch element (length) in seconds.</li><li><code>TRAINDUR</code> specifies the training duration (measured on data) in seconds.</li><li><code>ETA</code> the update rate <span>$\eta$</span> of the <em>Adam</em> optimizer.</li><li><code>BETA1</code> the first momentum coefficient <span>$\beta_1$</span> of the <em>Adam</em> optimizer.</li><li><code>BETA2</code> the second momentum coefficient <span>$\beta_2$</span> of the <em>Adam</em> optimizer. </li><li><code>LASTWEIGHT</code> a weighting factor between the last solution point and all remaining solution points.</li><li><code>SCHEDULER</code> an identifier for the batch scheduler, can be <code>:Sequential</code>, <code>:Random</code> or <code>:LossAccumulation</code>.</li><li><code>LOSS</code> an identifier for the loss function to use, <code>:MAE</code> or <code>:MSE</code>.</li></ul><p>Next, the loss function is defined. The loss is computed on basis of a given <code>solution</code> and <code>data</code>. Dependent on the hyperparameter <code>LOSS</code>, either <code>:MAE</code> or <code>:MSE</code> is used to compute the loss. The hyperparameter <code>LASTWEIGHT</code> determines how much the last solution point is weight against the remaining solution points. For example a value of <span>$0.3$</span> determines that the last point of the solution contributes <span>$30\%$</span> to the loss, whereas all remaining solution points contribute <span>$70\%$</span> in total.</p><pre><code class="language-julia hljs">function _lossFct(solution::FMUSolution, data::VLDM_Data, LOSS::Symbol, LASTWEIGHT::Real=1.0/length(data.consumption_t) )
 
     # determine the start/end indices `ts` and `te` in the data array (sampled with 10Hz)
     ts = dataIndexForTime(solution.states.t[1])
@@ -364,7 +337,7 @@ train_data = collect([d] for d in data.cumconsumption_val)</code></pre><pre><cod
 
     Δcumconsumption = 0.0
     if LOSS == :MAE
-        Δcumconsumption = FMIFlux.Losses.mae_last_element_rel_dev(nfmu_cumconsumption,  # NeuralFMU 
+        Δcumconsumption = FMIFlux.Losses.mae_last_element_rel_dev(nfmu_cumconsumption,  # Neural FMU 
                                                                   cumconsumption,       # data target
                                                                   cumconsumption_dev,   # data uncertainty
                                                                   LASTWEIGHT)           # how much do we scale the last point compared to the remaining ones?
@@ -399,14 +372,14 @@ function train!(hyper_params, resource, ind)
     # load our FMU (we take one from the FMIZoo.jl, exported with Dymola 2020x)
     fmu = loadFMU(&quot;VLDM&quot;, &quot;Dymola&quot;, &quot;2020x&quot;; type=:ME) 
 
-    # built the NeuralFMU on basis of the loaded FMU `fmu`
+    # built the Neural FMU on basis of the loaded FMU `fmu`
     neuralFMU = build_NFMU(fmu)
 
     # a more efficient execution mode
     singleInstanceMode(fmu, true)
     
     # batch the data (time, targets), train only on model output index 6, plot batch elements
-    batch = batchDataSolution(neuralFMU,                            # our NeuralFMU model
+    batch = batchDataSolution(neuralFMU,                            # our Neural FMU model
                               t -&gt; FMIZoo.getStateVector(data, t),  # a function returning a start state for a given time point `t`, to determine start states for batch elements
                               train_t,                              # data time points
                               train_data;                           # data cumulative consumption 
@@ -417,7 +390,7 @@ function train!(hyper_params, resource, ind)
                               showProgress=showProgress)            # show or don&#39;t show progress bar, as specified at the very beginning
 
     # limit the maximum number of solver steps to 1000 * BATCHDUR (longer batch elements get more steps)
-    # this allows the NeuralFMU to do 10x more steps (average) than the original FMU, but more should not be tolerated (to stiff system)
+    # this allows the Neural FMU to do 10x more steps (average) than the original FMU, but more should not be tolerated (to stiff system)
     solverKwargsTrain = Dict{Symbol, Any}(:maxiters =&gt; round(Int, 1000*BATCHDUR)) 
     
     # a smaller dispatch for our custom loss function, only taking the solution object
@@ -443,9 +416,9 @@ function train!(hyper_params, resource, ind)
     end
 
     # loss for training, do a simulation run on a batch element taken from the scheduler
-    loss = p -&gt; FMIFlux.Losses.loss(neuralFMU,                          # the NeuralFMU to simulate
+    loss = p -&gt; FMIFlux.Losses.loss(neuralFMU,                          # the Neural FMU to simulate
                                     batch;                              # the batch to take an element from
-                                    p=p,                                # the NeuralFMU training parameters (given as input)
+                                    p=p,                                # the Neural FMU training parameters (given as input)
                                     parameters=data.params,             # the FMU parameters
                                     lossFct=lossFct,                    # our custom loss function
                                     batchIndex=scheduler.elementIndex,  # the index of the batch element to take, determined by the chosen scheduler
@@ -453,10 +426,10 @@ function train!(hyper_params, resource, ind)
                                     showProgress=showProgress,          # show progress bar (or don&#39;t)
                                     solverKwargsTrain...)               # the solver kwargs defined above
 
-    # gather the parameters from the NeuralFMU
+    # gather the parameters from the Neural FMU
     params = FMIFlux.params(neuralFMU)
 
-    # initialize the scheduler, keywords are passed to the NeuralFMU
+    # initialize the scheduler, keywords are passed to the Neural FMU
     FMIFlux.initialize!(scheduler; parameters=data.params, p=params[1], showProgress=showProgress)
     
     # initialize Adam optimizer with our hyperparameters
@@ -478,14 +451,14 @@ function train!(hyper_params, resource, ind)
     # save our result parameters
     FMIFlux.saveParameters(neuralFMU, joinpath(@__DIR__, &quot;params&quot;, &quot;$(ind).jld2&quot;))
     
-    # simulate the NeuralFMU on a validation trajectory
+    # simulate the Neural FMU on a validation trajectory
     resultNFMU = neuralFMU(x0, (data_validation.consumption_t[1], data_validation.consumption_t[end]); parameters=data_validation.params, showProgress=showProgress, maxiters=1e7, saveat=data_validation.consumption_t)
 
     # determine loss on validation data (if the simulation was successful)
     validation_loss = nothing 
     if resultNFMU.success
         # compute the loss on VALIDATION data 
-        validation_loss = _lossFct(resultNFMU,      # the NeuralFMU
+        validation_loss = _lossFct(resultNFMU,      # the Neural FMU
                                   data_validation,  # the validation data set 
                                   :MSE)             # use MSE 
     end        
@@ -505,45 +478,63 @@ train!([0.0001,  0.9,  0.999,      4.0,        0.7,   :Random, :MSE],      8.0, 
 [36m[1m[ [22m[39m[36m[1mInfo: [22m[39mCurrent step: 0 | Current element=0 | Next element=92
 
 
+[33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mapply!(): length(x_d)=1 != number of discrete value refs=0.
+[33m[1m│ [22m[39mThis might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
+[33m[1m│ [22m[39mSkipping this ...
+[33m[1m└ [22m[39m[90m@ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310[39m
+[33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mapply!(): length(x_d)=1 != number of discrete value refs=0.
+[33m[1m│ [22m[39mThis might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
+[33m[1m│ [22m[39mSkipping this ...
+[33m[1m└ [22m[39m[90m@ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310[39m
+[33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mapply!(): length(x_d)=1 != number of discrete value refs=0.
+[33m[1m│ [22m[39mThis might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
+[33m[1m│ [22m[39mSkipping this ...
+[33m[1m└ [22m[39m[90m@ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310[39m
+
+
+[91m[1m┌ [22m[39m[91m[1mError: [22m[39mTraining asserted, but continuing: ArgumentError(&quot;`TrackedArray`s do not support `setindex!`, so they cannot be assigned to or used as a broadcast destination. Use `y = f.(x)` instead.&quot;)
+[91m[1m└ [22m[39m[90m@ FMIFlux D:\a\FMIFlux.jl\FMIFlux.jl\src\neural.jl:2772[39m
+
+
 [36m[1m[ [22m[39m[36m[1mInfo: [22m[39mCurrent step: 1 | Current element=92 | Next element=55
+[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mAVG: 0.0 | MAX: 0.0 | SUM: 0.0
 
 
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mAVG: 1.20e+04 | MAX: 1.75e+06 | SUM: 1.75e+06
-
-
+[91m[1m┌ [22m[39m[91m[1mError: [22m[39mTraining asserted, but continuing: ArgumentError(&quot;`TrackedArray`s do not support `setindex!`, so they cannot be assigned to or used as a broadcast destination. Use `y = f.(x)` instead.&quot;)
+[91m[1m└ [22m[39m[90m@ FMIFlux D:\a\FMIFlux.jl\FMIFlux.jl\src\neural.jl:2772[39m
 [36m[1m[ [22m[39m[36m[1mInfo: [22m[39mCurrent step: 2 | Current element=55 | Next element=106
-[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mAVG: 1.21e+04 | MAX: 1.75e+06 | SUM: 1.75e+06
+[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mAVG: 0.0 | MAX: 0.0 | SUM: 0.0
 
 
 
 
 
-9.046692788787865e9</code></pre><h1 id="5.-Results"><a class="docs-heading-anchor" href="#5.-Results">5. Results</a><a id="5.-Results-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Results" title="Permalink"></a></h1><p>After training with a set of good hyperparameters, results can be loaded (one set is already prepared if you skipped the optimization).</p><pre><code class="language-julia hljs"># load our FMU (we take one from the FMIZoo.jl, exported with Dymola 2020x)
+9.108287384868795e9</code></pre><h1 id="5.-Results"><a class="docs-heading-anchor" href="#5.-Results">5. Results</a><a id="5.-Results-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Results" title="Permalink"></a></h1><p>After training with a set of good hyperparameters, results can be loaded (one set is already prepared if you skipped the optimization).</p><pre><code class="language-julia hljs"># load our FMU (we take one from the FMIZoo.jl, exported with Dymola 2020x)
 fmu = loadFMU(&quot;VLDM&quot;, &quot;Dymola&quot;, &quot;2020x&quot;; type=:ME)
 
-# build NeuralFMU
+# build Neural FMU
 neuralFMU = build_NFMU(fmu)
 
 # load parameters from hyperparameter optimization
 FMIFlux.loadParameters(neuralFMU, joinpath(@__DIR__, &quot;juliacon_2023.jld2&quot;))
 
-# simulate and plot the NeuralFMU
+# simulate and plot the Neural FMU
 resultNFMU = neuralFMU(x0,  (tStart, tStop); parameters=data.params, showProgress=showProgress, saveat=tSave) 
 resultFMU  =  simulate(fmu, (tStart, tStop); parameters=data.params, showProgress=showProgress, saveat=tSave) 
 
-# plot the NeuralFMU, original FMU and data (cumulative consumption)
-fig = plot(resultNFMU; stateIndices=6:6, stateEvents=false, timeEvents=false, label=&quot;NeuralFMU&quot;, ylabel=&quot;cumulative consumption [m/s]&quot;)
+# plot the Neural FMU, original FMU and data (cumulative consumption)
+fig = plot(resultNFMU; stateIndices=6:6, stateEvents=false, timeEvents=false, label=&quot;Neural FMU&quot;, ylabel=&quot;cumulative consumption [m/s]&quot;)
 plot!(fig, resultFMU; stateIndices=6:6, values=false, stateEvents=false, timeEvents=false, label=&quot;FMU&quot;)
-plot!(fig, data.cumconsumption_t, data.cumconsumption_val, label=&quot;Data&quot;)</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_58_0.svg" alt="svg"/></p><p>We also have a ready-to-use function that calculates different errors and plots them.</p><pre><code class="language-julia hljs">plotCumulativeConsumption(resultNFMU, resultFMU, data; filename=joinpath(@__DIR__, &quot;comparison_train_100.png&quot;))</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_60_0.svg" alt="svg"/></p><p>Because the deviation is small, let&#39;s check the last 10% of WLTC focussed, so from 90% to 100%.</p><pre><code class="language-julia hljs">plotCumulativeConsumption(resultNFMU, resultFMU, data; range=(0.9, 1.0), filename=joinpath(@__DIR__, &quot;comparison_train_10.png&quot;))</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_62_0.svg" alt="svg"/></p><p>Finally, we should check the results on validation data: The full WLTC cycle.</p><pre><code class="language-julia hljs"># get start and stop for the validation cycle (full WLTC)
+plot!(fig, data.cumconsumption_t, data.cumconsumption_val, label=&quot;Data&quot;)</code></pre><p>We also have a ready-to-use function that calculates different errors and plots them.</p><pre><code class="language-julia hljs">plotCumulativeConsumption(resultNFMU, resultFMU, data; filename=joinpath(@__DIR__, &quot;comparison_train_100.png&quot;))</code></pre><p>Because the deviation is small, let&#39;s check the last 10% of WLTC focussed, so from 90% to 100%.</p><pre><code class="language-julia hljs">plotCumulativeConsumption(resultNFMU, resultFMU, data; range=(0.9, 1.0), filename=joinpath(@__DIR__, &quot;comparison_train_10.png&quot;))</code></pre><p>Finally, we should check the results on validation data: The full WLTC cycle.</p><pre><code class="language-julia hljs"># get start and stop for the validation cycle (full WLTC)
 tStart_validation = data_validation.cumconsumption_t[1]
 tStop_validation = data_validation.cumconsumption_t[end]
 tSave_validation = data_validation.cumconsumption_t
 
-# simulate the NeuralFMU on validation data
+# simulate the Neural FMU on validation data
 resultNFMU = neuralFMU(x0,  (tStart_validation, tStop_validation); parameters=data_validation.params, showProgress=showProgress, saveat=tSave_validation) 
 resultFMU  =  simulate(fmu, (tStart_validation, tStop_validation); parameters=data_validation.params, showProgress=showProgress, saveat=tSave_validation) 
 
-plotCumulativeConsumption(resultNFMU, resultFMU, data_validation; filename=joinpath(@__DIR__, &quot;comparison_validation_100.png&quot;))</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_64_0.svg" alt="svg"/></p><p>... and the last 10% ...</p><pre><code class="language-julia hljs">plotCumulativeConsumption(resultNFMU, resultFMU, data_validation; range=(0.9, 1.0), filename=joinpath(@__DIR__, &quot;comparison_validation_10.png&quot;))</code></pre><p><img src="../juliacon_2023_files/juliacon_2023_66_0.svg" alt="svg"/></p><p>Check out the <strong>error values</strong> in the legend: This is an enhancement of factor x326 on MSE, x22 on MAE and x11 on MAX error, wow!</p><p>Finally some plotting &quot;sugar&quot;: A plot showing for which locations in derivative-space the model enhanced the cumulative consumption prediction the most:</p><pre><code class="language-julia hljs">plotEnhancements(neuralFMU, fmu, data; filename=joinpath(@__DIR__, &quot;gif_1.gif&quot;))</code></pre><pre><code class="nohighlight hljs">[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mSaved animation to D:\a\FMIFlux.jl\FMIFlux.jl\examples\jupyter-src\gif_1.gif</code></pre><p><img src="../juliacon_2023_files/gif_1.gif" alt="gif"/></p><p>After we finished, let&#39;s finally unload the FMU and invalidate the NeuralFMU.</p><pre><code class="language-julia hljs"># unload FMU / invalidate NeuralFMU
+plotCumulativeConsumption(resultNFMU, resultFMU, data_validation; filename=joinpath(@__DIR__, &quot;comparison_validation_100.png&quot;))</code></pre><p>... and the last 10% ...</p><pre><code class="language-julia hljs">plotCumulativeConsumption(resultNFMU, resultFMU, data_validation; range=(0.9, 1.0), filename=joinpath(@__DIR__, &quot;comparison_validation_10.png&quot;))</code></pre><p>Check out the <strong>error values</strong> in the legend: This is an enhancement of factor x326 on MSE, x22 on MAE and x11 on MAX error, wow!</p><p>Finally some plotting &quot;sugar&quot;: A plot showing for which locations in derivative-space the model enhanced the cumulative consumption prediction the most:</p><pre><code class="language-julia hljs">plotEnhancements(neuralFMU, fmu, data; filename=joinpath(@__DIR__, &quot;gif_1.gif&quot;))</code></pre><pre><code class="nohighlight hljs">[36m[1m[ [22m[39m[36m[1mInfo: [22m[39mSaved animation to D:\a\FMIFlux.jl\FMIFlux.jl\examples\jupyter-src\gif_1.gif</code></pre><p>After we finished, let&#39;s finally unload the FMU and invalidate the Neural FMU.</p><pre><code class="language-julia hljs"># unload FMU / invalidate Neural FMU
 unloadFMU(fmu)
 neuralFMU = nothing</code></pre><p><strong>But:</strong> We did look on some results, but did not talk about where the used hyperparameters came from ...</p><p>They come from hyperparameter optimization - and this step is necessary for NeuralODEs too! </p><h1 id="Optional:-Organize-as-module"><a class="docs-heading-anchor" href="#Optional:-Organize-as-module">Optional: Organize as module</a><a id="Optional:-Organize-as-module-1"></a><a class="docs-heading-anchor-permalink" href="#Optional:-Organize-as-module" title="Permalink"></a></h1><p>If you want, you can place all code inside of a module named <code>NODE_Training</code>, this simplifies hyper parameter optimization (if you want to do one).</p><pre><code class="language-julia hljs"># for hyper parameter optimization, place the code in a `module`
 # uncomment the following three lines and place them at the very beginning
@@ -553,4 +544,17 @@ neuralFMU = nothing</code></pre><p><strong>But:</strong> We did look on some res
 #using DistributedHyperOpt.Distributed 
 
 # ... and uncomment the following line
-#end # NODE_Training </code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../simple_hybrid_ME/">« Simple ME-NeuralFMU</a><a class="docs-footer-nextpage" href="../modelica_conference_2021/">Modelica Conference 2021 »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 27 November 2026 14:49">Friday 27 November 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+#end # NODE_Training </code></pre><h2 id="Build-information"><a class="docs-heading-anchor" href="#Build-information">Build information</a><a id="Build-information-1"></a><a class="docs-heading-anchor-permalink" href="#Build-information" title="Permalink"></a></h2><p>This example was automatically built at:</p><pre><code class="language-julia hljs"># check package build information for reproducibility
+import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">[32m[1mStatus[22m[39m `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
+  [90m[0c46a032] [39mDifferentialEquations v8.1.1
+  [90m[14a09403] [39mFMI v1.0.1
+  [90m[fabad875] [39mFMIFlux v1.0.0 `D:\a\FMIFlux.jl\FMIFlux.jl`
+  [90m[9fcbc62e] [39mFMIImport v1.4.2
+  [90m[724179cf] [39mFMIZoo v1.4.1
+  [90m[587475ba] [39mFlux v0.16.15
+  [90m[7073ff75] [39mIJulia v1.34.4
+  [90m[033835bb] [39mJLD2 v0.6.7
+  [90m[b964fa9f] [39mLaTeXStrings v1.4.1
+  [90m[f0f68f2c] [39mPlotlyJS v0.18.18
+  [90m[91a5bcdd] [39mPlots v1.41.9
+  [90m[9a3f8284] [39mRandom</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../simple_hybrid_ME/">« Simple ME-NeuralFMU</a><a class="docs-footer-nextpage" href="../modelica_conference_2021/">Modelica Conference 2021 »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 12:55">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
