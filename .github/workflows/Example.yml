@@ -39,14 +39,84 @@ jobs:
 
       - name: "Install packages"
         run: pip install jupyter nbconvert
-        
+
+      # a Julia kernel without colors, so that outputs (e.g. logs as "[ Info: ...") contain no ANSI escape codes
+      - name: "Install no-color Julia kernel"
+        run: julia --project=examples/ -e 'using IJulia; IJulia.installkernel("Julia no color", "--project=$(Base.active_project())", "--color=no"; specname="julia-nocolor")'
+
       - name: "Execute notebook"
         env:
           FILE: examples/jupyter-src/${{ matrix.file-name }}.ipynb
-        run: jupyter nbconvert --ExecutePreprocessor.kernel_name="julia-${{ matrix.julia-version }}" --to notebook --inplace --execute ${{ env.FILE }}
-      
-      - name: "Fix SVGs" # on notebook (json) level: removes all cells, that have the tag "text/html" AND have "<?xml " within their content
-        run: julia -e 'using Pkg; Pkg.add(name="JSON", version="0.21"); using JSON; data = JSON.parsefile(joinpath("examples", "jupyter-src", "${{ matrix.file-name }}.ipynb"); use_mmap=false); function search_and_remove!(json, tag, content=""); if typeof(json) == Vector{Any}; for e in json; search_and_remove!(e, tag, content); end; elseif typeof(json) == Dict{String, Any}; for (t, c) in json; if contains(t, tag) && (content == "" || any([contains(line, content) for line in c])); pop!(json, t); else; search_and_remove!(c, tag, content); end; end; end; end; search_and_remove!(data, "text/html", "<?xml "); open(joinpath("examples", "jupyter-src", "tmp_${{ matrix.file-name }}.ipynb"),"w") do f; JSON.print(f, data, 1); end; mv(joinpath("examples", "jupyter-src", "tmp_${{ matrix.file-name }}.ipynb"), joinpath("examples", "jupyter-src", "${{ matrix.file-name }}.ipynb"); force=true);'
+        run: jupyter nbconvert --ExecutePreprocessor.kernel_name="julia-nocolor" --to notebook --inplace --execute ${{ env.FILE }}
+
+      # on notebook (json) level, same as in FMI.jl:
+      # - removes all outputs, that have the tag "text/html" AND have "<?xml " (inline SVG) or "data:image/png;base64" (inline PNG, Plots.jl) within their content,
+      #   so that "--to markdown" links the extracted SVGs instead (Documenter does not render the inline images and they exceed its page size limit)
+      # - removes remaining ANSI escape codes (colors) from the outputs, Documenter would print them as text
+      - name: "Sanitize notebook outputs"
+        run: |
+          julia -e '
+            using Pkg
+            Pkg.add("JSON")
+            using JSON
+
+            notebook = joinpath("examples", "jupyter-src", "${{ matrix.file-name }}.ipynb")
+            data = JSON.parsefile(notebook)
+
+            has_content(value, content) =
+                content == "" ||
+                (value isa AbstractString && contains(value, content)) ||
+                (value isa AbstractVector && any(line -> line isa AbstractString && contains(line, content), value))
+
+            function search_and_remove!(json, tag, content="")
+                if json isa AbstractVector
+                    foreach(entry -> search_and_remove!(entry, tag, content), json)
+                elseif json isa AbstractDict
+                    for key in collect(keys(json))
+                        value = json[key]
+                        if key isa AbstractString && contains(key, tag) && has_content(value, content)
+                            delete!(json, key)
+                        else
+                            search_and_remove!(value, tag, content)
+                        end
+                    end
+                end
+            end
+
+            function strip_ansi!(json, ansi_escape)
+                if json isa AbstractVector
+                    for i in eachindex(json)
+                        value = json[i]
+                        if value isa AbstractString
+                            json[i] = replace(value, ansi_escape => "")
+                        else
+                            strip_ansi!(value, ansi_escape)
+                        end
+                    end
+                elseif json isa AbstractDict
+                    for key in keys(json)
+                        value = json[key]
+                        if value isa AbstractString
+                            json[key] = replace(value, ansi_escape => "")
+                        else
+                            strip_ansi!(value, ansi_escape)
+                        end
+                    end
+                end
+                return json
+            end
+
+            search_and_remove!(data, "text/html", "<?xml ")
+            # Plots.jl also renders figures as text/html with an inline base64 PNG image, which Documenter
+            # prints as text instead of rendering it. Without it, the extracted SVGs are linked instead.
+            search_and_remove!(data, "text/html", "data:image/png;base64")
+            strip_ansi!(data, Regex("\u001b\\[[0-9;?]*[A-Za-z]"))
+            tmp = joinpath("examples", "jupyter-src", "tmp_${{ matrix.file-name }}.ipynb")
+            open(tmp, "w") do io
+                JSON.print(io, data, 1)
+            end
+            mv(tmp, notebook; force=true)
+          '
 
       - name: "Export notebook to jl and md"
         env:

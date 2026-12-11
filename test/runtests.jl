@@ -20,8 +20,9 @@ using FMIFlux.FMIImport: getState, getValue, getTime
 exportingToolsWindows = [("Dymola", "2022x")] # [("ModelicaReferenceFMUs", "0.0.25")]
 exportingToolsLinux = [("Dymola", "2022x")]
 
-# number of training steps to perform
-global NUMSTEPS = 30
+# number of training steps to perform (training is a smoke test, the gradients are checked
+# with `gradientCheckRatio`; more steps exceed PkgEval's time limit of 45 min incl. precompilation)
+global NUMSTEPS = 15
 global ETA = 1e-4 # 1e-5
 global GRADIENT = nothing
 global EXPORTINGTOOL = nothing
@@ -218,11 +219,10 @@ function runtests(exportingTool)
                 #     include("multi.jl")
                 # end
 
-                @warn "Optim.jl tests disabled, need fixing."
-                # @info "Optimizers from Optim.jl (optim.jl)"
-                # @testset "Optim" begin
-                #     include("optim.jl")
-                # end
+                @info "Optimizers from Optim.jl (optim.jl)"
+                @testset "Optim" begin
+                    include("optim.jl")
+                end
 
             end
         end
