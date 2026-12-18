@@ -195,7 +195,7 @@ plot(realSimData)
 
     Simulating ME-FMU ...   0%|█                            |  ETA: N/A
 
-    Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:15
+    Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:10
     
 
 
@@ -850,9 +850,9 @@ end
     ┌ Info:   Loss [1001]: 0.31577
     │         Avg displacement in data: 0.56193
     └         Weight/Scale: 0.8098850080471898   Bias/Offset: 0.0946592006072809
+    [ Info: Run: 1/2  Epoch: 3/5
     
 
-    [ Info: Run: 1/2  Epoch: 3/5
     ┌ Info:   Loss [1051]: 0.31554
     │         Avg displacement in data: 0.56173
     └         Weight/Scale: 0.8124814133802543   Bias/Offset: 0.09434937786645224
@@ -952,9 +952,9 @@ end
     ┌ Info:   Loss [2001]: 0.31234
     │         Avg displacement in data: 0.55887
     └         Weight/Scale: 0.8641670313312609   Bias/Offset: 0.10710276366842114
-    [ Info: Run: 1/2  Epoch: 5/5
     
 
+    [ Info: Run: 1/2  Epoch: 5/5
     ┌ Info:   Loss [2051]: 0.30958
     │         Avg displacement in data: 0.5564
     └         Weight/Scale: 0.8562531620289459   Bias/Offset: 0.098265028145776
@@ -1005,7 +1005,7 @@ end
     └         Weight/Scale: 0.9435084439202593   Bias/Offset: 0.13054152045910392
     
 
-    1249.549265 seconds (9.50 G allocations: 399.172 GiB, 35.60% gc time, 0.08% compilation time)
+    988.647139 seconds (9.50 G allocations: 399.173 GiB, 42.90% gc time, 0.06% compilation time)
     
 
 
@@ -1200,9 +1200,9 @@ end
     ┌ Info:   Loss [4001]: 0.01603
     │         Avg displacement in data: 0.12662
     └         Weight/Scale: 0.9352844674369512   Bias/Offset: 0.14066037491146427
+    [ Info: Run: 2/2  Epoch: 4/5
     
 
-    [ Info: Run: 2/2  Epoch: 4/5
     ┌ Info:   Loss [4051]: 0.01595
     │         Avg displacement in data: 0.12629
     └         Weight/Scale: 0.9349236991962923   Bias/Offset: 0.14044310702149562
@@ -1251,9 +1251,9 @@ end
     ┌ Info:   Loss [4501]: 0.01454
     │         Avg displacement in data: 0.12059
     └         Weight/Scale: 0.9271932353578742   Bias/Offset: 0.13689045307553355
+    [ Info: Run: 2/2  Epoch: 5/5
     
 
-    [ Info: Run: 2/2  Epoch: 5/5
     ┌ Info:   Loss [4551]: 0.01444
     │         Avg displacement in data: 0.12018
     └         Weight/Scale: 0.9268383095651372   Bias/Offset: 0.13666041102195892
@@ -1304,7 +1304,7 @@ end
     └         Weight/Scale: 0.9196638753340887   Bias/Offset: 0.13303183712412048
     
 
-    1231.162556 seconds (9.46 G allocations: 397.213 GiB, 35.40% gc time, 0.07% compilation time)
+    1005.337667 seconds (9.46 G allocations: 397.213 GiB, 43.35% gc time, 0.05% compilation time)
     
 
 
@@ -1381,10 +1381,10 @@ import Pkg; Pkg.status()
       [724179cf] FMIZoo v1.4.1
     ⌃ [587475ba] Flux v0.16.15
       [7073ff75] IJulia v1.34.5
-      [033835bb] JLD2 v0.6.7
+      [033835bb] JLD2 v0.6.8
       [b964fa9f] LaTeXStrings v1.4.1
       [f0f68f2c] PlotlyJS v0.18.18
-      [91a5bcdd] Plots v1.41.10
+      [91a5bcdd] Plots v1.41.11
       [9a3f8284] Random
     Info Packages marked with ⌃ have new versions available and may be upgradable.
     
