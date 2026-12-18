@@ -124,7 +124,7 @@ plot(sol_gt; states=false)
 
     Simulating ME-FMU ...   0%|█                            |  ETA: N/A
 
-    Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:15
+    Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:16
     
 
 
@@ -230,15 +230,13 @@ plot(sol_fmu)
     		Serialize State:	true
     		Dir. Derivatives:	true
     ##################### End information for FMU #####################
-
-    
     
 
 
 
 
     
-![svg](simple_hybrid_ME_files/simple_hybrid_ME_16_2.svg)
+![svg](simple_hybrid_ME_files/simple_hybrid_ME_16_1.svg)
     
 
 
@@ -487,10 +485,10 @@ import Pkg; Pkg.status()
       [724179cf] FMIZoo v1.4.1
     ⌃ [587475ba] Flux v0.16.15
       [7073ff75] IJulia v1.34.5
-      [033835bb] JLD2 v0.6.7
+      [033835bb] JLD2 v0.6.8
       [b964fa9f] LaTeXStrings v1.4.1
       [f0f68f2c] PlotlyJS v0.18.18
-      [91a5bcdd] Plots v1.41.10
+      [91a5bcdd] Plots v1.41.11
       [9a3f8284] Random
     Info Packages marked with ⌃ have new versions available and may be upgradable.
     
