@@ -75,8 +75,6 @@ info(fmu_gt)
     	Inputs:				0
     	Outputs:			0
     	States:				2
-
-    
     		33554432 ["mass.s"]
     		33554433 ["mass.v"]
     	Parameters:			7
@@ -268,8 +266,6 @@ end
 ```
 
     Outputs:
-    
-
     335544320 -> ["der(speedSensor.flange.s)", "speedSensor.v", "der(accSensor.flange.s)", "accSensor.v", "v"]
     335544321 -> ["der(accSensor.v)", "accSensor.a", "a"]
     
@@ -533,10 +529,10 @@ import Pkg; Pkg.status()
       [724179cf] FMIZoo v1.4.1
     ⌃ [587475ba] Flux v0.16.15
       [7073ff75] IJulia v1.34.5
-      [033835bb] JLD2 v0.6.7
+      [033835bb] JLD2 v0.6.8
       [b964fa9f] LaTeXStrings v1.4.1
       [f0f68f2c] PlotlyJS v0.18.18
-      [91a5bcdd] Plots v1.41.10
+      [91a5bcdd] Plots v1.41.11
       [9a3f8284] Random
     Info Packages marked with ⌃ have new versions available and may be upgradable.
     
