@@ -16,7 +16,8 @@ fmu.executionConfig = deepcopy(fmu.executionConfig)
 fmu.executionConfig.assertOnError = false
 
 numStates = length(fmu.modelDescription.stateValueReferences)
-net = Chain(x -> fmu(; x = x, dx_refs = :all), Dense(numStates, 8, tanh), Dense(8, numStates))
+net =
+    Chain(x -> fmu(; x = x, dx_refs = :all), Dense(numStates, 8, tanh), Dense(8, numStates))
 problem = ME_NeuralFMU(fmu, net, (0.0, 1.0), Tsit5(); saveat = 0.0:0.1:1.0)
 recordValues = ["mass.s"]
 
