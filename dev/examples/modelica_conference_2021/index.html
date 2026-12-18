@@ -88,7 +88,7 @@ posReal = getValue(realSimData, &quot;mass.s&quot;)
 velReal = getValue(realSimData, &quot;mass.v&quot;)
 plot(realSimData)</code></pre><pre><code class="nohighlight hljs">Simulating ME-FMU ...   0%|█                            |  ETA: N/A
 
-Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:15</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_12_2.svg" alt="svg"/></p><h4 id="Define-functions"><a class="docs-heading-anchor" href="#Define-functions">Define functions</a><a id="Define-functions-1"></a><a class="docs-heading-anchor-permalink" href="#Define-functions" title="Permalink"></a></h4><p>Also, a function to extract the position and velocity from the simulation data is created.</p><pre><code class="language-julia hljs">function extractPosVel(simData)
+Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:10</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_12_2.svg" alt="svg"/></p><h4 id="Define-functions"><a class="docs-heading-anchor" href="#Define-functions">Define functions</a><a id="Define-functions-1"></a><a class="docs-heading-anchor-permalink" href="#Define-functions" title="Permalink"></a></h4><p>Also, a function to extract the position and velocity from the simulation data is created.</p><pre><code class="language-julia hljs">function extractPosVel(simData)
     if simData.states === nothing
         posData = getValue(simData, &quot;mass.s&quot;)
         velData = getValue(simData, &quot;mass.v&quot;)
@@ -457,9 +457,9 @@ end</code></pre><pre><code class="nohighlight hljs">[ Info: Run: 1/2  Epoch: 1/5
 ┌ Info:   Loss [1001]: 0.31577
 │         Avg displacement in data: 0.56193
 └         Weight/Scale: 0.8098850080471898   Bias/Offset: 0.0946592006072809
-
-
 [ Info: Run: 1/2  Epoch: 3/5
+
+
 ┌ Info:   Loss [1051]: 0.31554
 │         Avg displacement in data: 0.56173
 └         Weight/Scale: 0.8124814133802543   Bias/Offset: 0.09434937786645224
@@ -559,9 +559,9 @@ end</code></pre><pre><code class="nohighlight hljs">[ Info: Run: 1/2  Epoch: 1/5
 ┌ Info:   Loss [2001]: 0.31234
 │         Avg displacement in data: 0.55887
 └         Weight/Scale: 0.8641670313312609   Bias/Offset: 0.10710276366842114
+
+
 [ Info: Run: 1/2  Epoch: 5/5
-
-
 ┌ Info:   Loss [2051]: 0.30958
 │         Avg displacement in data: 0.5564
 └         Weight/Scale: 0.8562531620289459   Bias/Offset: 0.098265028145776
@@ -612,7 +612,7 @@ end</code></pre><pre><code class="nohighlight hljs">[ Info: Run: 1/2  Epoch: 1/5
 └         Weight/Scale: 0.9435084439202593   Bias/Offset: 0.13054152045910392
 
 
-1249.549265 seconds (9.50 G allocations: 399.172 GiB, 35.60% gc time, 0.08% compilation time)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_52.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_53.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_54.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_55.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Friction model 1 mse: 0.2565107365142229</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_57.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_58.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Run: 2/2  Epoch: 1/5
+988.647139 seconds (9.50 G allocations: 399.173 GiB, 42.90% gc time, 0.06% compilation time)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_52.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_53.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_54.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_55.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Friction model 1 mse: 0.2565107365142229</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_57.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_58.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Run: 2/2  Epoch: 1/5
 
 
 ┌ Info:   Loss [2551]: 0.02389
@@ -765,9 +765,9 @@ end</code></pre><pre><code class="nohighlight hljs">[ Info: Run: 1/2  Epoch: 1/5
 ┌ Info:   Loss [4001]: 0.01603
 │         Avg displacement in data: 0.12662
 └         Weight/Scale: 0.9352844674369512   Bias/Offset: 0.14066037491146427
-
-
 [ Info: Run: 2/2  Epoch: 4/5
+
+
 ┌ Info:   Loss [4051]: 0.01595
 │         Avg displacement in data: 0.12629
 └         Weight/Scale: 0.9349236991962923   Bias/Offset: 0.14044310702149562
@@ -816,9 +816,9 @@ end</code></pre><pre><code class="nohighlight hljs">[ Info: Run: 1/2  Epoch: 1/5
 ┌ Info:   Loss [4501]: 0.01454
 │         Avg displacement in data: 0.12059
 └         Weight/Scale: 0.9271932353578742   Bias/Offset: 0.13689045307553355
-
-
 [ Info: Run: 2/2  Epoch: 5/5
+
+
 ┌ Info:   Loss [4551]: 0.01444
 │         Avg displacement in data: 0.12018
 └         Weight/Scale: 0.9268383095651372   Bias/Offset: 0.13666041102195892
@@ -869,7 +869,7 @@ end</code></pre><pre><code class="nohighlight hljs">[ Info: Run: 1/2  Epoch: 1/5
 └         Weight/Scale: 0.9196638753340887   Bias/Offset: 0.13303183712412048
 
 
-1231.162556 seconds (9.46 G allocations: 397.213 GiB, 35.40% gc time, 0.07% compilation time)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_111.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_112.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_113.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_114.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Friction model 1 mse: 0.2565107365142229
+1005.337667 seconds (9.46 G allocations: 397.213 GiB, 43.35% gc time, 0.05% compilation time)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_111.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_112.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_113.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_114.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Friction model 1 mse: 0.2565107365142229
 [ Info: Friction model 2 mse: 0.2565107365142229</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_116.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_117.svg" alt="svg"/></p><p>Finally, the FMUs are cleaned-up.</p><pre><code class="language-julia hljs">unloadFMU(simpleFMU)
 unloadFMU(realFMU)</code></pre><h3 id="Summary"><a class="docs-heading-anchor" href="#Summary">Summary</a><a id="Summary-1"></a><a class="docs-heading-anchor-permalink" href="#Summary" title="Permalink"></a></h3><p>Based on the plots, it can be seen that the curves of the <em>realFMU</em> and the <em>neuralFMU</em> are very close. The <em>neuralFMU</em> is able to learn the friction and displacement model.</p><h3 id="Source"><a class="docs-heading-anchor" href="#Source">Source</a><a id="Source-1"></a><a class="docs-heading-anchor-permalink" href="#Source" title="Permalink"></a></h3><p>[1] Tobias Thummerer, Lars Mikelsons and Josef Kircher. 2021. <strong>NeuralFMU: towards structural integration of FMUs into neural networks.</strong> Martin Sjölund, Lena Buffoni, Adrian Pop and Lennart Ochel (Ed.). Proceedings of 14th Modelica Conference 2021, Linköping, Sweden, September 20-24, 2021. Linköping University Electronic Press, Linköping (Linköping Electronic Conference Proceedings ; 181), 297-306. <a href="https://doi.org/10.3384/ecp21181297">DOI: 10.3384/ecp21181297</a></p><h2 id="Build-information"><a class="docs-heading-anchor" href="#Build-information">Build information</a><a id="Build-information-1"></a><a class="docs-heading-anchor-permalink" href="#Build-information" title="Permalink"></a></h2><p>This example was automatically built at:</p><pre><code class="language-julia hljs"># check package build information for reproducibility
 import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">Status `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
@@ -880,9 +880,9 @@ import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">Status 
   [724179cf] FMIZoo v1.4.1
 ⌃ [587475ba] Flux v0.16.15
   [7073ff75] IJulia v1.34.5
-  [033835bb] JLD2 v0.6.7
+  [033835bb] JLD2 v0.6.8
   [b964fa9f] LaTeXStrings v1.4.1
   [f0f68f2c] PlotlyJS v0.18.18
-  [91a5bcdd] Plots v1.41.10
+  [91a5bcdd] Plots v1.41.11
   [9a3f8284] Random
-Info Packages marked with ⌃ have new versions available and may be upgradable.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../juliacon_2023/">« JuliaCon 2023</a><a class="docs-footer-nextpage" href="../workshops/">Pluto Workshops »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 14:44">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+Info Packages marked with ⌃ have new versions available and may be upgradable.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../juliacon_2023/">« JuliaCon 2023</a><a class="docs-footer-nextpage" href="../workshops/">Pluto Workshops »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 18 December 2026 15:36">Friday 18 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

@@ -481,15 +481,15 @@ train!([0.0001,  0.9,  0.999,      4.0,        0.7,   :Random, :MSE],      8.0, 
 ┌ Warning: apply!(): length(x_d)=1 != number of discrete value refs=0.
 │ This might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
 │ Skipping this ...
-└ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310
+└ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\37cgF\src\snapshot.jl:310
 ┌ Warning: apply!(): length(x_d)=1 != number of discrete value refs=0.
 │ This might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
 │ Skipping this ...
-└ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310
+└ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\37cgF\src\snapshot.jl:310
 ┌ Warning: apply!(): length(x_d)=1 != number of discrete value refs=0.
 │ This might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
 │ Skipping this ...
-└ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310
+└ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\37cgF\src\snapshot.jl:310
 
 
 ┌ Error: Training asserted, but continuing: ArgumentError(&quot;`TrackedArray`s do not support `setindex!`, so they cannot be assigned to or used as a broadcast destination. Use `y = f.(x)` instead.&quot;)
@@ -503,6 +503,8 @@ train!([0.0001,  0.9,  0.999,      4.0,        0.7,   :Random, :MSE],      8.0, 
 ┌ Error: Training asserted, but continuing: ArgumentError(&quot;`TrackedArray`s do not support `setindex!`, so they cannot be assigned to or used as a broadcast destination. Use `y = f.(x)` instead.&quot;)
 └ @ FMIFlux D:\a\FMIFlux.jl\FMIFlux.jl\src\neural.jl:2772
 [ Info: Current step: 2 | Current element=55 | Next element=106
+
+
 [ Info: AVG: 0.0 | MAX: 0.0 | SUM: 0.0
 
 
@@ -546,6 +548,8 @@ neuralFMU = nothing</code></pre><p><strong>But:</strong> We did look on some res
 # ... and uncomment the following line
 #end # NODE_Training </code></pre><h2 id="Build-information"><a class="docs-heading-anchor" href="#Build-information">Build information</a><a id="Build-information-1"></a><a class="docs-heading-anchor-permalink" href="#Build-information" title="Permalink"></a></h2><p>This example was automatically built at:</p><pre><code class="language-julia hljs"># check package build information for reproducibility
 import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">Status `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
+
+
   [0c46a032] DifferentialEquations v8.1.1
   [14a09403] FMI v1.0.1
   [fabad875] FMIFlux v1.0.0 `D:\a\FMIFlux.jl\FMIFlux.jl`
@@ -553,9 +557,9 @@ import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">Status 
   [724179cf] FMIZoo v1.4.1
 ⌃ [587475ba] Flux v0.16.15
   [7073ff75] IJulia v1.34.5
-  [033835bb] JLD2 v0.6.7
+  [033835bb] JLD2 v0.6.8
   [b964fa9f] LaTeXStrings v1.4.1
   [f0f68f2c] PlotlyJS v0.18.18
-  [91a5bcdd] Plots v1.41.10
+  [91a5bcdd] Plots v1.41.11
   [9a3f8284] Random
-Info Packages marked with ⌃ have new versions available and may be upgradable.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../simple_hybrid_ME/">« Simple ME-NeuralFMU</a><a class="docs-footer-nextpage" href="../modelica_conference_2021/">Modelica Conference 2021 »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 14:44">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+Info Packages marked with ⌃ have new versions available and may be upgradable.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../simple_hybrid_ME/">« Simple ME-NeuralFMU</a><a class="docs-footer-nextpage" href="../modelica_conference_2021/">Modelica Conference 2021 »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 18 December 2026 15:36">Friday 18 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
