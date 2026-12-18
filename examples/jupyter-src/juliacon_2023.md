@@ -857,15 +857,15 @@ train!([0.0001,  0.9,  0.999,      4.0,        0.7,   :Random, :MSE],      8.0, 
     ┌ Warning: apply!(): length(x_d)=1 != number of discrete value refs=0.
     │ This might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
     │ Skipping this ...
-    └ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310
+    └ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\37cgF\src\snapshot.jl:310
     ┌ Warning: apply!(): length(x_d)=1 != number of discrete value refs=0.
     │ This might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
     │ Skipping this ...
-    └ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310
+    └ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\37cgF\src\snapshot.jl:310
     ┌ Warning: apply!(): length(x_d)=1 != number of discrete value refs=0.
     │ This might be because you are applying snapshots, that where recorded with dummy discrete state, but are now applied for regular simulation (e.g. during batch scheduling).
     │ Skipping this ...
-    └ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\QC4sD\src\snapshot.jl:310
+    └ @ FMIBase C:\Users\runneradmin\.julia\packages\FMIBase\37cgF\src\snapshot.jl:310
     
 
     ┌ Error: Training asserted, but continuing: ArgumentError("`TrackedArray`s do not support `setindex!`, so they cannot be assigned to or used as a broadcast destination. Use `y = f.(x)` instead.")
@@ -879,6 +879,8 @@ train!([0.0001,  0.9,  0.999,      4.0,        0.7,   :Random, :MSE],      8.0, 
     ┌ Error: Training asserted, but continuing: ArgumentError("`TrackedArray`s do not support `setindex!`, so they cannot be assigned to or used as a broadcast destination. Use `y = f.(x)` instead.")
     └ @ FMIFlux D:\a\FMIFlux.jl\FMIFlux.jl\src\neural.jl:2772
     [ Info: Current step: 2 | Current element=55 | Next element=106
+    
+
     [ Info: AVG: 0.0 | MAX: 0.0 | SUM: 0.0
     
 
@@ -1053,6 +1055,8 @@ import Pkg; Pkg.status()
 ```
 
     Status `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
+    
+
       [0c46a032] DifferentialEquations v8.1.1
       [14a09403] FMI v1.0.1
       [fabad875] FMIFlux v1.0.0 `D:\a\FMIFlux.jl\FMIFlux.jl`
@@ -1060,10 +1064,10 @@ import Pkg; Pkg.status()
       [724179cf] FMIZoo v1.4.1
     ⌃ [587475ba] Flux v0.16.15
       [7073ff75] IJulia v1.34.5
-      [033835bb] JLD2 v0.6.7
+      [033835bb] JLD2 v0.6.8
       [b964fa9f] LaTeXStrings v1.4.1
       [f0f68f2c] PlotlyJS v0.18.18
-      [91a5bcdd] Plots v1.41.10
+      [91a5bcdd] Plots v1.41.11
       [9a3f8284] Random
     Info Packages marked with ⌃ have new versions available and may be upgradable.
     
