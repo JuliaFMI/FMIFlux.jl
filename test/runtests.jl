@@ -166,6 +166,11 @@ function runtests(exportingTool)
             include("load_save.jl")
         end
 
+        @info "FMU errors (fmu_error.jl)"
+        @testset "FMU errors" begin
+            include("fmu_error.jl")
+        end
+
         @info "Snapshots (snapshots.jl)"
         @testset "Snapshots" begin
             include("snapshots.jl")
