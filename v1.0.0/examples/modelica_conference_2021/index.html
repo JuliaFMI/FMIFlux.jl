@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Modelica Conference 2021 · FMIFlux.jl</title><meta name="title" content="Modelica Conference 2021 · FMIFlux.jl"/><meta property="og:title" content="Modelica Conference 2021 · FMIFlux.jl"/><meta property="twitter:title" content="Modelica Conference 2021 · FMIFlux.jl"/><meta name="description" content="Documentation for FMIFlux.jl."/><meta property="og:description" content="Documentation for FMIFlux.jl."/><meta property="twitter:description" content="Documentation for FMIFlux.jl."/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../"><img src="../../assets/logo.png" alt="FMIFlux.jl logo"/></a><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Introduction</a></li><li><a class="tocitem" href="../../faq/">FAQ</a></li><li><input class="collapse-toggle" id="menuitem-3" type="checkbox" checked/><label class="tocitem" for="menuitem-3"><span class="docs-label">Examples</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../overview/">Overview</a></li><li><a class="tocitem" href="../simple_hybrid_CS/">Simple CS-NeuralFMU</a></li><li><a class="tocitem" href="../simple_hybrid_ME/">Simple ME-NeuralFMU</a></li><li><a class="tocitem" href="../juliacon_2023/">JuliaCon 2023</a></li><li class="is-active"><a class="tocitem" href>Modelica Conference 2021</a><ul class="internal"><li><a class="tocitem" href="#License"><span>License</span></a></li><li><a class="tocitem" href="#Motivation"><span>Motivation</span></a></li><li><a class="tocitem" href="#Introduction-to-the-example"><span>Introduction to the example</span></a></li><li><a class="tocitem" href="#Target-group"><span>Target group</span></a></li><li><a class="tocitem" href="#Other-formats"><span>Other formats</span></a></li><li><a class="tocitem" href="#Getting-started"><span>Getting started</span></a></li><li><a class="tocitem" href="#Code-section"><span>Code section</span></a></li><li><a class="tocitem" href="#Neural-FMU"><span>Neural FMU</span></a></li><li><a class="tocitem" href="#Build-information"><span>Build information</span></a></li></ul></li><li><a class="tocitem" href="../workshops/">Pluto Workshops</a></li></ul></li><li><a class="tocitem" href="../../library/">Library Functions</a></li><li><a class="tocitem" href="../../fmi-tool-info/">FMI Compatibility Information</a></li><li><a class="tocitem" href="../../related/">Related Publication</a></li><li><a class="tocitem" href="../../contents/">Contents</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Modelica Conference 2021</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Modelica Conference 2021</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/JuliaFMI/FMIFlux.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="ME-NeuralFMU-from-the-Modelica-Conference-2021"><a class="docs-heading-anchor" href="#ME-NeuralFMU-from-the-Modelica-Conference-2021">ME-NeuralFMU from the Modelica Conference 2021</a><a id="ME-NeuralFMU-from-the-Modelica-Conference-2021-1"></a><a class="docs-heading-anchor-permalink" href="#ME-NeuralFMU-from-the-Modelica-Conference-2021" title="Permalink"></a></h1><p>Tutorial by Johannes Stoljar, Tobias Thummerer</p><hr/><p>📚📚📚 This tutorial is achieved (so keeping it runnable is low priority). This tutorial further needs heavy refactoring. 📚📚📚</p><hr/><p><em>Last edit: March 29, 2023</em></p><h2 id="License"><a class="docs-heading-anchor" href="#License">License</a><a id="License-1"></a><a class="docs-heading-anchor-permalink" href="#License" title="Permalink"></a></h2><pre><code class="language-julia hljs"># Copyright (c) 2021 Tobias Thummerer, Lars Mikelsons, Johannes Stoljar
+# Licensed under the MIT license. 
+# See LICENSE (https://github.com/JuliaFMI/FMIFlux.jl/blob/main/LICENSE) file in the project root for details.</code></pre><h2 id="Motivation"><a class="docs-heading-anchor" href="#Motivation">Motivation</a><a id="Motivation-1"></a><a class="docs-heading-anchor-permalink" href="#Motivation" title="Permalink"></a></h2><p>The Julia Package <em>FMIFlux.jl</em> is motivated by the application of hybrid modeling. This package enables the user to integrate his simulation model between neural networks (Neural FMU). For this, the simulation model must be exported as FMU (functional mock-up unit), which corresponds to a widely used standard. The big advantage of hybrid modeling with artificial neural networks is, that the effects that are difficult to model (because they might be unknown) can be easily learned by the neural networks. For this purpose, the Neural FMU is trained with measurement data containing the not modeled physical effect. The final product is a simulation model including the originally not modeled effects. Another big advantage of the Neural FMU is that it works with little data, because the FMU already contains the characteristic functionality of the simulation and only the missing effects are added.</p><p>Neural FMUs do not need to be as easy as in this example. Basically a Neural FMU can combine different ANN topologies that manipulate any FMU input (system state, system inputs, time) and any FMU output (system state derivative, system outputs, other system variables). However, for this example a Neural FMU topology as shown in the following picture is used.</p><p><img src="https://github.com/JuliaFMI/FMIFlux.jl/blob/main/docs/src/examples/img/NeuralFMU.svg?raw=true" alt="NeuralFMU.svg"/></p><p><em>Neural FMU (ME) from</em> <a href="#Source">[1]</a>.</p><h2 id="Introduction-to-the-example"><a class="docs-heading-anchor" href="#Introduction-to-the-example">Introduction to the example</a><a id="Introduction-to-the-example-1"></a><a class="docs-heading-anchor-permalink" href="#Introduction-to-the-example" title="Permalink"></a></h2><p>In this example, simplified modeling of a one-dimensional spring pendulum (without friction) is compared to a model of the same system that includes a nonlinear friction model. The FMU with the simplified model will be named <em>simpleFMU</em> in the following and the model with the friction will be named <em>realFMU</em>. At the beginning, the actual state of both simulations is shown, whereby clear deviations can be seen in the graphs. In addition, the initial states are changed for both models and these graphs are also contrasted, and the differences can again be clearly seen. The <em>realFMU</em> serves as a reference graph. The <em>simpleFMU</em> is then integrated into a Neural FMU architecture and a training of the entire network is performed. After the training the final state is compared again to the <em>realFMU</em>. It can be clearly seen that by using the Neural FMU, learning of the friction process has taken place.  </p><h2 id="Target-group"><a class="docs-heading-anchor" href="#Target-group">Target group</a><a id="Target-group-1"></a><a class="docs-heading-anchor-permalink" href="#Target-group" title="Permalink"></a></h2><p>The example is primarily intended for users who work in the field of first principle and/or hybrid modeling and are further interested in hybrid model building. The example wants to show how simple it is to combine FMUs with machine learning and to illustrate the advantages of this approach.</p><h2 id="Other-formats"><a class="docs-heading-anchor" href="#Other-formats">Other formats</a><a id="Other-formats-1"></a><a class="docs-heading-anchor-permalink" href="#Other-formats" title="Permalink"></a></h2><p>Besides, this <a href="https://github.com/JuliaFMI/FMIFlux.jl/blob/examples/examples/src/modelica_conference_2021.ipynb">Jupyter Notebook</a> there is also a <a href="https://github.com/JuliaFMI/FMIFlux.jl/blob/examples/examples/src/modelica_conference_2021.jl">Julia file</a> with the same name, which contains only the code cells. For the documentation there is a <a href="https://github.com/JuliaFMI/FMIFlux.jl/blob/examples/examples/src/modelica_conference_2021.md">Markdown file</a> corresponding to the notebook.  </p><h2 id="Getting-started"><a class="docs-heading-anchor" href="#Getting-started">Getting started</a><a id="Getting-started-1"></a><a class="docs-heading-anchor-permalink" href="#Getting-started" title="Permalink"></a></h2><h3 id="Installation-prerequisites"><a class="docs-heading-anchor" href="#Installation-prerequisites">Installation prerequisites</a><a id="Installation-prerequisites-1"></a><a class="docs-heading-anchor-permalink" href="#Installation-prerequisites" title="Permalink"></a></h3><table><tr><th style="text-align: left"></th><th style="text-align: left">Description</th><th style="text-align: left">Command</th></tr><tr><td style="text-align: left">1.</td><td style="text-align: left">Enter Package Manager via</td><td style="text-align: left">]</td></tr><tr><td style="text-align: left">2.</td><td style="text-align: left">Install FMI via</td><td style="text-align: left">add FMI</td></tr><tr><td style="text-align: left">3.</td><td style="text-align: left">Install FMIFlux via</td><td style="text-align: left">add FMIFlux</td></tr><tr><td style="text-align: left">4.</td><td style="text-align: left">Install FMIZoo via</td><td style="text-align: left">add FMIZoo</td></tr><tr><td style="text-align: left">5.</td><td style="text-align: left">Install DifferentialEquations via</td><td style="text-align: left">add DifferentialEquations</td></tr><tr><td style="text-align: left">6.</td><td style="text-align: left">Install Plots via</td><td style="text-align: left">add Plots</td></tr><tr><td style="text-align: left">7.</td><td style="text-align: left">Install Random via</td><td style="text-align: left">add Random</td></tr></table><h2 id="Code-section"><a class="docs-heading-anchor" href="#Code-section">Code section</a><a id="Code-section-1"></a><a class="docs-heading-anchor-permalink" href="#Code-section" title="Permalink"></a></h2><p>To run the example, the previously installed packages must be included. </p><pre><code class="language-julia hljs"># imports
+using FMI
+using FMIFlux
+using Flux
+using FMIZoo
+using DifferentialEquations: Tsit5
+using Plots
+
+# set seed
+import Random
+Random.seed!(1234);</code></pre><p>After importing the packages, the path to the <em>Functional Mock-up Units</em> (FMUs) is set. The exported FMU is a model meeting the <em>Functional Mock-up Interface</em> (FMI) Standard. The FMI is a free standard (<a href="http://fmi-standard.org/">fmi-standard.org</a>) that defines a container and an interface to exchange dynamic models using a combination of XML files, binaries and C code zipped into a single file. </p><p>The object-orientated structure of the <em>SpringPendulum1D</em> (<em>simpleFMU</em>) can be seen in the following graphic and corresponds to a simple modeling.</p><p><img src="https://github.com/JuliaFMI/FMIFlux.jl/blob/main/docs/src/examples/img/SpringPendulum1D.svg?raw=true" alt="svg"/></p><p>In contrast, the model <em>SpringFrictionPendulum1D</em> (<em>realFMU</em>) is somewhat more accurate, because it includes a friction component. </p><p><img src="https://github.com/JuliaFMI/FMIFlux.jl/blob/main/docs/src/examples/img/SpringFrictionPendulum1D.svg?raw=true" alt="svg"/></p><p>Next, the start time and end time of the simulation are set. Finally, a step size is specified to store the results of the simulation at these time steps.</p><pre><code class="language-julia hljs">tStart = 0.0
+tStep = 0.01
+tStop = 4.0
+tSave = collect(tStart:tStep:tStop)</code></pre><pre><code class="nohighlight hljs">401-element Vector{Float64}:
+ 0.0
+ 0.01
+ 0.02
+ 0.03
+ 0.04
+ 0.05
+ 0.06
+ 0.07
+ 0.08
+ 0.09
+ 0.1
+ 0.11
+ 0.12
+ ⋮
+ 3.89
+ 3.9
+ 3.91
+ 3.92
+ 3.93
+ 3.94
+ 3.95
+ 3.96
+ 3.97
+ 3.98
+ 3.99
+ 4.0</code></pre><h3 id="RealFMU"><a class="docs-heading-anchor" href="#RealFMU">RealFMU</a><a id="RealFMU-1"></a><a class="docs-heading-anchor-permalink" href="#RealFMU" title="Permalink"></a></h3><p>In the next lines of code the FMU of the <em>realFMU</em> model from <em>FMIZoo.jl</em> is loaded and the information about the FMU is shown.  </p><pre><code class="language-julia hljs">realFMU = loadFMU(&quot;SpringFrictionPendulum1D&quot;, &quot;Dymola&quot;, &quot;2022x&quot;; type=:ME)
+info(realFMU)</code></pre><pre><code class="nohighlight hljs">#################### Begin information for FMU ####################
+	Model name:			SpringFrictionPendulum1D
+	FMI-Version:			2.0
+	GUID:				{2e178ad3-5e9b-48ec-a7b2-baa5669efc0c}
+	Generation tool:		Dymola Version 2022x (64-bit), 2021-10-08
+	Generation time:		2022-05-19T06:54:12Z
+	Var. naming conv.:		structured
+	Event indicators:		24
+	Inputs:				0
+	Outputs:			0
+	States:				2
+		33554432 [&quot;mass.s&quot;]
+		33554433 [&quot;mass.v_relfric&quot;, &quot;mass.v&quot;]
+	Parameters:			12
+		16777216 [&quot;fricScale&quot;]
+		16777217 [&quot;s0&quot;]
+		16777218 [&quot;v0&quot;]
+		16777219 [&quot;fixed.s0&quot;]
+		...
+		16777223 [&quot;mass.smin&quot;]
+		16777224 [&quot;mass.v_small&quot;]
+		16777225 [&quot;mass.L&quot;]
+		16777226 [&quot;mass.m&quot;]
+		16777227 [&quot;mass.fexp&quot;]
+	Supports Co-Simulation:		true
+		Model identifier:	SpringFrictionPendulum1D
+		Get/Set State:		true
+		Serialize State:	true
+		Dir. Derivatives:	true
+		Var. com. steps:	true
+		Input interpol.:	true
+		Max order out. der.:	1
+	Supports Model-Exchange:	true
+		Model identifier:	SpringFrictionPendulum1D
+		Get/Set State:		true
+		Serialize State:	true
+		Dir. Derivatives:	true
+##################### End information for FMU #####################</code></pre><p>In the following two subsections, the <em>realFMU</em> is simulated twice with different initial states to show what effect the choice of initial states has.</p><h4 id="Default-initial-states"><a class="docs-heading-anchor" href="#Default-initial-states">Default initial states</a><a id="Default-initial-states-1"></a><a class="docs-heading-anchor-permalink" href="#Default-initial-states" title="Permalink"></a></h4><p>In the next steps the parameters are defined. The first parameter is the initial position of the mass, which is initialized with <span>$0.5m$</span>, the second parameter is the initial velocity, which is initialized with <span>$0\frac{m}{s}$</span>. In the function <code>fmiSimulate()</code> the <em>realFMU</em> is simulated, still specifying the start and end time, the parameters and which variables are recorded. After the simulation is finished the result of the <em>realFMU</em> can be plotted. This plot also serves as a reference for the other model (<em>simpleFMU</em>). The extracted data will still be needed later on.</p><pre><code class="language-julia hljs">initStates = [&quot;s0&quot;, &quot;v0&quot;]
+x₀ = [0.5, 0.0]
+params = Dict(zip(initStates, x₀))
+vrs = [&quot;mass.s&quot;, &quot;mass.v&quot;, &quot;mass.a&quot;, &quot;mass.f&quot;]
+
+realSimData = simulate(realFMU, (tStart, tStop); parameters=params, recordValues=vrs, saveat=tSave)
+posReal = getValue(realSimData, &quot;mass.s&quot;)
+velReal = getValue(realSimData, &quot;mass.v&quot;)
+plot(realSimData)</code></pre><pre><code class="nohighlight hljs">Simulating ME-FMU ...   0%|█                            |  ETA: N/A
+
+Simulating ME-FMU ... 100%|█████████████████████████████| Time: 0:00:15</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_12_2.svg" alt="svg"/></p><h4 id="Define-functions"><a class="docs-heading-anchor" href="#Define-functions">Define functions</a><a id="Define-functions-1"></a><a class="docs-heading-anchor-permalink" href="#Define-functions" title="Permalink"></a></h4><p>Also, a function to extract the position and velocity from the simulation data is created.</p><pre><code class="language-julia hljs">function extractPosVel(simData)
+    if simData.states === nothing
+        posData = getValue(simData, &quot;mass.s&quot;)
+        velData = getValue(simData, &quot;mass.v&quot;)
+    else
+        posData = getState(simData, 1; isIndex=true)
+        velData = getState(simData, 2; isIndex=true)
+    end
+
+    return posData, velData
+end</code></pre><pre><code class="nohighlight hljs">extractPosVel (generic function with 1 method)</code></pre><h4 id="Modified-initial-states"><a class="docs-heading-anchor" href="#Modified-initial-states">Modified initial states</a><a id="Modified-initial-states-1"></a><a class="docs-heading-anchor-permalink" href="#Modified-initial-states" title="Permalink"></a></h4><p>In contrast to the previous section, other initial states are selected. The position of the mass is initialized with <span>$1.0m$</span> and the velocity is initialized with <span>$-1.5\frac{m}{s}$</span>. With the modified initial states the <em>realFMU</em> is simulated and a graph is generated.</p><pre><code class="language-julia hljs">xMod₀ = [1.0, -1.5]
+realSimDataMod = simulate(realFMU, (tStart, tStop); parameters=Dict(zip(initStates, xMod₀)), recordValues=vrs, saveat=tSave)
+plot(realSimDataMod)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_17_0.svg" alt="svg"/></p><h3 id="SimpleFMU"><a class="docs-heading-anchor" href="#SimpleFMU">SimpleFMU</a><a id="SimpleFMU-1"></a><a class="docs-heading-anchor-permalink" href="#SimpleFMU" title="Permalink"></a></h3><p>The following lines load the <em>simpleFMU</em> from <em>FMIZoo.jl</em>. </p><pre><code class="language-julia hljs">simpleFMU = loadFMU(&quot;SpringPendulum1D&quot;, &quot;Dymola&quot;, &quot;2022x&quot;; type=:ME)
+info(simpleFMU)</code></pre><pre><code class="nohighlight hljs">#################### Begin information for FMU ####################
+	Model name:			SpringPendulum1D
+	FMI-Version:			2.0
+	GUID:				{fc15d8c4-758b-48e6-b00e-5bf47b8b14e5}
+	Generation tool:		Dymola Version 2022x (64-bit), 2021-10-08
+	Generation time:		2022-05-19T06:54:23Z
+	Var. naming conv.:		structured
+	Event indicators:		0
+	Inputs:				0
+	Outputs:			0
+	States:				2
+		33554432 [&quot;mass.s&quot;]
+		33554433 [&quot;mass.v&quot;]
+	Parameters:			7
+		16777216 [&quot;mass_s0&quot;]
+		16777217 [&quot;mass_v0&quot;]
+		16777218 [&quot;fixed.s0&quot;]
+		16777219 [&quot;spring.c&quot;]
+		16777220 [&quot;spring.s_rel0&quot;]
+		16777221 [&quot;mass.m&quot;]
+		16777222 [&quot;mass.L&quot;]
+	Supports Co-Simulation:		true
+		Model identifier:	SpringPendulum1D
+		Get/Set State:		true
+		Serialize State:	true
+		Dir. Derivatives:	true
+		Var. com. steps:	true
+		Input interpol.:	true
+		Max order out. der.:	1
+	Supports Model-Exchange:	true
+		Model identifier:	SpringPendulum1D
+		Get/Set State:		true
+		Serialize State:	true
+		Dir. Derivatives:	true
+##################### End information for FMU #####################</code></pre><p>The differences between both systems can be clearly seen from the plots in the subchapters. In the plot for the <em>realFMU</em> it can be seen that the oscillation continues to decrease due to the effect of the friction. If you simulate long enough, the oscillation would come to a standstill in a certain time. The oscillation in the <em>simpleFMU</em> behaves differently, since the friction was not taken into account here. The oscillation in this model would continue to infinity with the same oscillation amplitude. From this observation the desire of an improvement of this model arises.     </p><p>In the following two subsections, the <em>simpleFMU</em> is simulated twice with different initial states to show what effect the choice of initial states has.</p><h4 id="Default-initial-states-2"><a class="docs-heading-anchor" href="#Default-initial-states-2">Default initial states</a><a class="docs-heading-anchor-permalink" href="#Default-initial-states-2" title="Permalink"></a></h4><p>Similar to the simulation of the <em>realFMU</em>, the <em>simpleFMU</em> is also simulated with the default values for the position and velocity of the mass and then plotted. There is one difference, however, as another state representing a fixed displacement is set. In addition, the last variable is also removed from the variables to be plotted.</p><pre><code class="language-julia hljs">initStates = [&quot;mass_s0&quot;, &quot;mass_v0&quot;, &quot;fixed.s0&quot;]
+displacement = 0.1
+xSimple₀ = vcat(x₀, displacement)
+vrs = vrs[1:end-1]
+
+simpleSimData = simulate(simpleFMU, (tStart, tStop); parameters=Dict(zip(initStates, xSimple₀)), recordValues=vrs, saveat=tSave)
+plot(simpleSimData)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_22_0.svg" alt="svg"/></p><h4 id="Modified-initial-states-2"><a class="docs-heading-anchor" href="#Modified-initial-states-2">Modified initial states</a><a class="docs-heading-anchor-permalink" href="#Modified-initial-states-2" title="Permalink"></a></h4><p>The same values for the initial states are used for this simulation as for the simulation from the <em>realFMU</em> with the modified initial states.</p><pre><code class="language-julia hljs">xSimpleMod₀ = vcat(xMod₀, displacement)
+
+simpleSimDataMod = simulate(simpleFMU, (tStart, tStop); parameters=Dict(zip(initStates, xSimpleMod₀)), recordValues=vrs, saveat=tSave)
+plot(simpleSimDataMod)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_24_0.svg" alt="svg"/></p><h2 id="Neural-FMU"><a class="docs-heading-anchor" href="#Neural-FMU">Neural FMU</a><a id="Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Neural-FMU" title="Permalink"></a></h2><h4 id="Loss-function"><a class="docs-heading-anchor" href="#Loss-function">Loss function</a><a id="Loss-function-1"></a><a class="docs-heading-anchor-permalink" href="#Loss-function" title="Permalink"></a></h4><p>In order to train our model, a loss function must be implemented. The solver of the Neural FMU can calculate the gradient of the loss function. The gradient descent is needed to adjust the weights in the neural network so that the sum of the error is reduced and the model becomes more accurate.</p><p>The error function in this implementation consists of the mean of the mean squared errors. The first part of the addition is the deviation of the position and the second part is the deviation of the velocity. The mean squared error (mse) for the position consists from the real position of the <em>realFMU</em> simulation (posReal) and the position data of the network (posNet). The mean squared error for the velocity consists of the real velocity of the <em>realFMU</em> simulation (velReal) and the velocity data of the network (velNet). $ e<em>{loss} = \frac{1}{2} \Bigl[ \frac{1}{n} \sum\limits</em>{i=0}^n (posReal[i] - posNet[i])^2 + \frac{1}{n} \sum\limits_{i=0}^n (velReal[i] - velNet[i])^2 \Bigr]$</p><pre><code class="language-julia hljs"># loss function for training
+function lossSum(p)
+    global x₀
+    solution = neuralFMU(x₀; p=p)
+
+    posNet, velNet = extractPosVel(solution)
+
+    (FMIFlux.Losses.mse(posReal, posNet) + FMIFlux.Losses.mse(velReal, velNet)) / 2.0
+end</code></pre><pre><code class="nohighlight hljs">lossSum (generic function with 1 method)</code></pre><h4 id="Callback"><a class="docs-heading-anchor" href="#Callback">Callback</a><a id="Callback-1"></a><a class="docs-heading-anchor-permalink" href="#Callback" title="Permalink"></a></h4><p>To output the loss in certain time intervals, a callback is implemented as a function in the following. Here a counter is incremented, every fiftieth pass the loss function is called and the average error is printed out. Also, the parameters for the velocity in the first layer are kept to a fixed value.</p><pre><code class="language-julia hljs"># callback function for training
+global counter = 0
+function callb(p)
+    global counter
+    counter += 1
+
+    # freeze first layer parameters (2,4,6) for velocity -&gt; (static) direct feed trough for velocity
+    # parameters for position (1,3,5) are learned
+    p[2] = 0.0
+    p[4] = 1.0
+    p[6] = 0.0
+
+    if counter % 50 == 1
+        avgLoss = lossSum(p)
+        @info &quot;  Loss [$counter]: $(round(avgLoss, digits=5))
+        Avg displacement in data: $(round(sqrt(avgLoss), digits=5))
+        Weight/Scale: $(p[1])   Bias/Offset: $(p[5])&quot;
+    end
+end</code></pre><pre><code class="nohighlight hljs">callb (generic function with 1 method)</code></pre><h4 id="Functions-for-plotting"><a class="docs-heading-anchor" href="#Functions-for-plotting">Functions for plotting</a><a id="Functions-for-plotting-1"></a><a class="docs-heading-anchor-permalink" href="#Functions-for-plotting" title="Permalink"></a></h4><p>In this section some important functions for plotting are defined. The function <code>generate_figure()</code> creates a new figure object and sets some attributes.</p><pre><code class="language-julia hljs">function generate_figure(title, xLabel, yLabel, xlim=:auto)
+    plot(
+        title=title, xlabel=xLabel, ylabel=yLabel, linewidth=2,
+        xtickfontsize=12, ytickfontsize=12, xguidefontsize=12, yguidefontsize=12,
+        legendfontsize=12, legend=:topright, xlim=xlim)
+end</code></pre><pre><code class="nohighlight hljs">generate_figure (generic function with 2 methods)</code></pre><p>In the following function, the data of the <em>realFMU</em>, <em>simpleFMU</em> and <em>neuralFMU</em> are summarized and displayed in a graph.</p><pre><code class="language-julia hljs">function plot_results(title, xLabel, yLabel, interval, realData, simpleData, neuralData)
+    linestyles = [:dot, :solid]
+    
+    fig = generate_figure(title, xLabel, yLabel)
+    plot!(fig, interval, simpleData, label=&quot;SimpleFMU&quot;, linewidth=2)
+    plot!(fig, interval, realData, label=&quot;Reference&quot;, linewidth=2)
+    for i in 1:length(neuralData)
+        plot!(fig, neuralData[i][1], neuralData[i][2], label=&quot;Neural FMU ($(i*2500))&quot;, 
+                    linewidth=2, linestyle=linestyles[i], linecolor=:green)
+    end
+    display(fig)
+end</code></pre><pre><code class="nohighlight hljs">plot_results (generic function with 1 method)</code></pre><p>This is the superordinate function, which at the beginning extracts the position and velocity from the simulation data (<code>realSimData</code>, <code>realSimDataMod</code>, <code>simpleSimData</code>,..., <code>solutionAfterMod</code>). Four graphs are then generated, each comparing the corresponding data from the <em>realFMU</em>, <em>simpleFMU</em>, and <em>neuralFMU</em>. The comparison is made with the simulation data from the simulation with the default and modified initial states. According to the data, the designation of the title and the naming of the axes is adapted.</p><pre><code class="language-julia hljs">function plot_all_results(realSimData, realSimDataMod, simpleSimData, 
+        simpleSimDataMod, solutionAfter, solutionAfterMod)    
+    # collect all data
+    posReal, velReal = extractPosVel(realSimData)
+    posRealMod, velRealMod = extractPosVel(realSimDataMod)
+    posSimple, velSimple = extractPosVel(simpleSimData)
+    posSimpleMod, velSimpleMod = extractPosVel(simpleSimDataMod)
+    
+    run = length(solutionAfter)
+    
+    posNeural, velNeural = [], []
+    posNeuralMod, velNeuralMod = [], []
+    for i in 1:run
+        dataNeural = extractPosVel(solutionAfter[i])
+        time = getTime(solutionAfter[i])
+
+        push!(posNeural, (time, dataNeural[1]))
+        push!(velNeural, (time, dataNeural[2]))
+        
+        dataNeuralMod = extractPosVel(solutionAfterMod[i])
+        time = getTime(solutionAfterMod[i])
+        push!(posNeuralMod, (time, dataNeuralMod[1]))
+        push!(velNeuralMod, (time, dataNeuralMod[2]))
+    end
+         
+    # plot results s (default initial states)
+    xLabel=&quot;t [s]&quot;
+    yLabel=&quot;mass position [m]&quot;
+    title = &quot;Default: Mass position after Run: $(run)&quot;
+    plot_results(title, xLabel, yLabel, tSave, posReal, posSimple, posNeural)
+
+    # plot results s (modified initial states)
+    title = &quot;Modified: Mass position after Run: $(run)&quot;
+    plot_results(title, xLabel, yLabel, tSave, posRealMod, posSimpleMod, posNeuralMod)
+
+    # plot results v (default initial states)
+    yLabel=&quot;mass velocity [m/s]&quot;
+    title = &quot;Default: Mass velocity after Run: $(run)&quot;
+    plot_results(title, xLabel, yLabel, tSave, velReal, velSimple, velNeural)
+
+    # plot results v (modified initial states)    
+    title = &quot;Modified: Mass velocity after Run: $(run)&quot;
+    plot_results(title, xLabel, yLabel, tSave, velRealMod, velSimpleMod, velNeuralMod)
+end</code></pre><pre><code class="nohighlight hljs">plot_all_results (generic function with 1 method)</code></pre><p>The function <code>plot_friction_model()</code> compares the friction model of the <em>realFMU</em>, <em>simpleFMU</em> and <em>neuralFMU</em>. For this, the velocity and force from the simulation data of the <em>realFMU</em> is needed. The force data is calculated with the extracted last layer of the <em>neuralFMU</em> to the real velocity in line 9 by iterating over the vector <code>velReal</code>. In the next rows, the velocity and force data (if available) for each of the three FMUs are combined into a matrix. The first row of the matrix corresponds to the later x-axis and here the velocity is plotted. The second row corresponds to the y-axis and here the force is plotted. This matrix is sorted and plotted by the first entries (velocity) with the function <code>sortperm()</code>. The graph with at least three graphs is plotted in line 33. As output this function has the forces of the <em>neuralFMU</em>.</p><pre><code class="language-julia hljs">function plot_friction_model!(realSimData, netBottom, forces)    
+    linestyles = [:dot, :solid]
+    
+    velReal = getValue(realSimData, &quot;mass.v&quot;)
+    forceReal = getValue(realSimData, &quot;mass.f&quot;)
+
+    push!(forces, zeros(length(velReal)))
+    for i in 1:length(velReal)
+        forces[end][i] = -netBottom([velReal[i], 0.0])[2]
+    end
+
+    run = length(forces) 
+    
+    fig = generate_figure(&quot;Friction model $(run)&quot;, &quot;v [m/s]&quot;, &quot;friction force [N]&quot;, (-1.25, 1.25))
+
+    fricSimple = hcat(velReal, zeros(length(velReal)))
+    fricSimple[sortperm(fricSimple[:, 1]), :]
+    Plots.plot!(fig, fricSimple[:,1], fricSimple[:,2], label=&quot;SimpleFMU&quot;, linewidth=2)
+
+    fricReal = hcat(velReal, forceReal)
+    fricReal[sortperm(fricReal[:, 1]), :]
+    plot!(fig, fricReal[:,1], fricReal[:,2], label=&quot;reference&quot;, linewidth=2)
+
+    for i in 1:run
+        fricNeural = hcat(velReal, forces[i])
+        fricNeural[sortperm(fricNeural[:, 1]), :]
+        plot!(fig, fricNeural[:,1], fricNeural[:,2], label=&quot;Neural FMU ($(i*2500))&quot;, 
+                    linewidth=2, linestyle=linestyles[i], linecolor=:green)
+        @info &quot;Friction model $i mse: $(FMIFlux.Losses.mse(fricNeural[:,2], fricReal[:,2]))&quot;
+    end
+    flush(stderr)
+
+    display(fig)
+    
+    return nothing
+end</code></pre><pre><code class="nohighlight hljs">plot_friction_model! (generic function with 1 method)</code></pre><p>The following function is used to display the different displacement modells of the <em>realFMU</em>, <em>simpleFMU</em> and <em>neuralFMU</em>. The displacement of the <em>realFMU</em> and <em>simpleFMU</em> is very trivial and is only a constant. The position data of the <em>realFMU</em> is needed to calculate the displacement. The displacement for the <em>neuralFMU</em> is calculated using the first extracted layer of the neural network, subtracting the real position and the displacement of the <em>simpleFMU</em>. Also in this function, the graphs of the three FMUs are compared in a plot.</p><pre><code class="language-julia hljs">function plot_displacement_model!(realSimData, netTop, displacements, tSave, displacement)
+    linestyles = [:dot, :solid]
+    
+    posReal = getValue(realSimData, &quot;mass.s&quot;)
+    
+    push!(displacements, zeros(length(posReal)))
+    for i in 1:length(posReal)
+        displacements[end][i] = netTop([posReal[i], 0.0])[1] - posReal[i] - displacement
+    end
+
+    run = length(displacements)
+    fig = generate_figure(&quot;Displacement model $(run)&quot;, &quot;t [s]&quot;, &quot;displacement [m]&quot;)
+    plot!(fig, [tSave[1], tSave[end]], [displacement, displacement], label=&quot;simpleFMU&quot;, linewidth=2)
+    plot!(fig, [tSave[1], tSave[end]], [0.0, 0.0], label=&quot;reference&quot;, linewidth=2)
+    for i in 1:run
+        plot!(fig, tSave, displacements[i], label=&quot;Neural FMU ($(i*2500))&quot;, 
+                    linewidth=2, linestyle=linestyles[i], linecolor=:green)
+    end
+
+    display(fig)
+    
+    return nothing
+end</code></pre><pre><code class="nohighlight hljs">plot_displacement_model! (generic function with 1 method)</code></pre><h4 id="Structure-of-the-Neural-FMU"><a class="docs-heading-anchor" href="#Structure-of-the-Neural-FMU">Structure of the Neural FMU</a><a id="Structure-of-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Structure-of-the-Neural-FMU" title="Permalink"></a></h4><p>In the following, the topology of the Neural FMU is constructed. It consists of a dense layer that has exactly as many inputs and outputs as the model has states <code>numStates</code> (and therefore state derivatives). It also sets the initial weights and offsets for the first dense layer, as well as the activation function, which consists of the identity. An input layer follows, which then leads into the <em>simpleFMU</em> model. The ME-FMU computes the state derivatives for a given system state. Following the <em>simpleFMU</em> is a dense layer that has <code>numStates</code> states. The output of this layer consists of 8 output nodes and a <em>identity</em> activation function. The next layer has 8 input and output nodes with a <em>tanh</em> activation function. The last layer is again a dense layer with 8 input nodes and the number of states as outputs. Here, it is important that no <em>tanh</em>-activation function follows, because otherwise the pendulums state values would be limited to the interval <span>$[-1;1]$</span>.</p><pre><code class="language-julia hljs"># Neural FMU setup
+numStates = getNumberOfStates(simpleFMU)
+
+# diagonal matrix 
+initW = zeros(numStates, numStates)
+for i in 1:numStates
+    initW[i,i] = 1
+end
+
+net = Chain(Dense(numStates, numStates,  identity),
+            x -&gt; simpleFMU(x=x, dx_refs=:all),
+            Dense(numStates, 8, identity),
+            Dense(8, 8, tanh),
+            Dense(8, numStates))</code></pre><pre><code class="nohighlight hljs">Chain(
+  Dense(2 =&gt; 2),                        # 6 parameters
+  var&quot;#1#2&quot;(),
+  Dense(2 =&gt; 8),                        # 24 parameters
+  Dense(8 =&gt; 8, tanh),                  # 72 parameters
+  Dense(8 =&gt; 2),                        # 18 parameters
+)                   # Total: 8 arrays, 120 parameters, 992 bytes.</code></pre><h4 id="Definition-of-the-Neural-FMU"><a class="docs-heading-anchor" href="#Definition-of-the-Neural-FMU">Definition of the Neural FMU</a><a id="Definition-of-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Definition-of-the-Neural-FMU" title="Permalink"></a></h4><p>The instantiation of the ME Neural FMU is done as a one-liner. The FMU (<em>simpleFMU</em>), the structure of the network <code>net</code>, start <code>tStart</code> and end time <code>tStop</code>, the numerical solver <code>Tsit5()</code> and the time steps <code>tSave</code> for saving are specified.</p><pre><code class="language-julia hljs">neuralFMU = ME_NeuralFMU(simpleFMU, net, (tStart, tStop), Tsit5(); saveat=tSave);</code></pre><h4 id="Plot-before-training"><a class="docs-heading-anchor" href="#Plot-before-training">Plot before training</a><a id="Plot-before-training-1"></a><a class="docs-heading-anchor-permalink" href="#Plot-before-training" title="Permalink"></a></h4><p>Here the state trajectory of the <em>simpleFMU</em> is recorded. Doesn&#39;t really look like a pendulum yet, but the system is random initialized by default. In the plots later on, the effect of learning can be seen.</p><pre><code class="language-julia hljs">solutionBefore = neuralFMU(x₀)
+plot(solutionBefore)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_44_0.svg" alt="svg"/></p><h4 id="Training-of-the-Neural-FMU"><a class="docs-heading-anchor" href="#Training-of-the-Neural-FMU">Training of the Neural FMU</a><a id="Training-of-the-Neural-FMU-1"></a><a class="docs-heading-anchor-permalink" href="#Training-of-the-Neural-FMU" title="Permalink"></a></h4><p>For the training of the Neural FMU the parameters are extracted. All parameters of the first layer are set to the absolute value.</p><pre><code class="language-julia hljs"># train
+paramsNet = FMIFlux.params(neuralFMU)
+
+for i in 1:6
+    if paramsNet[i] &lt; 0.0 
+        paramsNet[i] = -paramsNet[i]
+    end
+end</code></pre><p>The well-known Adam optimizer for minimizing the gradient descent is used as further passing parameters. Additionally, the previously defined loss and callback function as well as a one for the number of epochs are passed. Only one epoch is trained so that the Neural FMU is precompiled.</p><pre><code class="language-julia hljs">optim = Adam()
+FMIFlux.train!(lossSum, neuralFMU, Iterators.repeated((), 1), optim; cb=()-&gt;callb(paramsNet)) </code></pre><pre><code class="nohighlight hljs">┌ Info:   Loss [1]: 12.05153
+│         Avg displacement in data: 3.47153
+└         Weight/Scale: 0.5550727972824149   Bias/Offset: 0.0009999999888516316</code></pre><p>Some vectors for collecting data are initialized and the number of runs, epochs and iterations are set.</p><pre><code class="language-julia hljs">solutionAfter = []
+solutionAfterMod = []
+forces = []
+displacements = []
+
+numRuns = 2
+numEpochs= 5
+numIterations = 500;</code></pre><h4 id="Training-loop"><a class="docs-heading-anchor" href="#Training-loop">Training loop</a><a id="Training-loop-1"></a><a class="docs-heading-anchor-permalink" href="#Training-loop" title="Permalink"></a></h4><p>The code section shown here represents the training loop. The loop is structured so that it has <code>numRuns</code> runs, where each run has <code>numEpochs</code> epochs, and the training is performed at each epoch with <code>numIterations</code> iterations. In lines 9 and 10, the data for the <em>neuralFMU</em> for the default and modified initial states are appended to the corresponding vectors. The plots for the opposition of position and velocity is done in line 13 by calling the function <code>plot_all_results</code>. In the following lines the last layers are extracted from the <em>neuralFMU</em> and formed into an independent network <code>netBottom</code>. The parameters for the <code>netBottom</code> network come from the original architecture and are shared. In line 20, the new network is used to represent the friction model in a graph. An analogous construction of the next part of the training loop, where here the first layer is taken from the <em>neuralFMU</em> and converted to its own network <code>netTop</code>. This network is used to record the displacement model. The different graphs are generated for each run and can thus be compared. </p><pre><code class="language-julia hljs">for run in 1:numRuns
+
+    global forces, displacements
+    
+    optim = Adam(10.0^(-3+1-run)) # going from 1e-3 to 1e-4
+
+    @time for epoch in 1:numEpochs
+        @info &quot;Run: $(run)/$(numRuns)  Epoch: $(epoch)/$(numEpochs)&quot;
+        FMIFlux.train!(lossSum, neuralFMU, Iterators.repeated((), numIterations), optim; cb=()-&gt;callb(paramsNet))
+    end
+    flush(stderr)
+    flush(stdout)
+    
+    push!(solutionAfter, neuralFMU(x₀))
+    push!(solutionAfterMod, neuralFMU(xMod₀))
+
+    # generate all plots for the position and velocity
+    plot_all_results(realSimData, realSimDataMod, simpleSimData, simpleSimDataMod, solutionAfter, solutionAfterMod)
+    
+    # friction model extraction
+    layersBottom = neuralFMU.model.layers[3:5]
+    netBottom = Chain(layersBottom...)
+    # ToDo: transferFlatParams!(netBottom, paramsNet, 7)
+    
+    plot_friction_model!(realSimData, netBottom, forces) 
+    
+    # displacement model extraction
+    layersTop = neuralFMU.model.layers[1:1]
+    netTop = Chain(layersTop...)
+    # ToDo: transferFlatParams!(netTop, paramsNet, 1)
+
+    plot_displacement_model!(realSimData, netTop, displacements, tSave, displacement)
+end</code></pre><pre><code class="nohighlight hljs">[ Info: Run: 1/2  Epoch: 1/5
+
+
+┌ Info:   Loss [51]: 0.67863
+│         Avg displacement in data: 0.82379
+└         Weight/Scale: 0.5614515047964673   Bias/Offset: 0.030481692956189115
+
+
+┌ Info:   Loss [101]: 0.37557
+│         Avg displacement in data: 0.61284
+└         Weight/Scale: 0.5482430585297084   Bias/Offset: 0.022956836238382884
+
+
+┌ Info:   Loss [151]: 0.36716
+│         Avg displacement in data: 0.60594
+└         Weight/Scale: 0.5463867867438646   Bias/Offset: 0.022908809571640116
+
+
+┌ Info:   Loss [201]: 0.3614
+│         Avg displacement in data: 0.60117
+└         Weight/Scale: 0.5488791230133737   Bias/Offset: 0.0237406861196864
+
+
+┌ Info:   Loss [251]: 0.35897
+│         Avg displacement in data: 0.59914
+└         Weight/Scale: 0.5544149912925742   Bias/Offset: 0.0248867798204698
+
+
+┌ Info:   Loss [301]: 0.35744
+│         Avg displacement in data: 0.59786
+└         Weight/Scale: 0.5626022697621506   Bias/Offset: 0.02661003741344824
+
+
+┌ Info:   Loss [351]: 0.35622
+│         Avg displacement in data: 0.59684
+└         Weight/Scale: 0.5727590100415797   Bias/Offset: 0.028817057648709458
+
+
+┌ Info:   Loss [401]: 0.35515
+│         Avg displacement in data: 0.59594
+└         Weight/Scale: 0.5843438980615001   Bias/Offset: 0.03139225349131368
+
+
+┌ Info:   Loss [451]: 0.35414
+│         Avg displacement in data: 0.5951
+└         Weight/Scale: 0.5969457772565596   Bias/Offset: 0.0342384656303579
+
+
+┌ Info:   Loss [501]: 0.35318
+│         Avg displacement in data: 0.59429
+└         Weight/Scale: 0.6102244675123233   Bias/Offset: 0.03726603213130649
+[ Info: Run: 1/2  Epoch: 2/5
+
+
+┌ Info:   Loss [551]: 0.34433
+│         Avg displacement in data: 0.5868
+└         Weight/Scale: 0.6423168466579902   Bias/Offset: 0.057634672620003685
+
+
+┌ Info:   Loss [601]: 0.33564
+│         Avg displacement in data: 0.57934
+└         Weight/Scale: 0.6847613070777336   Bias/Offset: 0.08430708521574486
+
+
+┌ Info:   Loss [651]: 0.32927
+│         Avg displacement in data: 0.57382
+└         Weight/Scale: 0.7239650458307564   Bias/Offset: 0.10350751190390758
+
+
+┌ Info:   Loss [701]: 0.32511
+│         Avg displacement in data: 0.57018
+└         Weight/Scale: 0.7492258316966284   Bias/Offset: 0.10507863689585115
+
+
+┌ Info:   Loss [751]: 0.32254
+│         Avg displacement in data: 0.56793
+└         Weight/Scale: 0.7653034871236957   Bias/Offset: 0.1019415448228061
+
+
+┌ Info:   Loss [801]: 0.32099
+│         Avg displacement in data: 0.56656
+└         Weight/Scale: 0.7777857895235785   Bias/Offset: 0.09927740102516584
+
+
+┌ Info:   Loss [851]: 0.31899
+│         Avg displacement in data: 0.56479
+└         Weight/Scale: 0.7865489383684783   Bias/Offset: 0.09721259517759583
+
+
+┌ Info:   Loss [901]: 0.31825
+│         Avg displacement in data: 0.56414
+└         Weight/Scale: 0.7957850693779478   Bias/Offset: 0.0961672652263753
+
+
+┌ Info:   Loss [951]: 0.31674
+│         Avg displacement in data: 0.5628
+└         Weight/Scale: 0.8023143249129856   Bias/Offset: 0.09510449176969761
+
+
+┌ Info:   Loss [1001]: 0.31577
+│         Avg displacement in data: 0.56193
+└         Weight/Scale: 0.8098850080471898   Bias/Offset: 0.0946592006072809
+
+
+[ Info: Run: 1/2  Epoch: 3/5
+┌ Info:   Loss [1051]: 0.31554
+│         Avg displacement in data: 0.56173
+└         Weight/Scale: 0.8124814133802543   Bias/Offset: 0.09434937786645224
+
+
+┌ Info:   Loss [1101]: 0.31514
+│         Avg displacement in data: 0.56137
+└         Weight/Scale: 0.8137899827684882   Bias/Offset: 0.09422503312236674
+
+
+┌ Info:   Loss [1151]: 0.31484
+│         Avg displacement in data: 0.5611
+└         Weight/Scale: 0.8157568828670253   Bias/Offset: 0.0942891598205908
+
+
+┌ Info:   Loss [1201]: 0.31449
+│         Avg displacement in data: 0.5608
+└         Weight/Scale: 0.8182471758639045   Bias/Offset: 0.09449370106009138
+
+
+┌ Info:   Loss [1251]: 0.31412
+│         Avg displacement in data: 0.56046
+└         Weight/Scale: 0.8211217288597231   Bias/Offset: 0.09477118571713794
+
+
+┌ Info:   Loss [1301]: 0.31371
+│         Avg displacement in data: 0.5601
+└         Weight/Scale: 0.8242781374623973   Bias/Offset: 0.09507136510832737
+
+
+┌ Info:   Loss [1351]: 0.31329
+│         Avg displacement in data: 0.55973
+└         Weight/Scale: 0.8276546292703874   Bias/Offset: 0.09537043513908146
+
+
+┌ Info:   Loss [1401]: 0.31286
+│         Avg displacement in data: 0.55934
+└         Weight/Scale: 0.8312127610708825   Bias/Offset: 0.09566016188461152
+
+
+┌ Info:   Loss [1451]: 0.31242
+│         Avg displacement in data: 0.55895
+└         Weight/Scale: 0.8349240528807901   Bias/Offset: 0.09593877406276884
+
+
+┌ Info:   Loss [1501]: 0.31198
+│         Avg displacement in data: 0.55855
+└         Weight/Scale: 0.8387637943171787   Bias/Offset: 0.09620675061252222
+[ Info: Run: 1/2  Epoch: 4/5
+
+
+┌ Info:   Loss [1551]: 0.3118
+│         Avg displacement in data: 0.55839
+└         Weight/Scale: 0.8408591700798566   Bias/Offset: 0.09775402431042034
+
+
+┌ Info:   Loss [1601]: 0.31151
+│         Avg displacement in data: 0.55813
+└         Weight/Scale: 0.8415436987280335   Bias/Offset: 0.09757891442915022
+
+
+┌ Info:   Loss [1651]: 0.31129
+│         Avg displacement in data: 0.55793
+└         Weight/Scale: 0.842744245376268   Bias/Offset: 0.09761275839682537
+
+
+┌ Info:   Loss [1701]: 0.31103
+│         Avg displacement in data: 0.5577
+└         Weight/Scale: 0.8444159877795886   Bias/Offset: 0.09785807168887585
+
+
+┌ Info:   Loss [1751]: 0.31075
+│         Avg displacement in data: 0.55745
+└         Weight/Scale: 0.8464563314311117   Bias/Offset: 0.09826181649980312
+
+
+┌ Info:   Loss [1801]: 0.31043
+│         Avg displacement in data: 0.55717
+└         Weight/Scale: 0.8487661560739352   Bias/Offset: 0.09876656567251395
+
+
+┌ Info:   Loss [1851]: 0.31009
+│         Avg displacement in data: 0.55685
+└         Weight/Scale: 0.8512759077805357   Bias/Offset: 0.09933399509598581
+
+
+┌ Info:   Loss [1901]: 0.30969
+│         Avg displacement in data: 0.5565
+└         Weight/Scale: 0.853945733742411   Bias/Offset: 0.0999453768761349
+
+
+┌ Info:   Loss [1951]: 0.30921
+│         Avg displacement in data: 0.55607
+└         Weight/Scale: 0.8567623740582869   Bias/Offset: 0.10059746005769535
+
+
+┌ Info:   Loss [2001]: 0.31234
+│         Avg displacement in data: 0.55887
+└         Weight/Scale: 0.8641670313312609   Bias/Offset: 0.10710276366842114
+[ Info: Run: 1/2  Epoch: 5/5
+
+
+┌ Info:   Loss [2051]: 0.30958
+│         Avg displacement in data: 0.5564
+└         Weight/Scale: 0.8562531620289459   Bias/Offset: 0.098265028145776
+
+
+┌ Info:   Loss [2101]: 0.30835
+│         Avg displacement in data: 0.55529
+└         Weight/Scale: 0.8577459310527641   Bias/Offset: 0.09599427715746307
+
+
+┌ Info:   Loss [2151]: 0.30641
+│         Avg displacement in data: 0.55354
+└         Weight/Scale: 0.8653459343989894   Bias/Offset: 0.0978024680762504
+
+
+┌ Info:   Loss [2201]: 0.28867
+│         Avg displacement in data: 0.53728
+└         Weight/Scale: 0.878136649452236   Bias/Offset: 0.10109435477444897
+
+
+┌ Info:   Loss [2251]: 0.12233
+│         Avg displacement in data: 0.34976
+└         Weight/Scale: 0.9090361472764926   Bias/Offset: 0.1194681079511265
+
+
+┌ Info:   Loss [2301]: 0.04712
+│         Avg displacement in data: 0.21706
+└         Weight/Scale: 0.9320391502096674   Bias/Offset: 0.13728083346480818
+
+
+┌ Info:   Loss [2351]: 0.03373
+│         Avg displacement in data: 0.18367
+└         Weight/Scale: 0.9308129690422273   Bias/Offset: 0.12902138371697378
+
+
+┌ Info:   Loss [2401]: 0.02841
+│         Avg displacement in data: 0.16855
+└         Weight/Scale: 0.93377048301538   Bias/Offset: 0.1264803888275916
+
+
+┌ Info:   Loss [2451]: 0.02583
+│         Avg displacement in data: 0.16073
+└         Weight/Scale: 0.9388520414079942   Bias/Offset: 0.12791395626912494
+
+
+┌ Info:   Loss [2501]: 0.02436
+│         Avg displacement in data: 0.15606
+└         Weight/Scale: 0.9435084439202593   Bias/Offset: 0.13054152045910392
+
+
+1249.549265 seconds (9.50 G allocations: 399.172 GiB, 35.60% gc time, 0.08% compilation time)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_52.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_53.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_54.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_55.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Friction model 1 mse: 0.2565107365142229</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_57.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_58.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Run: 2/2  Epoch: 1/5
+
+
+┌ Info:   Loss [2551]: 0.02389
+│         Avg displacement in data: 0.15455
+└         Weight/Scale: 0.9443836770512546   Bias/Offset: 0.13120218301871983
+
+
+┌ Info:   Loss [2601]: 0.02342
+│         Avg displacement in data: 0.15302
+└         Weight/Scale: 0.9453622009056729   Bias/Offset: 0.13204175017282996
+
+
+┌ Info:   Loss [2651]: 0.02294
+│         Avg displacement in data: 0.15147
+└         Weight/Scale: 0.9465255337464985   Bias/Offset: 0.1333018540989368
+
+
+┌ Info:   Loss [2701]: 0.02247
+│         Avg displacement in data: 0.14989
+└         Weight/Scale: 0.9476085335554452   Bias/Offset: 0.13475333077629284
+
+
+┌ Info:   Loss [2751]: 0.02201
+│         Avg displacement in data: 0.14836
+└         Weight/Scale: 0.9484546425965931   Bias/Offset: 0.1362556816135642
+
+
+┌ Info:   Loss [2801]: 0.02154
+│         Avg displacement in data: 0.14676
+└         Weight/Scale: 0.9489807633421906   Bias/Offset: 0.13773459491578594
+
+
+┌ Info:   Loss [2851]: 0.02109
+│         Avg displacement in data: 0.14524
+└         Weight/Scale: 0.9491377435120033   Bias/Offset: 0.13913613669320635
+
+
+┌ Info:   Loss [2901]: 0.02065
+│         Avg displacement in data: 0.1437
+└         Weight/Scale: 0.9488889255694373   Bias/Offset: 0.1403998391224896
+
+
+┌ Info:   Loss [2951]: 0.02025
+│         Avg displacement in data: 0.1423
+└         Weight/Scale: 0.948305036817145   Bias/Offset: 0.1413679458548269
+
+
+┌ Info:   Loss [3001]: 0.0198
+│         Avg displacement in data: 0.14073
+└         Weight/Scale: 0.9476414329576246   Bias/Offset: 0.14202922985067376
+[ Info: Run: 2/2  Epoch: 2/5
+
+
+┌ Info:   Loss [3051]: 0.01967
+│         Avg displacement in data: 0.14027
+└         Weight/Scale: 0.9475026635324231   Bias/Offset: 0.14203996190210344
+
+
+┌ Info:   Loss [3101]: 0.01951
+│         Avg displacement in data: 0.13968
+└         Weight/Scale: 0.9473106657234419   Bias/Offset: 0.14212968253557576
+
+
+┌ Info:   Loss [3151]: 0.01934
+│         Avg displacement in data: 0.13907
+└         Weight/Scale: 0.9471070019315004   Bias/Offset: 0.1423279358232696
+
+
+┌ Info:   Loss [3201]: 0.01914
+│         Avg displacement in data: 0.13834
+└         Weight/Scale: 0.9468683298765508   Bias/Offset: 0.142600706098151
+
+
+┌ Info:   Loss [3251]: 0.0189
+│         Avg displacement in data: 0.13747
+└         Weight/Scale: 0.9465530923022898   Bias/Offset: 0.14289374222243564
+
+
+┌ Info:   Loss [3301]: 0.01877
+│         Avg displacement in data: 0.13701
+└         Weight/Scale: 0.9461226835532487   Bias/Offset: 0.14315610718672334
+
+
+┌ Info:   Loss [3351]: 0.01842
+│         Avg displacement in data: 0.13572
+└         Weight/Scale: 0.9455482073556348   Bias/Offset: 0.14334735998326212
+
+
+┌ Info:   Loss [3401]: 0.01821
+│         Avg displacement in data: 0.13496
+└         Weight/Scale: 0.9448097808074023   Bias/Offset: 0.14343626200191867
+
+
+┌ Info:   Loss [3451]: 0.01792
+│         Avg displacement in data: 0.13385
+└         Weight/Scale: 0.9438945578000661   Bias/Offset: 0.14339816658601043
+
+
+┌ Info:   Loss [3501]: 0.01764
+│         Avg displacement in data: 0.13283
+└         Weight/Scale: 0.9427952659703767   Bias/Offset: 0.14321324274162572
+[ Info: Run: 2/2  Epoch: 3/5
+
+
+┌ Info:   Loss [3551]: 0.01752
+│         Avg displacement in data: 0.13238
+└         Weight/Scale: 0.9425093455320404   Bias/Offset: 0.14308604589816132
+
+
+┌ Info:   Loss [3601]: 0.01747
+│         Avg displacement in data: 0.13219
+└         Weight/Scale: 0.9421161317134575   Bias/Offset: 0.14296645466128585
+
+
+┌ Info:   Loss [3651]: 0.01736
+│         Avg displacement in data: 0.13177
+└         Weight/Scale: 0.9416209262944967   Bias/Offset: 0.14283309003334738
+
+
+┌ Info:   Loss [3701]: 0.01721
+│         Avg displacement in data: 0.13119
+└         Weight/Scale: 0.9410344393167364   Bias/Offset: 0.14268293383924002
+
+
+┌ Info:   Loss [3751]: 0.01707
+│         Avg displacement in data: 0.13064
+└         Weight/Scale: 0.9403514325129568   Bias/Offset: 0.14250090739761845
+
+
+┌ Info:   Loss [3801]: 0.01687
+│         Avg displacement in data: 0.12988
+└         Weight/Scale: 0.9395644355415246   Bias/Offset: 0.1422715918713994
+
+
+┌ Info:   Loss [3851]: 0.0167
+│         Avg displacement in data: 0.12922
+└         Weight/Scale: 0.9386673605599206   Bias/Offset: 0.1419820824633829
+
+
+┌ Info:   Loss [3901]: 0.01648
+│         Avg displacement in data: 0.12836
+└         Weight/Scale: 0.9376561792230615   Bias/Offset: 0.1416221574590851
+
+
+┌ Info:   Loss [3951]: 0.01629
+│         Avg displacement in data: 0.12762
+└         Weight/Scale: 0.9365287071495296   Bias/Offset: 0.14118370644192874
+
+
+┌ Info:   Loss [4001]: 0.01603
+│         Avg displacement in data: 0.12662
+└         Weight/Scale: 0.9352844674369512   Bias/Offset: 0.14066037491146427
+
+
+[ Info: Run: 2/2  Epoch: 4/5
+┌ Info:   Loss [4051]: 0.01595
+│         Avg displacement in data: 0.12629
+└         Weight/Scale: 0.9349236991962923   Bias/Offset: 0.14044310702149562
+
+
+┌ Info:   Loss [4101]: 0.01585
+│         Avg displacement in data: 0.12591
+└         Weight/Scale: 0.9344920995521223   Bias/Offset: 0.14025872179849427
+
+
+┌ Info:   Loss [4151]: 0.01574
+│         Avg displacement in data: 0.12547
+└         Weight/Scale: 0.9339308205398815   Bias/Offset: 0.14001959484400914
+
+
+┌ Info:   Loss [4201]: 0.01562
+│         Avg displacement in data: 0.12499
+└         Weight/Scale: 0.9332600069257548   Bias/Offset: 0.13973282833140713
+
+
+┌ Info:   Loss [4251]: 0.01547
+│         Avg displacement in data: 0.1244
+└         Weight/Scale: 0.9324867681015334   Bias/Offset: 0.13939712699854712
+
+
+┌ Info:   Loss [4301]: 0.0153
+│         Avg displacement in data: 0.1237
+└         Weight/Scale: 0.9316147538460194   Bias/Offset: 0.1390096351016226
+
+
+┌ Info:   Loss [4351]: 0.01513
+│         Avg displacement in data: 0.123
+└         Weight/Scale: 0.9306465308496872   Bias/Offset: 0.13856735084100535
+
+
+┌ Info:   Loss [4401]: 0.01497
+│         Avg displacement in data: 0.12234
+└         Weight/Scale: 0.9295846609046141   Bias/Offset: 0.13806775562624218
+
+
+┌ Info:   Loss [4451]: 0.01475
+│         Avg displacement in data: 0.12143
+└         Weight/Scale: 0.9284322598302976   Bias/Offset: 0.13750909469044048
+
+
+┌ Info:   Loss [4501]: 0.01454
+│         Avg displacement in data: 0.12059
+└         Weight/Scale: 0.9271932353578742   Bias/Offset: 0.13689045307553355
+
+
+[ Info: Run: 2/2  Epoch: 5/5
+┌ Info:   Loss [4551]: 0.01444
+│         Avg displacement in data: 0.12018
+└         Weight/Scale: 0.9268383095651372   Bias/Offset: 0.13666041102195892
+
+
+┌ Info:   Loss [4601]: 0.01439
+│         Avg displacement in data: 0.11997
+└         Weight/Scale: 0.9264318366933767   Bias/Offset: 0.13646736602360354
+
+
+┌ Info:   Loss [4651]: 0.01428
+│         Avg displacement in data: 0.11951
+└         Weight/Scale: 0.9258972470670684   Bias/Offset: 0.13620979304824643
+
+
+┌ Info:   Loss [4701]: 0.01416
+│         Avg displacement in data: 0.11899
+└         Weight/Scale: 0.9252578411536909   Bias/Offset: 0.13589935132857142
+
+
+┌ Info:   Loss [4751]: 0.01405
+│         Avg displacement in data: 0.11852
+└         Weight/Scale: 0.9245237522597297   Bias/Offset: 0.13553867434253722
+
+
+┌ Info:   Loss [4801]: 0.01392
+│         Avg displacement in data: 0.11797
+└         Weight/Scale: 0.9237022942562678   Bias/Offset: 0.13512928253451162
+
+
+┌ Info:   Loss [4851]: 0.01378
+│         Avg displacement in data: 0.11738
+└         Weight/Scale: 0.9227996210423757   Bias/Offset: 0.13467236319314868
+
+
+┌ Info:   Loss [4901]: 0.01361
+│         Avg displacement in data: 0.11668
+└         Weight/Scale: 0.921821600224855   Bias/Offset: 0.13416925489927584
+
+
+┌ Info:   Loss [4951]: 0.01344
+│         Avg displacement in data: 0.11595
+└         Weight/Scale: 0.9207742394690919   Bias/Offset: 0.13362167904520408
+
+
+┌ Info:   Loss [5001]: 0.01328
+│         Avg displacement in data: 0.11525
+└         Weight/Scale: 0.9196638753340887   Bias/Offset: 0.13303183712412048
+
+
+1231.162556 seconds (9.46 G allocations: 397.213 GiB, 35.40% gc time, 0.07% compilation time)</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_111.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_112.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_113.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_114.svg" alt="svg"/></p><pre><code class="nohighlight hljs">[ Info: Friction model 1 mse: 0.2565107365142229
+[ Info: Friction model 2 mse: 0.2565107365142229</code></pre><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_116.svg" alt="svg"/></p><p><img src="../modelica_conference_2021_files/modelica_conference_2021_52_117.svg" alt="svg"/></p><p>Finally, the FMUs are cleaned-up.</p><pre><code class="language-julia hljs">unloadFMU(simpleFMU)
+unloadFMU(realFMU)</code></pre><h3 id="Summary"><a class="docs-heading-anchor" href="#Summary">Summary</a><a id="Summary-1"></a><a class="docs-heading-anchor-permalink" href="#Summary" title="Permalink"></a></h3><p>Based on the plots, it can be seen that the curves of the <em>realFMU</em> and the <em>neuralFMU</em> are very close. The <em>neuralFMU</em> is able to learn the friction and displacement model.</p><h3 id="Source"><a class="docs-heading-anchor" href="#Source">Source</a><a id="Source-1"></a><a class="docs-heading-anchor-permalink" href="#Source" title="Permalink"></a></h3><p>[1] Tobias Thummerer, Lars Mikelsons and Josef Kircher. 2021. <strong>NeuralFMU: towards structural integration of FMUs into neural networks.</strong> Martin Sjölund, Lena Buffoni, Adrian Pop and Lennart Ochel (Ed.). Proceedings of 14th Modelica Conference 2021, Linköping, Sweden, September 20-24, 2021. Linköping University Electronic Press, Linköping (Linköping Electronic Conference Proceedings ; 181), 297-306. <a href="https://doi.org/10.3384/ecp21181297">DOI: 10.3384/ecp21181297</a></p><h2 id="Build-information"><a class="docs-heading-anchor" href="#Build-information">Build information</a><a id="Build-information-1"></a><a class="docs-heading-anchor-permalink" href="#Build-information" title="Permalink"></a></h2><p>This example was automatically built at:</p><pre><code class="language-julia hljs"># check package build information for reproducibility
+import Pkg; Pkg.status()</code></pre><pre><code class="nohighlight hljs">Status `D:\a\FMIFlux.jl\FMIFlux.jl\examples\Project.toml`
+  [0c46a032] DifferentialEquations v8.1.1
+  [14a09403] FMI v1.0.1
+  [fabad875] FMIFlux v1.0.0 `D:\a\FMIFlux.jl\FMIFlux.jl`
+  [9fcbc62e] FMIImport v1.4.2
+  [724179cf] FMIZoo v1.4.1
+⌃ [587475ba] Flux v0.16.15
+  [7073ff75] IJulia v1.34.5
+  [033835bb] JLD2 v0.6.7
+  [b964fa9f] LaTeXStrings v1.4.1
+  [f0f68f2c] PlotlyJS v0.18.18
+  [91a5bcdd] Plots v1.41.10
+  [9a3f8284] Random
+Info Packages marked with ⌃ have new versions available and may be upgradable.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../juliacon_2023/">« JuliaCon 2023</a><a class="docs-footer-nextpage" href="../workshops/">Pluto Workshops »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 18 December 2026 11:24">Friday 18 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
