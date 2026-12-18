@@ -23,6 +23,7 @@ import FMIImport.FMIBase.ProgressMeter
 import FMISensitivity.SciMLSensitivity.SciMLBase:
     CallbackSet,
     ContinuousCallback,
+    DiscreteCallback,
     ODESolution,
     ReturnCode,
     RightRootFind,
@@ -58,7 +59,8 @@ using FMIImport.FMIBase:
     fast_copy!,
     isTrue,
     isContinuousTimeMode,
-    ERR_MSG_CONT_TIME_MODE,
+    terminateOnFailure!,
+    discarded,
     setupSolver!
 using FMISensitivity.SciMLSensitivity:
     ForwardDiffSensitivity, InterpolatingAdjoint, ReverseDiffVJP, ZygoteVJP
@@ -450,6 +452,9 @@ function startCallback(
             cleanup = true,
         )
 
+        # failures of a previous solve don't terminate this one
+        c.termSim = false
+
         if nfmu.fmu.isDummyDiscrete
             c.x_d = nfmu.x0[end:end]
         end
@@ -528,8 +533,10 @@ end
 # Read next time event from fmu and provide it to the integrator 
 function time_choice(nfmu::ME_NeuralFMU, c::FMU2Component, integrator, tStart, tStop)
 
-    @assert isContinuousTimeMode(c) "time_choice(...):\n" * ERR_MSG_CONT_TIME_MODE
     @assert getCurrentInstance(nfmu.fmu) == c "Thread `$(Threads.threadid())` wants to evaluate wrong component!"
+    if terminateOnFailure!(c, integrator, "time_choice(...)")
+        return nothing
+    end
     @assert c.fmu.executionConfig.handleTimeEvents "time_choice(...) was called, but execution config disables time events.\nPlease open a issue."
     # assert_integrator_valid(integrator)
 
@@ -608,11 +615,12 @@ function condition!(
     handleEventIndicators,
 )
 
-    @assert isContinuousTimeMode(c) "condition!(...):\n" * ERR_MSG_CONT_TIME_MODE
-
     @assert getCurrentInstance(nfmu.fmu) == c "Thread `$(Threads.threadid())` wants to evaluate wrong component!"
-    @assert c.state == fmi2ComponentStateContinuousTimeMode "condition!(...):\n" *
-                                                            FMIBase.ERR_MSG_CONT_TIME_MODE
+
+    if terminateOnFailure!(c, integrator, "condition!(...)")
+        out .= 1.0 # no event
+        return nothing
+    end
 
     # [ToDo] Evaluate on light-weight model (sub-model) without fmi2GetXXX or similar and the bottom ANN.
     #        Basically only the layers from very top to FMU need to be evaluated here.
@@ -661,6 +669,11 @@ function condition!(
 
     @debug "condition!(...) -> [typeof=$(typeof(out))]\n$(unsense(out))"
 
+    # the event indicators are undefined if the FMU discarded, the step is already done
+    if terminateOnFailure!(c, integrator, "condition!(...)")
+        out .= 1.0 # no event
+    end
+
     return nothing
 end
 
@@ -669,9 +682,11 @@ global lastIndicatorX = nothing
 global lastIndicatorT = nothing
 function conditionSingle(nfmu::ME_NeuralFMU, c::FMU2Component, index, x, t, integrator)
 
-    @assert isContinuousTimeMode(c) "condition!(...):\n" * ERR_MSG_CONT_TIME_MODE
-
     @assert getCurrentInstance(nfmu.fmu) == c "Thread `$(Threads.threadid())` wants to evaluate wrong component!"
+
+    if terminateOnFailure!(c, integrator, "condition(...)")
+        return 1.0 # no event
+    end
 
     if c.fmu.handleEventIndicators != nothing && index ∉ c.fmu.handleEventIndicators
         return 1.0
@@ -703,6 +718,11 @@ function conditionSingle(nfmu::ME_NeuralFMU, c::FMU2Component, index, x, t, inte
     end
 
     c.solution.evals_condition += 1
+
+    # the event indicators are undefined if the FMU discarded, the step is already done
+    if terminateOnFailure!(c, integrator, "condition(...)")
+        return 1.0 # no event
+    end
 
     return lastIndicator[index]
 end
@@ -1285,18 +1305,13 @@ end
 # Handles the upcoming event
 function affectFMU!(nfmu::ME_NeuralFMU, c::FMU2Component, integrator, idx)
 
-    @assert isContinuousTimeMode(c) "affectFMU!(...):\n" * ERR_MSG_CONT_TIME_MODE
-
     @assert getCurrentInstance(nfmu.fmu) == c "Thread `$(Threads.threadid())` wants to evaluate wrong component!"
     # assert_integrator_valid(integrator)
 
     idx = scalarEventIndex(idx)
 
-    if c.termSim
-        @warn "termSim requested!" maxlog=3
-        #logError(c.fmu, "affectFMU!(...): Terminating simulation because of previous errors.")
-        #terminate!(integrator)
-        #return
+    if terminateOnFailure!(c, integrator, "affectFMU!(...)")
+        return nothing
     end
 
     # [NOTE] Here unsensing is OK, because we just want to reset the FMU to the correct state!
@@ -1589,12 +1604,8 @@ function stepCompleted(
     tStop,
 )
 
-    @assert isContinuousTimeMode(c) "stepCompleted(...):\n" * ERR_MSG_CONT_TIME_MODE
-
-    if c.termSim
-        #logError(c.fmu, "stepCompleted(...): Terminating simulation because of previous errors.")
-        #terminate!(integrator)
-        #return
+    if terminateOnFailure!(c, integrator, "stepCompleted(...)")
+        return nothing
     end
 
     # [Note] enabling this causes serious issues with time events! (wrong sensitivities!)
@@ -1624,6 +1635,10 @@ function stepCompleted(
     end
 
     status, enterEventMode, terminateSimulation = fmi2CompletedIntegratorStep(c, fmi2False)
+
+    if terminateOnFailure!(c, integrator, "stepCompleted(...)")
+        return nothing
+    end
 
     if isTrue(terminateSimulation)
         logError(c.fmu, "stepCompleted(...): FMU requested termination!")
@@ -1670,7 +1685,9 @@ end
 # save FMU values 
 function saveValues(nfmu::ME_NeuralFMU, c::FMU2Component, recordValues, _x, _t, integrator)
 
-    @assert isContinuousTimeMode(c) "saveValues(...):\n" * ERR_MSG_CONT_TIME_MODE
+    if terminateOnFailure!(c, integrator, "saveValues(...)")
+        return ntuple(_ -> NaN, length(recordValues))
+    end
 
     t = unsense(_t)
     x = unsense(_x)
@@ -1698,8 +1715,9 @@ function saveEigenvalues(
     sensitivity::Symbol,
 )
 
-    @assert c.state == fmi2ComponentStateContinuousTimeMode "saveEigenvalues(...):\n" *
-                                                            FMIBase.ERR_MSG_CONT_TIME_MODE
+    if terminateOnFailure!(c, integrator, "saveEigenvalues(...)")
+        return ntuple(_ -> NaN, 2 * length(_x)) # real and imaginary parts
+    end
 
     c.solution.evals_saveeigenvalues += 1
 
@@ -1742,7 +1760,14 @@ function fx(
 
     ############
 
-    evaluateModel(nfmu, c, dx, x; p = p, t = t)
+    isDiscarded = discarded(c) do
+        evaluateModel(nfmu, c, dx, x; p = p, t = t)
+    end
+
+    if isDiscarded
+        # the solver rejects the step and repeats it with a smaller step size
+        fill!(dx, NaN)
+    end
 
     return dx
 end
@@ -1764,7 +1789,17 @@ function fx(
         return zeros(length(x))
     end
 
-    return evaluateModel(nfmu, c, x; p = p, t = t)
+    dx = nothing
+    isDiscarded = discarded(c) do
+        dx = evaluateModel(nfmu, c, x; p = p, t = t)
+    end
+
+    if isDiscarded
+        # the solver rejects the step and repeats it with a smaller step size
+        return fill!(similar(dx), NaN)
+    end
+
+    return dx
 end
 
 ##### EVENT HANDLING END
@@ -2155,6 +2190,14 @@ function (nfmu::ME_NeuralFMU)(
         else
             c.progressMeter = nothing
         end
+
+        # terminates the simulation after a step, if the FMU returned an error (or a discard that can't be handled)
+        failureCb = DiscreteCallback(
+            (u, t, integrator) -> c.termSim || !isContinuousTimeMode(c),
+            (integrator) -> terminateOnFailure!(c, integrator, "solve(...)");
+            save_positions = (false, false),
+        )
+        push!(callbacks, failureCb)
 
         # integrator step callback
         if useStepCallback
