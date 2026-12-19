@@ -37,12 +37,7 @@ Flux = "0.9 - 0.16"
 JLD2 = "0.6"
 Lux = "1"
 Optim = "1.6, 2"
-# Optimisers is capped at 0.4.11 on purpose (please don't merge CompatHelper PRs that lift the cap):
-# Optimisers 0.4.12 - 0.4.13 break ReverseDiff gradients through `Flux.destructure` (`re(p)` with a `TrackedArray`).
-# This is because of a bug in ReverseDiff: its broadcast over a `TrackedArray` fails for the element type conversion
-# that Optimisers >= 0.4.12 does in `re(p)` (`MethodError`: no conversion of `ForwardDiff.Dual` to `Float64`).
-# The cap can be lifted as soon as this is fixed in ReverseDiff (or worked around in Optimisers).
-Optimisers = "0.2, 0.3, 0.4 - 0.4.11"
+Optimisers = "0.2, 0.3, 0.4 - 0.4.11, 0.4"
 Plots = "1"
 Statistics = "1.10"
 StatsBase = "0.34"
